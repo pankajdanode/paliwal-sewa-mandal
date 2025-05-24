@@ -64,3 +64,7 @@ yarn-error.log
 # Build artifacts
 /webroot/js/build/
 /webroot/css/build/
+
+# Users Uploads
+/webroot/uploads/temp/
+/webroot/uploads/users/
