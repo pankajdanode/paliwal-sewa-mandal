@@ -1,0 +1,266 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
+ * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ *
+ * Licensed under The MIT License
+ * For full copyright and license information, please see the LICENSE.txt
+ * Redistributions of files must retain the above copyright notice.
+ *
+ * @copyright Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
+ * @link      https://cakephp.org CakePHP(tm) Project
+ * @since     0.2.9
+ * @license   https://opensource.org/licenses/mit-license.php MIT License
+ */
+namespace App\Controller;
+
+use Cake\Core\Configure;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Response;
+use Cake\View\Exception\MissingTemplateException;
+
+/**
+ * Static content controller
+ *
+ * This controller will render views from templates/Pages/
+ *
+ * @link https://book.cakephp.org/5/en/controllers/pages-controller.html
+ */
+class PagesController extends AppController
+{
+    public function initialize(): void{
+        parent::initialize();
+    }
+
+    public function index(){		
+        //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
+		//$this->set('pageTitle', 'Home');
+		$this->set('menu', 'home');
+        return $this->render();
+
+    }	
+	
+    public function aboutus(){
+		$this->set("pageTitle","About Us");
+		$this->set('menu', 'about');		
+		
+	}
+
+	public function aboutmaharaja(){
+		$this->set("pageTitle","About Maharaja Paliwaal");
+		$this->set('menu', 'about');	
+		$this->set('submenu', 'maharaja-paliwaal');	
+		
+	}
+
+	public function gotras(){
+		$this->set("pageTitle","Gotras Details");
+		$this->set('menu', 'about');	
+		$this->set('submenu', 'gotras');	
+		
+	}
+	public function aarti(){
+		$this->set("pageTitle","Aarti Paliwal Ji Ki");
+		$this->set('menu', 'about');	
+		$this->set('submenu', 'aarti');	
+		
+	}
+
+	public function disinguishedpaliwaal(){
+		$this->set("pageTitle","Disinguished Paliwaal");
+		$this->set('menu', 'about');	
+		$this->set('submenu', 'disinguished-paliwaal');	
+		
+	}
+	
+	public function headoffice(){
+		$this->set("pageTitle","Head Office");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'head-office');	
+		
+	}
+
+	public function advisorycommittee(){
+		$this->set("pageTitle","Advisory Committee");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'advisory-committee');	
+		
+	}
+
+	public function allpresidents(){
+		$this->set("pageTitle","All Presidents");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'all-presidents');	
+		
+	}
+
+	public function blockmembers(){
+		$this->set("pageTitle","Block Members");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'block-members');	
+		
+	}
+
+	public function ourcoordinators(){
+		$this->set("pageTitle","Our Coordinators");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'our-coordinators');	
+		
+	}
+
+	public function aboutparichaysammelan(){
+		$this->set("pageTitle","About Parichay Sammelan");
+		$this->set('menu', 'parichay');	
+		$this->set('submenu', 'about-parichay-sammelan');	
+		
+	}
+
+	public function parichaysammelangallery(){
+		$this->set("pageTitle","Our Coordinators");
+		$this->set('menu', 'parichay');	
+		$this->set('submenu', 'parichay-sammelan-photo-gallery');	
+		
+	}
+
+	public function photos(){
+		$this->set("pageTitle","Photos");
+		$this->set('menu', 'gallery');	
+		$this->set('submenu', 'photos');	
+		
+	}
+
+	public function videos(){
+		$this->set("pageTitle","Videos");
+		$this->set('menu', 'gallery');	
+		$this->set('submenu', 'videos');	
+		
+	}
+
+	public function medianews(){
+		$this->set("pageTitle","Media News");
+		$this->set('menu', 'media-news');	
+		//$this->set('submenu', 'medianews');	
+		
+	}
+
+	public function portfolio(){
+		$this->set("pageTitle","Portfolio");
+		$this->set('menu', 'portfolio');	
+		//$this->set('submenu', 'portfolio');	
+		
+	}
+
+	public function team(){
+		$this->set("pageTitle","Team");
+		$this->set('menu', 'team');	
+		//$this->set('submenu', 'team');	
+		
+	}
+
+	public function howitworks(){
+		$this->request->params['menu'] ='howitworks';
+		$this->set("pageTitle","How It Works");
+		
+	}
+	
+	public function terms(){
+		//$this->disAllowSubdomain();
+		$this->set("pageTitle","Terms and Conditions");
+		$this->request->params['menu'] ='terms';		
+	}
+	
+	public function faq(){	
+		$this->set("pageTitle","Frequently Asked Questions");	
+		$this->request->params['menu'] ='faq';
+	} 	
+	
+	public function pricing(){
+		$this->set("pageTitle","Pricing");
+		$this->request->params['menu'] ='pricing';		
+	}
+	
+	public function privacy(){
+		$this->set("pageTitle","Privacy Policy");		
+		$this->request->params['menu'] ='privacy';		
+	}
+
+	public function contactus(){
+		//Configure::write('debug', 2);
+		//$this->disAllowSubdomain();
+		$this->set("pageTitle","Contact Us");
+		$this->set('menu', 'contactus');
+		
+		/* $this->loadModel('Enquiries');
+		$enquiry = $this->Enquiries->newEntity();
+		if ($this->request->is('post')) {
+			//print_r($this->request->data); exit;
+			$enquiry = $this->Enquiries->patchEntity($enquiry, $this->request->data, ['validate' => true]);			
+			$enquiry->isDeleted = 0;
+			$enquiry->created = Time::now();
+			$enquiry->modified = Time::now();
+			if($this->Enquiries->save($enquiry)) {
+				$from= SERVER_ADMIN;
+				$to= $this->request->data['email'];
+				$email = new Email();
+				//$email->transport('gmail');
+				$userArray = array('name' => $this->request->data['name'],'email' => $to);
+				$toUser = $email->template('enquiry', 'general')
+				->from([$from => SITENAME])
+				->emailFormat('html')
+				->to($to)
+				->viewVars($userArray)
+				->subject('Enquiry')
+				->send();
+				 
+				 
+				$adminEmail = 'info@eventpremi.com';
+				//$adminEmail = $from;
+				$adminArray = array('name' => $this->request->data['name'],'email' => $to,'phone' => $this->request->data['phone'],'desc' => $this->request->data['message']);
+				$toAdmin = $email->template('enquirytoadmin', 'general')
+				->from([$from => SITENAME])
+				->emailFormat('html')
+				->to($adminEmail)
+				->viewVars($adminArray)
+				->subject('New Enquiry received from '.trim($this->request->data['name']))
+				->send();
+				//$toUser==true &&
+				if($toUser==true && $toAdmin==true){
+					$this->Message('Your enquiry details has been successfully submited. We will contact you shortly.');
+				}else{
+					$this->Message('Your enquiry could not been submitted. Please, try again.');
+				}
+				return $this->redirect(['action' => 'contactus']);
+				 
+			} else {
+				$this->Message('Date could not been saved. Please, try again.',0);
+			}
+		}
+		$this->set(compact('enquiry')); */
+	}
+
+
+	public function thankyou(){
+		$this->set("pageTitle","Thank You");
+		$this->set('menu', 'thankyou');
+	}
+
+	// The Complete Landing page contnts as the theme
+	public function allinone(){		
+        //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
+		//$this->set('pageTitle', 'Home');
+		$this->set('menu', 'home');
+        return $this->render();
+
+    }
+
+    
+}    
+
+
+
+
+    
+?>
