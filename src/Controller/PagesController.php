@@ -256,6 +256,10 @@ class PagesController extends AppController
 
     }
 
+	public function phpinfo(){
+		echo phpinfo(); exit;
+	}
+
     
 }    
 

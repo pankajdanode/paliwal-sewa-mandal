@@ -32,7 +32,11 @@ use Cake\I18n\Time;
  */
 class UsersController extends AppController
 {
-    public function initialize(): void
+    // ✅ Declare properties explicitly
+    protected \App\Model\Table\UserDetailsTable $UserDetails;
+    protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
+	
+	public function initialize(): void
     {
         parent::initialize();
 		// Users is automatically available in UsersController
