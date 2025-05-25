@@ -67,5 +67,5 @@ yarn-error.log
 /webroot/css/build/
 
 # Users Uploads
-/webroot/uploads/temp/
-/webroot/uploads/users/
+/webroot/uploads/temp/*
+/webroot/uploads/users/*
