@@ -31,7 +31,7 @@ $userData = $session->read('UserRegistrationData'); //print_r($userData); //exit
           <div class="col-lg-12">
             <div class="form-wrapper" data-aos="fade-up" data-aos-delay="400">
 
-              <?php echo htmlspecialchars_decode($this->Flash->render()); ?>  
+              <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?>  
  	
  	            <?php echo $this->Form->create($user,['id'=>'registerform','class'=>'needs-validation', 'name'=>'registerform', 'novalidate'=>'novalidate']);?>
              

@@ -32,7 +32,7 @@ $familyMembersData = $session->read('FamilyMembersData'); //print_r($familyMembe
       <div class="container" data-aos="fade-up" data-aos-delay="100">
           <div class="row mt-2">                  
             <div class="text-center">
-              <?php echo htmlspecialchars_decode((string)$this->Flash->render()); ?> 
+              <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
             </div>
           </div> <br>
 
