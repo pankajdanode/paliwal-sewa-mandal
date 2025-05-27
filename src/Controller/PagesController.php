@@ -161,30 +161,31 @@ class PagesController extends AppController
 	}
 
 	public function howitworks(){
-		$this->request->params['menu'] ='howitworks';
 		$this->set("pageTitle","How It Works");
+		$this->set('menu', 'how-it-works');
+		
 		
 	}
 	
 	public function terms(){
 		//$this->disAllowSubdomain();
 		$this->set("pageTitle","Terms and Conditions");
-		$this->request->params['menu'] ='terms';		
+		$this->set('menu', 'terms');		
 	}
 	
 	public function faq(){	
-		$this->set("pageTitle","Frequently Asked Questions");	
-		$this->request->params['menu'] ='faq';
+		$this->set("pageTitle","Frequently Asked Questions");
+		$this->set('menu', 'faq');	
 	} 	
 	
 	public function pricing(){
 		$this->set("pageTitle","Pricing");
-		$this->request->params['menu'] ='pricing';		
+		$this->set('menu', 'pricing');
 	}
 	
 	public function privacy(){
-		$this->set("pageTitle","Privacy Policy");		
-		$this->request->params['menu'] ='privacy';		
+		$this->set("pageTitle","Privacy Policy");	
+		$this->set('menu', 'privacy');	
 	}
 
 	public function contactus(){

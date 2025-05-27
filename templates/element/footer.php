@@ -77,6 +77,15 @@
               <?php echo htmlspecialchars_decode($this->Html->link('Media & News','/media-news',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?> 
             </li>
             <li>
+              <?php echo htmlspecialchars_decode($this->Html->link('Privacy Policy','/privacy',['title'=>'Privacy Policy','class'=>($menu == 'privacy' ? 'active' : '')])); ?>
+            </li>
+            <li>
+              <?php echo htmlspecialchars_decode($this->Html->link('Terms and Conditions','/terms',['title'=>'Media & News','class'=>($menu == 'terms' ? 'active' : '')])); ?>
+            </li>
+            <li>
+              <?php echo htmlspecialchars_decode($this->Html->link('FAQ','/faq',['title'=>'FAQ','class'=>($menu == 'faq' ? 'active' : '')])); ?>
+            </li>
+            <li>
               <?php echo htmlspecialchars_decode($this->Html->link('Contact Us','/contactus',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
             </li>
           </ul>
