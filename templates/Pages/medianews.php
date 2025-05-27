@@ -120,9 +120,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Motion</span>
-                  <h3>Product Animation Reel</h3>
-                  <p>Donec ullamcorper nulla non metus auctor fringilla dapibus.</p>
+                  <span class="category">News</span>
+                  <h3>पालीवाल सेवा मंडल, नागपूर </h3>
+                  <p>नागपूर कि कार्यकारिणी का गठन </p>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
@@ -145,9 +145,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Branding</span>
-                  <h3>Luxury Brand Package</h3>
-                  <p>Aenean lacinia bibendum nulla sed consectetur elit.</p>
+                  <span class="category">News</span>
+                  <h3>पालीवाल सेवा मंडल, नागपूर </h3>
+                  <p>नागपूर कि कार्यकारिणी का गठन </p>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
@@ -173,9 +173,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Web Design</span>
-                  <h3>E-commerce Platform</h3>
-                  <p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+                  <span class="category">News</span>
+                  <h3>पालीवाल सेवा मंडल, नागपूर </h3>
+                  <p>नागपूर कि कार्यकारिणी का गठन </p>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
@@ -199,9 +199,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                 </div>
                 <div class="portfolio-content">
-                  <span class="category">Graphics</span>
-                  <h3>Digital Art Collection</h3>
-                  <p>Cras mattis consectetur purus sit amet fermentum.</p>
+                  <span class="category">News</span>
+                  <h3>पालीवाल सेवा मंडल, नागपूर </h3>
+                  <p>नागपूर कि कार्यकारिणी का गठन </p>
                 </div>
               </div>
             </div><!-- End Portfolio Item -->
