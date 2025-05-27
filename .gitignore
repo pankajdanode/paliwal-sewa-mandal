@@ -62,10 +62,23 @@ nbproject/*
 yarn-debug.log
 yarn-error.log
 
-# Build artifacts
+# Ignore build artifacts
 /webroot/js/build/
 /webroot/css/build/
 
-# Users Uploads
+# Ignore specific user uploads but keep the uploads folder itself
 /webroot/uploads/temp/*
 /webroot/uploads/users/*
+
+# But keep the directory structure
+!webroot/uploads/
+!webroot/uploads/temp/
+!webroot/uploads/users/
+
+# Don't ignore other folders under webroot
+!webroot/css/
+!webroot/font/
+!webroot/img/
+!webroot/invent/
+!webroot/js/
+!webroot/plugins/
