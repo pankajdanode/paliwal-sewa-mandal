@@ -96,8 +96,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <i class="bi bi-headset"></i>
               </div>
               <div class="feature-content">
-                <h3 class="feature-title">Cultural Programs:</h3>
-                <p class="feature-text">Celebrating festivals, hosting events, and encouraging youth participation.</p>
+                <h3 class="feature-title">सांस्कृतिक कार्यक्रम: <!-- Cultural Programs: --></h3>
+                <p class="feature-text">त्योहारों का उत्सव, कार्यक्रमों का आयोजन, और युवाओं की भागीदारी को प्रोत्साहित करना।<!-- Celebrating festivals, hosting events, and encouraging youth participation.</p> -->
               </div>
             </div>
           </div>
@@ -108,8 +108,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <i class="bi bi-headset"></i>
               </div>
               <div class="feature-content">
-                <h3 class="feature-title">Emergency Assistance</h3>
-                <p class="feature-text">Support during medical, financial, or natural crisis situations.</p>
+                <h3 class="feature-title">आपातकालीन सहायता<!-- Emergency Assistance --></h3>
+                <p class="feature-text">चिकित्सा, वित्तीय या प्राकृतिक आपदा जैसी संकट की स्थितियों में सहायता। <!-- Support during medical, financial, or natural crisis situations. --></p>
               </div>
             </div>
           </div>
@@ -636,16 +636,15 @@ $userData = $session->read('User'); //print_r($userData); exit;
         <div class="row gy-4">
 
           <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
-            <p class="who-we-are">Who We Are</p>
-            <h3>Unleashing Potential with Creative Strategy</h3>
+            <p class="who-we-are">हम कौन हैं</p>
+            <h3>रचनात्मक रणनीति के साथ क्षमता को उजागर करना</h3>
             <p class="fst-italic">
-              Paliwal Seva Mandal is a dedicated community organization focused on empowering the Paliwal community through cultural preservation, social upliftment, and educational support.
-              We are driven by unity, compassion, and the shared goal of building a stronger, more connected society. With active members and volunteers across regions, we strive to make a real difference in the lives of our people.
+              <b>पालीवाल सेवा मंडल</b> एक समर्पित सामुदायिक संगठन है, जो पालीवाल समाज को सांस्कृतिक संरक्षण, सामाजिक उत्थान और शैक्षणिक समर्थन के माध्यम से सशक्त बनाने के लिए कार्यरत है। हम एकता, करुणा और एक मजबूत, जुड़ा हुआ समाज बनाने के साझा लक्ष्य से प्रेरित हैं। विभिन्न क्षेत्रों में सक्रिय सदस्य और स्वयंसेवकों के साथ, हम अपने लोगों के जीवन में वास्तविक परिवर्तन लाने का प्रयास करते हैं।
             </p>
             <ul>
-              <li><i class="bi bi-check-circle"></i> <span>At Paliwal Seva Mandal, we believe that every individual has untapped potential. </span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Through innovative initiatives, youth engagement programs, digital outreach, and community-led strategies, we harness creativity to unlock new opportunities.</span></li>
-              <li><i class="bi bi-check-circle"></i> <span>Whether it’s education, health, entrepreneurship, or culture — our approach blends tradition with modern thinking to empower the next generation.</span></li>
+              <li><i class="bi bi-check-circle"></i> <span>पालीवाल सेवा मंडल में हमारा विश्वास है कि हर व्यक्ति में असीम संभावनाएं होती हैं। </span></li>
+              <li><i class="bi bi-check-circle"></i> <span>नवाचारी पहलों, युवाओं की भागीदारी कार्यक्रमों, डिजिटल पहुंच और समुदाय-नेतृत्व वाली रणनीतियों के माध्यम से, हम रचनात्मकता का उपयोग करके नए अवसरों को जन्म देते हैं।</span></li>
+              <li><i class="bi bi-check-circle"></i> <span>चाहे शिक्षा हो, स्वास्थ्य, उद्यमिता या संस्कृति — हमारा दृष्टिकोण परंपरा और आधुनिक सोच का समन्वय करके अगली पीढ़ी को सशक्त बनाना है।</span></li>
             </ul>
             <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
           </div>

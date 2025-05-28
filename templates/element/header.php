@@ -21,68 +21,73 @@ if($this->getRequest()->getParam('submenu')){
 <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
-        <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
-            <!-- Uncomment the line below if you also wish to use an image logo -->
-            <!-- <img src="assets/img/logo.webp" alt=""> -->
-            <?php //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/invent/assets/img/logo.webp', ['class'=>'', 'alt'=>SITENAME,'height'=>'60','width'=>'']),'/',['title'=>SITENAME,'class'=>'m-l-10'])); ?>
-            <h1 class="sitename"><?php echo Configure::read('SITENAME_MAR');?></h1><span>.</span>
+       <?php //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'60','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'align-items-center'])); ?>
+       <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">   
+            <?php echo htmlspecialchars_decode($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'200','width'=>''])); ?> &nbsp;                   
+            <h3 class="sitename"><?php echo Configure::read('SITENAME_MAR');?></h3>
         </a>
 
         <nav id="navmenu" class="navmenu">
             <ul>
-                <!--<li class="active">
-                    <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>($menu == 'home' ? 'active' : '')])); ?>
+                <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>($menu == 'home' ? 'active' : '')])); ?>
                     </li>
                 
                 <li>
-                    <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> About Us','/about',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> About Us','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
                 </li>
-                 -->
+                 
+                <li>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> About Us','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($submenu == 'head-office' ? 'active' : '')])); ?>
+                </li>
+                <!--
                 <li class="dropdown">
-                    <?php echo htmlspecialchars_decode($this->Html->link('<span>About Paliwaal</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
-                    <!-- <a href="#"><span>About Paliwaal</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a> -->
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<span>About Paliwaal</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    
                     <ul>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Maharaja Paliwaal','/maharaja-paliwaal',['title'=>'Maharaja Paliwaal','class'=>($submenu == 'maharaja-paliwaal' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Maharaja Paliwaal','/maharaja-paliwaal',['title'=>'Maharaja Paliwaal','class'=>($submenu == 'maharaja-paliwaal' ? 'active' : '')])); ?></li>
                         
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Paliwaal Gotra & Details','/gotra-details',['title'=>'Paliwaal Gotra & Details','class'=>($submenu == 'gotras' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Aarti Paliwal Ji Ki','/aarti',['title'=>'Aarti Paliwal Ji Ki','class'=>($submenu == 'aarti' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Disinguished Paliwaal','/disinguished-paliwaal',['title'=>'Disinguished Paliwaal','class'=>($submenu == 'disinguished-paliwaal' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Paliwaal Gotra & Details','/gotra-details',['title'=>'Paliwaal Gotra & Details','class'=>($submenu == 'gotras' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Aarti Paliwal Ji Ki','/aarti',['title'=>'Aarti Paliwal Ji Ki','class'=>($submenu == 'aarti' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Disinguished Paliwaal','/disinguished-paliwaal',['title'=>'Disinguished Paliwaal','class'=>($submenu == 'disinguished-paliwaal' ? 'active' : '')])); ?></li>
                     </ul>
-                </li>
+                </li> -->
+                <!--
                 <li class="dropdown">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->link('<span>Office Bearers</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Office Bearers','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<span>Office Bearers</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Office Bearers','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
                     <ul>
-                        <li class=""><?php echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
+                        <li class=""><?php //echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
                         
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Advisory Committee','/advisory-committee',['title'=>'Advisory Committee','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('All Presidents','/all-presidents',['title'=>'All Presidents','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Block Members','/block-members',['title'=>'Block Members','class'=>($submenu == 'block-members' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Our Coordinators','/our-coordinators',['title'=>'Our Coordinators','class'=>($submenu == 'our-coordinators' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Advisory Committee','/advisory-committee',['title'=>'Advisory Committee','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('All Presidents','/all-presidents',['title'=>'All Presidents','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Block Members','/block-members',['title'=>'Block Members','class'=>($submenu == 'block-members' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Our Coordinators','/our-coordinators',['title'=>'Our Coordinators','class'=>($submenu == 'our-coordinators' ? 'active' : '')])); ?></li>
                     </ul>
-                </li>
-
+                </li>-->
+                <!--
                 <li class="dropdown">                    
-                    <?php echo htmlspecialchars_decode($this->Html->link('<span>Parichay Sammelan</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Parichay Sammelan','class'=>($menu == 'parichay' ? 'active' : '')])); ?>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<span>Parichay Sammelan</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Parichay Sammelan','class'=>($menu == 'parichay' ? 'active' : '')])); ?>
                     <ul>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('About Parichay Sammelan','/about-parichay-sammelan',['title'=>'About Parichay Sammelan','class'=>($submenu == 'about-parichay-sammelan' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('About Parichay Sammelan','/about-parichay-sammelan',['title'=>'About Parichay Sammelan','class'=>($submenu == 'about-parichay-sammelan' ? 'active' : '')])); ?></li>
                         
                         <li><?php echo htmlspecialchars_decode($this->Html->link('Online Registration','/parichay-online-registration',['title'=>'Online Registration','class'=>($submenu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
                         <li><?php echo htmlspecialchars_decode($this->Html->link('Photo Gallery','/parichay-sammelan-photo-gallery',['title'=>'Photo Gallery','class'=>($submenu == 'parichay-sammelan-photo-gallery' ? 'active' : '')])); ?></li>
                        
                     </ul>
-                </li>
-
+                </li> -->
+                <!--
                 <li class="dropdown">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->link('<span>Gallery</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Gallery','class'=>($menu == 'gallery' ? 'active' : '')])); ?>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<span>Gallery</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Gallery','class'=>($menu == 'gallery' ? 'active' : '')])); ?>
                     <ul>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Photos','/photos',['title'=>'Photos','class'=>($submenu == 'photos' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Photos','/photos',['title'=>'Photos','class'=>($submenu == 'photos' ? 'active' : '')])); ?></li>
                         
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Videos','/videos',['title'=>'Videos','class'=>($submenu == 'videos' ? 'active' : '')])); ?></li>                        
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Videos','/videos',['title'=>'Videos','class'=>($submenu == 'videos' ? 'active' : '')])); ?></li>                        
                        
                     </ul>
-                </li>
+                </li> -->
 
                 <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('Media & News','/media-news',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
