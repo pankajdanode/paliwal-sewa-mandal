@@ -9,8 +9,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
     <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">Media News</li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>''])); ?></li>
+            <li class="current">मीडिया और समाचार</li>
           </ol>
         </div>
       </nav>
@@ -23,8 +23,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Media News</h2>
-        <p>Paliwal Seva Mandal is a non-profit community organization dedicated to the upliftment, unity, and cultural preservation of the Paliwal community.</p>
+        <h2>मीडिया समाचार</h2>
+        <p>पालीवाल सेवा मंडल एक गैर-लाभकारी सामुदायिक संगठन है जो पालीवाल समाज के उत्थान, एकता और सांस्कृतिक संरक्षण के लिए समर्पित है।</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -213,21 +213,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
     </section><!-- /Portfolio Section -->
 
 
-    <!-- Service Details Section -->
-    <section id="service-details" class="service-details section">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        
-
-        <div class="service-cta mt-5 text-center" data-aos="zoom-in">
-          <h3>Parichay Patra - Online Registration</h3>
-          <p>Parichay Online Registration is a digital platform designed to simplify and streamline the registration process for community members who wish to be part of the Parichay Sammelan or community directory. This platform allows individuals to securely submit their personal, family, and professional details online, making the registration process more efficient, accessible, and paperless. Whether it's for matrimonial purposes, community records, or participation in community events, Parichay Online Registration ensures that members of the community can easily register from the comfort of their homes using a computer or smartphone.</p>
-          <?php echo htmlspecialchars_decode($this->Html->link('Get Started <i class="bi bi-arrow-right"></i>','/parichay-online-registration',['title'=>'Parichay Patra - Online Registration','class'=>'btn-service'])); ?>
-        </div>
-
-      </div>
-
-    </section><!-- /Service Details Section -->
-
-
+<!-- Parichay START -->
+<?php echo $this->element('parichay');?>
+<!-- Parichay END -->

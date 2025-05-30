@@ -10,8 +10,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
     <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">Contact Us</li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>''])); ?></li>
+            <li class="current">संपर्क करें</li>
           </ol>
         </div>
       </nav>
@@ -24,9 +24,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Contact Us</h2>
-        <p>At Paliwal Seva Mandal, we value your connection and are always here to assist you. Whether you have a question, feedback, or want to participate in our community events and social initiatives, feel free to reach out. We welcome inquiries related to cultural programs, volunteering opportunities, donations, membership, or general support.</p>
-        <p>Our team is committed to providing timely and helpful responses to ensure that your experience with Paliwal Seva Mandal is meaningful and supportive. You can contact us via phone, email, or by filling out the contact form below. We look forward to hearing from you!</p>
+        <h2>संपर्क करें</h2>
+        <p>पालीवाल सेवा मंडल में हम आपके जुड़ाव को महत्व देते हैं और हमेशा आपकी सहायता के लिए तत्पर हैं। चाहे आपके पास कोई प्रश्न हो, सुझाव देना हो, या हमारे सामुदायिक कार्यक्रमों और सामाजिक पहलों में भाग लेना चाहते हों — आप हमसे बेझिझक संपर्क कर सकते हैं।
+
+हम सांस्कृतिक कार्यक्रमों, स्वयंसेवा के अवसरों, दान, सदस्यता या सामान्य सहायता से संबंधित सभी पूछताछ का स्वागत करते हैं।
+
+हमारी टीम यह सुनिश्चित करने के लिए प्रतिबद्ध है कि पालीवाल सेवा मंडल के साथ आपका अनुभव अर्थपूर्ण और सहायक हो। आप हमें फोन, ईमेल या नीचे दिए गए संपर्क फ़ॉर्म के माध्यम से संपर्क कर सकते हैं।
+<b>हमें आपकी प्रतीक्षा है!</b> </p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -37,8 +41,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <div class="icon-box">
                 <i class="bi bi-geo-alt"></i>
               </div>
-              <h3>Our Address</h3>
-              <p>Paliwal Seva Mandal, Sitabuldi, Nagpur - 440012, Maharashtra, India</p>
+              <h3>हमारा पता</h3>
+              <p><b>पालीवाल सेवा मंडल,</b><br> सीताबर्डी, नागपुर - 440012, महाराष्ट्र, भारत</p>
             </div>
           </div>
 
@@ -47,9 +51,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <div class="icon-box">
                 <i class="bi bi-telephone"></i>
               </div>
-              <h3>Contact Number</h3>
-              <p>Mobile: +91 97663 12484<br>
-                Email: info@paliwalsevamandal.org</p>
+              <h3>संपर्क नंबर</h3>
+              <p>मोबाइल : +91 97663 12484<br>
+                ईमेल : info@paliwalsevamandal.org</p>
             </div>
           </div>
 
@@ -58,16 +62,17 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <div class="icon-box">
                 <i class="bi bi-clock"></i>
               </div>
-              <h3>Opening Hour</h3>
-              <p>Monday - Saturday: 9:00 - 18:00<br>
-                Sunday: Closed</p>
+              <h3>खुलने का समय</h3>
+              <p>सोमवार - शनिवार: 9:00 बजे से 18:00 बजे तक<br>
+                
+              रविवार: बंद</p>
             </div>
           </div>
         </div>
 
         <div class="row">
           <div class="col-lg-12">
-            <h5>Get in touch with Paliwal Seva Mandal for event details, support, volunteering, or membership inquiries. We're here to help and connect with you. </h5>
+            <h5>पलिवाल सेवा मंडल से संपर्क करें कार्यक्रम की जानकारी, सहायता, स्वयंसेवा या सदस्यता संबंधित पूछताछ के लिए। हम आपकी सहायता और आपसे जुड़ने के लिए यहां हैं। </h5>
 
             <div class="form-wrapper" data-aos="fade-up" data-aos-delay="400">
               <form action="forms/contact.php" method="post" role="form" class="php-email-form">
@@ -129,19 +134,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
       </div>
 </section><!-- /Contact Section -->
 
-<!-- Service Details Section -->
-    <section id="service-details" class="service-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        
-        <div class="service-cta mt-5 text-center" data-aos="zoom-in">
-          <h3>Parichay Patra - Online Registration</h3>
-          <p>Parichay Online Registration is a digital platform designed to simplify and streamline the registration process for community members who wish to be part of the Parichay Sammelan or community directory. This platform allows individuals to securely submit their personal, family, and professional details online, making the registration process more efficient, accessible, and paperless. Whether it's for matrimonial purposes, community records, or participation in community events, Parichay Online Registration ensures that members of the community can easily register from the comfort of their homes using a computer or smartphone.</p>
-          <?php echo htmlspecialchars_decode($this->Html->link('Get Started <i class="bi bi-arrow-right"></i>','/parichay-online-registration',['title'=>'Parichay Patra - Online Registration','class'=>'btn-service'])); ?>
-        </div>
-
-      </div>
-
-    </section><!-- /Service Details Section -->
+<!-- Parichay START -->
+<?php echo $this->element('parichay');?>
+<!-- Parichay END -->
 

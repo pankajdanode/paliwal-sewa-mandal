@@ -9,8 +9,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
     <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">About Us</li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>''])); ?></li>
+            <li class="current">हम कौन हैं</li>
           </ol>
         </div>
       </nav>
@@ -75,3 +75,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
     </section><!-- /About Section -->
 
 
+
+<!-- Parichay START -->
+<?php echo $this->element('parichay');?>
+<!-- Parichay END -->

@@ -9,8 +9,8 @@ $userData = $session->read('UserRegistrationData'); //print_r($userData); //exit
       <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">Parichay Patra -  Online Registration</li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>''])); ?></li>
+            <li class="current">परिचय पत्र - ऑनलाइन पंजीकरण</li>
           </ol>
         </div>
       </nav>
@@ -21,7 +21,7 @@ $userData = $session->read('UserRegistrationData'); //print_r($userData); //exit
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Parichay Patra -  Online Registration</h2>
+        <h2>परिचय पत्र - ऑनलाइन पंजीकरण</h2>
         <!-- <p>Parichay Online Registration is a digital platform designed to simplify and streamline the registration process for community members who wish to be part of the Parichay Sammelan or community directory. This platform allows individuals to securely submit their personal, family, and professional details online, making the registration process more efficient, accessible, and paperless. Whether it's for matrimonial purposes, community records, or participation in community events, Parichay Online Registration ensures that members of the community can easily register from the comfort of their homes using a computer or smartphone.</p>-->
       </div><!-- End Section Title -->
 

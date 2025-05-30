@@ -30,16 +30,16 @@ if($this->getRequest()->getParam('submenu')){
         <nav id="navmenu" class="navmenu">
             <ul>
                 <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>($menu == 'home' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>($menu == 'home' ? 'active' : '')])); ?>
                     </li>
                 
                 <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> About Us','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> हमारे बारे में','/aboutus',['title'=>'हमारे बारे में','class'=>($menu == 'about' ? 'active' : '')])); ?>
                 </li>
                  
                 <li>
-                    <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> About Us','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
-                    <?php echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($submenu == 'head-office' ? 'active' : '')])); ?>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> हमारे बारे में','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('प्रधान कार्यालय','/head-office',['title'=>'प्रधान कार्यालय','class'=>($submenu == 'head-office' ? 'active' : '')])); ?>
                 </li>
                 <!--
                 <li class="dropdown">
@@ -72,8 +72,8 @@ if($this->getRequest()->getParam('submenu')){
                     <ul>
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('About Parichay Sammelan','/about-parichay-sammelan',['title'=>'About Parichay Sammelan','class'=>($submenu == 'about-parichay-sammelan' ? 'active' : '')])); ?></li>
                         
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Online Registration','/parichay-online-registration',['title'=>'Online Registration','class'=>($submenu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('Photo Gallery','/parichay-sammelan-photo-gallery',['title'=>'Photo Gallery','class'=>($submenu == 'parichay-sammelan-photo-gallery' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Online Registration','/parichay-online-registration',['title'=>'Online Registration','class'=>($submenu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Photo Gallery','/parichay-sammelan-photo-gallery',['title'=>'Photo Gallery','class'=>($submenu == 'parichay-sammelan-photo-gallery' ? 'active' : '')])); ?></li>
                        
                     </ul>
                 </li> -->
@@ -90,7 +90,7 @@ if($this->getRequest()->getParam('submenu')){
                 </li> -->
 
                 <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('Media & News','/media-news',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('मीडिया और समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
                 </li>
                 <!--
                 <li>
@@ -103,14 +103,14 @@ if($this->getRequest()->getParam('submenu')){
                     <?php //echo htmlspecialchars_decode($this->Html->link('Team','/team',['title'=>'Team','class'=>($menu == 'team' ? 'active' : '')])); ?>
                 </li>  -->        
                 <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('Contact','/contactus',['title'=>'Contact','class'=>($menu == 'contactus' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('संपर्क करें','/contactus',['title'=>'संपर्क करें','class'=>($menu == 'contactus' ? 'active' : '')])); ?>
                 </li>
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       
-      <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Parichay Patra','/parichay-online-registration',['title'=>'Parichay Patra - Online Registration','class'=>'btn-getstarted'])); ?>
+      <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> परिचय पत्र ','/parichay-online-registration',['title'=>'परिचय पत्र - ऑनलाइन पंजीकरण','class'=>'btn-getstarted'])); ?>
 
     </div>
 </header>
