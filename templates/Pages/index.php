@@ -682,8 +682,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Voices from the Community</h2>
-        <p>Testimonials</p>
+        <h2>समुदाय की आवाज़ें</h2>
+        <p>प्रशंसापत्र</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -719,7 +719,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    " Thanks to Paliwal Seva Mandal, I received the scholarship that helped me complete my engineering! ".
+                    "पलिवाल सेवा मंडल के साथ जुड़ना मेरे जीवन का एक गर्व का क्षण रहा है। यहाँ न केवल समाज के लिए सेवा की भावना है, बल्कि हर व्यक्ति को परिवार की तरह अपनाया जाता है। पिछले वर्ष मैंने मंडल के माध्यम से रक्तदान शिविर में भाग लिया और महसूस किया कि हमारी छोटी-छोटी भागीदारी भी समाज में बड़ा बदलाव ला सकती है। मैं मंडल की टीम को उनके सतत प्रयासों और समाज के लिए निष्कलंक समर्पण के लिए धन्यवाद देता हूँ।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -732,7 +732,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-m-8.webp', array('class'=>'', 'alt' => '', 'title' => 'Call to Action', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/motilal-khubchandji-paliwal.jpeg', array('class'=>'', 'alt' => '', 'title' => 'Call to Action', 'height'=>"", 'width'=>"")));?>
                     <div>
                       <h3> श्री मोतीलाल खुबचंदजी (हरजाल) पालीवाल </h3>
                       <h4>अध्यक्ष</h4>
@@ -747,7 +747,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    " Their matrimonial events are very well organized and community-friendly. "
+                    "मैंने जीवन में कई संस्थाओं को देखा, लेकिन पलिवाल सेवा मंडल जैसी निष्ठा, ईमानदारी और पारदर्शिता बहुत कम देखने को मिलती है। यहाँ हर सेवा कार्य में एक अपनापन और सम्मान झलकता है। मैं गर्व से कहता हूँ कि ये संगठन नई पीढ़ी के लिए प्रेरणा है।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -760,10 +760,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-f-3.webp', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/rajendra-mohanlalji-paliwal.jpeg', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
                     <div>
-                      <h3>Sunita Paliwal</h3>
-                      <h4>Member</h4>
+                      <h3>श्री राजेंद्र मोहनलालजी (ठोंमा) पालीवाल</h3>
+                      <h4>उपाधयक्ष</h4>
                     </div>
                   </div>
                 </div>
@@ -775,7 +775,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram.
+                    "पलिवाल सेवा मंडल में महिलाओं को जो सम्मान और भागीदारी का अवसर मिलता है, वह बेहद सराहनीय है। मैंने यहाँ स्वयंसेविका के रूप में कई सामाजिक कार्यक्रमों में हिस्सा लिया और हर बार मुझे नेतृत्व करने का मौका मिला। ये संगठन सचमुच समाज में सकारात्मक बदलाव ला रहा है।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -788,10 +788,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-f-10.webp', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/durga-bhojraji-paliwal.jpeg', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
                     <div>
-                      <h3>Emma Parker</h3>
-                      <h4>UX Designer</h4>
+                      <h3>श्रीमती दुर्गा भोजराजी (हरजाल) पालीवाल</h3>
+                      <h4>उपाधयक्ष(महिला)</h4>
                     </div>
                   </div>
                 </div>
@@ -803,7 +803,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit.
+                    "मैंने कॉलेज के दौरान पलिवाल सेवा मंडल से जुड़कर पहली बार सामाजिक सेवा के असली मायने समझे। यहाँ युवाओं को जिम्मेदारी सौंपी जाती है, उन्हें आगे बढ़ने के मौके दिए जाते हैं। मंडल ने मुझे आत्मविश्वास और नेतृत्व की भावना दी है।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -816,10 +816,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-m-5.webp', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/amar-nandkishorji-paliwal.jpeg', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
                     <div>
-                      <h3>David Miller</h3>
-                      <h4>Senior Developer</h4>
+                      <h3>श्री अमर नंदकिशोरजी (सुहाम) पालीवाल</h3>
+                      <h4>मंत्री(सचिव)</h4>
                     </div>
                   </div>
                 </div>
@@ -831,7 +831,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat.
+                    "पलिवाल सेवा मंडल एक ऐसी संस्था है जो निःस्वार्थ भाव से कार्य करती है। मैंने कई बार उनके द्वारा आयोजित रक्तदान शिविर और स्वास्थ्य जांच अभियान में भाग लिया है और देखा है कि कैसे हर कार्य नियोजन और समर्पण के साथ होता है। ऐसे संगठन समाज की रीढ़ होते हैं।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -844,10 +844,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-m-2.webp', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/radheshyam-bakshilalji-paliwal.jpeg', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
                     <div>
-                      <h3>Michael Davis</h3>
-                      <h4>CEO &amp; Founder</h4>
+                      <h3>CA श्री राधेश्याम बक्षीरामजी (धामत) पालीवाल</h3>
+                      <h4>सह-कोषाध्यक्ष</h4>
                     </div>
                   </div>
                 </div>
@@ -859,7 +859,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <div class="testimonial-content">
                   <p>
                     <i class="bi bi-quote quote-icon"></i>
-                    Eius ipsam praesentium dolor quaerat inventore rerum odio. Quos laudantium adipisci eius. Accusamus qui iste cupiditate sed temporibus est aspernatur.
+                    "मेरे बेटे की पढ़ाई में जब आर्थिक संकट आया, तब पलिवाल सेवा मंडल ने मदद का हाथ बढ़ाया। वो केवल सहायता नहीं थी, वो उम्मीद थी। मैं इस संगठन का आजीवन आभारी रहूंगा।"
                   </p>
                 </div>
                 <div class="testimonial-profile">
@@ -872,10 +872,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
                   </div>
                   <div class="profile-info">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/person/person-f-7.webp', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/members/amol-shivnarayanji-paliwal.jpeg', array('class'=>'', 'alt' => 'Profile Image', 'title' => 'Profile Image', 'height'=>"", 'width'=>"")));?>
                     <div>
-                      <h3>Sarah Thompson</h3>
-                      <h4>Art Director</h4>
+                      <h3>श्री अमोल शिवनारायणजी (पुनंद) पालीवाल</h3>
+                      <h4>उपमंत्री</h4>
                     </div>
                   </div>
                 </div>
@@ -890,20 +890,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
 </section><!-- /Testimonials Section -->
 
 
+<!-- Parichay START -->
+<?php echo $this->element('parichay');?>
+<!-- Parichay END -->
 
-
-    <section id="service-details" class="service-details section">
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        
-        <div class="service-cta mt-5 text-center" data-aos="zoom-in">
-          <h3>Parichay Patra - Online Registration</h3>
-          <p>Parichay Online Registration is a digital platform designed to simplify and streamline the registration process for community members who wish to be part of the Parichay Sammelan or community directory. This platform allows individuals to securely submit their personal, family, and professional details online, making the registration process more efficient, accessible, and paperless. Whether it's for matrimonial purposes, community records, or participation in community events, Parichay Online Registration ensures that members of the community can easily register from the comfort of their homes using a computer or smartphone.</p>
-          <?php echo htmlspecialchars_decode($this->Html->link('Get Started <i class="bi bi-arrow-right"></i>','/parichay-online-registration',['title'=>'Parichay Patra - Online Registration','class'=>'btn-service'])); ?>
-        </div>
-
-      </div>
-
-    </section><!-- /Service Details Section -->
 

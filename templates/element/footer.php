@@ -11,11 +11,11 @@
           <?php echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'100','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'m-l-10'])); ?>
             
           <div class="footer-contact pt-3">
-            <p>Paliwal Sewa Mandal</p>
-            <p>Sitabuldi, Nagpur - 440012</p>
-            <p>Maharashtra, India</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+91 97663 12484</span></p>
-            <p><strong>Email:</strong> <span><?php echo Configure::read('SERVER_ADMIN');?></span></p>
+            <p>पालीवाल सेवा मंडल,</p>
+            <p>सीताबर्डी, नागपुर - 440012, </p>
+            <p>महाराष्ट्र, भारत</p>
+            <p class="mt-3"><strong>मोबाइल:</strong> <span>+91 97663 12484</span></p>
+            <p><strong>ईमेल:</strong> <span><?php echo Configure::read('SERVER_ADMIN');?></span></p>
           </div>
           <div class="social-links d-flex mt-4">
             <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-twitter-x"></i>','javascript:void(0);',['title'=>'Twitter','class'=>''])); ?>
@@ -27,13 +27,13 @@
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>About Us</h4>
+          <h4>हमारे बारे में</h4>
           <ul>
             <li class="active">
-              <?php echo htmlspecialchars_decode($this->Html->link('Home','/',['title'=>'Home','class'=>($menu == 'home' ? 'active' : '')])); ?>
+              <?php echo htmlspecialchars_decode($this->Html->link('मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>($menu == 'home' ? 'active' : '')])); ?>
             </li>
             <li>
-                <?php echo htmlspecialchars_decode($this->Html->link('About Us','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                <?php echo htmlspecialchars_decode($this->Html->link('हमारे बारे में','/aboutus',['title'=>'हमारे बारे में','class'=>($menu == 'about' ? 'active' : '')])); ?>
             </li>
             <!--  <li><?php //echo htmlspecialchars_decode($this->Html->link('Maharaja Paliwaal','/maharaja-paliwaal',['title'=>'Maharaja Paliwaal','class'=>($menu == 'maharaja-paliwaal' ? 'active' : '')])); ?></li> -->
                         
@@ -44,9 +44,9 @@
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Office Bearers</h4>
+          <h4>कार्यालय अधिकारी</h4>
           <ul>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($menu == 'head-office' ? 'active' : '')])); ?></li> 
+            <li><?php echo htmlspecialchars_decode($this->Html->link('मुख्य कार्यालय','/head-office',['title'=>'मुख्य कार्यालय','class'=>($menu == 'head-office' ? 'active' : '')])); ?></li> 
                         
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('Advisory Committee','/advisory-committee',['title'=>'Advisory Committee','class'=>($menu == 'advisory-committee' ? 'active' : '')])); ?></li> -->
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('All Presidents','/all-presidents',['title'=>'All Presidents','class'=>($menu == 'all-presidents' ? 'active' : '')])); ?></li> -->
@@ -56,34 +56,34 @@
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Parichay Sammelan</h4>
+          <h4>परिचय सम्मेलन</h4>
           <ul>
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('About Parichay Sammelan','/about-parichay-sammelan',['title'=>'About Parichay Sammelan','class'=>($menu == 'head-office' ? 'active' : '')])); ?></li> -->
-            <li><?php echo htmlspecialchars_decode($this->Html->link('Online Registration','/parichay-online-registration',['title'=>'Online Registration','class'=>($menu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('ऑनलाइन पंजीकरण','/parichay-online-registration',['title'=>'ऑनलाइन पंजीकरण','class'=>($menu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('Photo Gallery','/parichay-sammelan-photo-gallery',['title'=>'Photo Gallery','class'=>($menu == 'parichay-sammelan-photo-gallery' ? 'active' : '')])); ?></li> -->
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+          <h4>उपयोगी लिंक</h4>
           <ul>
             <!-- 
             <li><?php //echo htmlspecialchars_decode($this->Html->link('Photos','/photos',['title'=>'Photos','class'=>($menu == 'photos' ? 'active' : '')])); ?></li>
             <li><?php //echo htmlspecialchars_decode($this->Html->link('Videos','/videos',['title'=>'Videos','class'=>($menu == 'videos' ? 'active' : '')])); ?></li>
             <li> -->
-              <?php echo htmlspecialchars_decode($this->Html->link('Media & News','/media-news',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?> 
+              <?php echo htmlspecialchars_decode($this->Html->link('मीडिया और समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?> 
             </li>
             <li>
-              <?php echo htmlspecialchars_decode($this->Html->link('Privacy Policy','/privacy',['title'=>'Privacy Policy','class'=>($menu == 'privacy' ? 'active' : '')])); ?>
+              <?php echo htmlspecialchars_decode($this->Html->link('गोपनीयता नीति','/privacy',['title'=>'गोपनीयता नीति','class'=>($menu == 'privacy' ? 'active' : '')])); ?>
             </li>
             <li>
-              <?php echo htmlspecialchars_decode($this->Html->link('Terms and Conditions','/terms',['title'=>'Media & News','class'=>($menu == 'terms' ? 'active' : '')])); ?>
+              <?php echo htmlspecialchars_decode($this->Html->link('नियम और शर्तें','/terms',['title'=>'नियम और शर्तें','class'=>($menu == 'terms' ? 'active' : '')])); ?>
             </li>
             <li>
-              <?php echo htmlspecialchars_decode($this->Html->link('FAQ','/faq',['title'=>'FAQ','class'=>($menu == 'faq' ? 'active' : '')])); ?>
+              <?php echo htmlspecialchars_decode($this->Html->link('अक्सर पूछे जाने वाले प्रश्न','/faq',['title'=>'अक्सर पूछे जाने वाले प्रश्न','class'=>($menu == 'faq' ? 'active' : '')])); ?>
             </li>
             <li>
-              <?php echo htmlspecialchars_decode($this->Html->link('Contact Us','/contactus',['title'=>'Media & News','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
+              <?php echo htmlspecialchars_decode($this->Html->link('संपर्क करें','/contactus',['title'=>'संपर्क करें','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
             </li>
           </ul>
         </div>
