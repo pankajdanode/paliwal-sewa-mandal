@@ -352,7 +352,7 @@ class UsersController extends AppController
 		$session = $this->request->getSession();
         $session->delete('UserRegistrationData');
 		$session->delete('FamilyMembersData');
-		$this->Flash->success(__('Parichaya Patra has been clear successfully.'));
+		$this->Flash->success(__('<div class="alert alert-success" role="alert">परिचय पत्र सफलतापूर्वक साफ़ (हटाया) कर दिया गया है।</div>'));
 		return $this->redirect(['action' => 'registerMember']);			
 	}
 
