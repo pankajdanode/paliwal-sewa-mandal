@@ -24,7 +24,8 @@ if ($userData) {
   <meta name="keywords" content="<?php echo Configure::read('META_KEY')?>">
 
   <!-- Favicons -->
-  <link href="/invent/assets/img/favicon.png" rel="icon">
+   <link href="/img/favicon.ico" rel="icon">
+  <!-- <link href="/invent/assets/img/favicon.png" rel="icon"> -->
   <link href="/invent/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
