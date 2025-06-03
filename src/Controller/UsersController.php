@@ -53,18 +53,75 @@ class UsersController extends AppController
 		//$this->loadModel('Users'); // load the model
 		$user = $this->Users->newEmptyEntity();
 
-		if ($this->request->is('post')) {
+		if($this->request->is('post')){
 			//echo Time::now(); exit;
 			$data = $this->request->getData();
 			//print_r($data); exit;
 			if(!empty($data)) {
-				$session = $this->request->getSession();
-            	$session->write('UserRegistrationData', $data);
-				$this->Flash->success(__('Parichay Details has been saved.'));
-				return $this->redirect(['action' => 'familyMembers']);
+				//print_r($data['members']); echo '<br>'; //exit;
+				if (isset($data['members']) && !empty($data['members'])) {
+					$member = [];
+					foreach ($data['members'] as $val) {
+						$decoded = json_decode($val, true);
+						if (isset($decoded[0])) {
+							$member[] = $decoded[0];
+						} else {
+							$member[] = $decoded; 
+						}
+					}
+					$data['family_members'] = $member;
+					unset($data['members']);
+					//print_r($userData['family_members']); // flat array
+					//exit;
+				}				
+				//print_r($data); exit;
+				$flag=true;
+				$msg='';
+				$user = $this->Users->patchEntity($user, $data, [
+					'associated' => ['UserDetails', 'FamilyMembers']
+				]);
+				$user->type = 2;
+				$user->is_admin = 0;
+				$user->email_verified = 0;
+				$user->is_active = 1;
+				$user->is_deleted = 0;
+				$user->password = $data['user_detail']['mobile'];
+				//$user->created = Time::now();
+				//$user->modified = Time::now();
+
+				if ($this->Users->save($user)) {
+					/* if (!empty($familyMembersData)) {
+						//print_r($familyMembersData); exit;
+						$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
+						$dirUsers = WWW_ROOT.'uploads'.DS.'users';
+						if (!is_dir(dirname($dirUsers))) {
+							mkdir(dirname($dirUsers), 0755, true);
+						}
+						foreach($familyMembersData as $member){
+							$filename = $member['profile_picture'];
+							$sourcePath = $dirTemp.DS.$filename ;
+							$targetPath = $dirUsers.DS.$filename;
+							if (file_exists($sourcePath)) {
+								//mkdir($targetDir, 0775, true);
+								if (copy($sourcePath, $targetPath)) {
+									unlink($sourcePath); // Delete original
+								} 
+							}
+						}					
+					}*/
+					//$session->delete('UserRegistrationData');
+					//$session->delete('FamilyMembersData');
+					$this->Flash->success(__('<div class="alert alert-success" role="alert">परिचय पत्र सफलतापूर्वक सहेजा गया है।.</div>'));
+					return $this->redirect(['action' => 'thankyou']);
+				}
+				$this->Flash->error(__('<div class="alert alert-danger" role="alert">परिचय विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।</div>'));
+				//$session = $this->request->getSession();
+            	//$session->write('UserRegistrationData', $data);
+				//$this->Flash->success(__('Parichay Details has been saved.'));
+				//return $this->redirect(['action' => 'familyMembers']);
 				//return $this->redirect(['action' => 'thankyou']);
 			}			
-			$this->Flash->error(__('Unable to save Parichay Details. Please try again'));
+			$this->Flash->error(__('<div class="alert alert-danger" role="alert">परिचय विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।</div>'));
 		}
 
 		$this->set(compact('user'));	
