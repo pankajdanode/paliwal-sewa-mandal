@@ -36,11 +36,18 @@ $reletionHindi = [
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-6">
+             <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
+          </div>
+        </div>
+
         <div class="row">
           <div class="col-lg-12">
+            
             <div class="form-wrapper" data-aos="fade-up" data-aos-delay="400">
 
-              <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?>  
+             
  	
  	            <?php echo $this->Form->create($user,['id'=>'registerform','class'=>'needs-validation', 'name'=>'registerform', 'novalidate'=>'novalidate']);?>
 
@@ -265,7 +272,7 @@ $reletionHindi = [
                   </div> 
                   <div class="text-center">
                     
-                    <?php //echo htmlspecialchars_decode($this->Html->link('Clear All','javascript:void(0);',['title'=>'Clear All Parichay','class'=>'btn btn-lg btn-primary btn-info btn-float', 'onclick'=>"confirmClearAll();"])); ?> &nbsp; &nbsp;
+                    <?php echo htmlspecialchars_decode($this->Html->link('Clear All','javascript:void(0);',['title'=>'Clear All Parichay','class'=>'btn btn-lg btn-primary btn-info btn-float', 'onclick'=>"confirmClearAll();"])); ?> &nbsp; &nbsp;
                     <?php echo $this->Form->button(__('सबमिट करें'),['class'=>'btn btn-login btn-danger btn-float']); ?>
                   </div>
 
@@ -456,12 +463,45 @@ $reletionHindi = [
   (() => {
     'use strict';
 
-    const forms = document.querySelectorAll('.needs-validation');
-    Array.from(forms).forEach(form => {
+    const registerform = document.querySelectorAll('#registerform');
+    Array.from(registerform).forEach(form => {
       form.addEventListener('submit', event => {
+        event.preventDefault();
         if (!form.checkValidity()) {
-          event.preventDefault();
+          //event.preventDefault();
           event.stopPropagation();
+        }else{
+          const memberInputs = document.querySelectorAll('input[name="members[]"]');
+          const count = memberInputs.length;
+          if (count === 0) {
+            Swal.fire({
+              icon: 'error',
+              title: 'कोई परिवार सदस्य नहीं जोड़ा गया',
+              text: 'कृपया फॉर्म सबमिट करने से पहले कम से कम एक परिवार सदस्य जोड़ें।',
+            });
+            return; // Stop form submission
+          }
+
+          Swal.fire({
+            title: 'क्या आप सुनिश्चित हैं?',
+            text: 'क्या आप वाकई यह सभी परिचय विवरण सबमिट करना चाहते हैं?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'हाँ, सबमिट करें!',
+            cancelButtonText: 'रद्द करें',
+            customClass: {
+              confirmButton: 'btn btn-success me-2',
+              cancelButton: 'btn btn-secondary'
+            },
+            buttonsStyling: false
+          }).then((result) => {
+            if (result.isConfirmed) {              
+              form.submit();
+              //window.location.href = `/users/clear-parichay-patra/`;
+
+              //return;
+            }
+          });
         }
 
         form.classList.add('was-validated');
@@ -593,12 +633,12 @@ $reletionHindi = [
 function confirmDeleteMember(memberID) {
   //alert(memberID); return false;
   Swal.fire({
-    title: 'Are you sure?',
-    text: 'You want to delete this family member ! ',
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस परिवार सदस्य को हटाना चाहते हैं? ',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonText: 'Yes, clear it!',
-    cancelButtonText: 'Cancel',
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
     customClass: {
       confirmButton: 'btn btn-danger me-2',
       cancelButton: 'btn btn-secondary'
@@ -623,15 +663,18 @@ function confirmDeleteMember(memberID) {
   });
 }
 
+
+
+
 function confirmClearAll() {
   //alert(keyId); return false;
   Swal.fire({
-    title: 'Are you sure?',
-    text: 'You want to clear all this parichay details ! ',
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'आप सभी परिचय विवरण मिटाना चाहते हैं! ',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonText: 'Yes, clear it!',
-    cancelButtonText: 'Cancel',
+    confirmButtonText: 'हाँ, इसे साफ़ करें!',
+    cancelButtonText: 'रद्द करें',
     customClass: {
       confirmButton: 'btn btn-danger me-2',
       cancelButton: 'btn btn-secondary'
