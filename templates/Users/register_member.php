@@ -1,15 +1,16 @@
 <?php 
+use Cake\Core\Configure;
+
 $session = $this->getRequest()->getSession();
 $userData = $session->read('UserRegistrationData'); //print_r($userData); //exit;
-$statesHindi = [
-    'आंध्र प्रदेश' => 'आंध्र प्रदेश', 'अरुणाचल प्रदेश' => 'अरुणाचल प्रदेश', 'असम' => 'असम', 'बिहार' => 'बिहार', 'छत्तीसगढ़' => 'छत्तीसगढ़', 'गोवा' => 'गोवा', 'गुजरात' => 'गुजरात', 'हरियाणा' => 'हरियाणा', 'हिमाचल प्रदेश' => 'हिमाचल प्रदेश', 'झारखंड' => 'झारखंड', 'कर्नाटक' => 'कर्नाटक', 'केरल' => 'केरल', 'मध्य प्रदेश' => 'मध्य प्रदेश', 'महाराष्ट्र' => 'महाराष्ट्र', 'मणिपुर' => 'मणिपुर', 'मेघालय' => 'मेघालय', 'मिज़ोरम' => 'मिज़ोरम', 'नगालैंड' => 'नगालैंड', 'ओडिशा' => 'ओडिशा', 'पंजाब' => 'पंजाब', 'राजस्थान' => 'राजस्थान', 'सिक्किम' => 'सिक्किम', 'तमिलनाडु' => 'तमिलनाडु', 'तेलंगाना' => 'तेलंगाना', 'त्रिपुरा' => 'त्रिपुरा', 'उत्तर प्रदेश' => 'उत्तर प्रदेश', 'उत्तराखंड' => 'उत्तराखंड', 'पश्चिम बंगाल' => 'पश्चिम बंगाल', 'अंडमान और निकोबार द्वीपसमूह' => 'अंडमान और निकोबार द्वीपसमूह', 'चंडीगढ़' => 'चंडीगढ़', 'दादरा और नगर हवेली और दमन और दीव' => 'दादरा और नगर हवेली और दमन और दीव', 'दिल्ली' => 'दिल्ली', 'जम्मू और कश्मीर' => 'जम्मू और कश्मीर', 'लद्दाख' => 'लद्दाख', 'लक्षद्वीप' => 'लक्षद्वीप', 'पुदुचेरी' => 'पुदुचेरी'
-];
-$gotraHindi = [
-    'पराशर' => 'पराशर', 'पराशर' => 'गर्ग', 'भारद्वाज' => 'भारद्वाज', 'वशिष्ठ' => 'वशिष्ठ', 'कौशिक' => 'कौशिक', 'शांडिल्य' => 'शांडिल्य', 'उपमन्यु' => 'उपमन्यु', 'कश्यप' => 'कश्यप', 'अत्रि' => 'अत्रि', 'वात्स्यायन' => 'वात्स्यायन', 'मुदगल' => 'मुदगल', 'कौंडिल्य' => 'कौंडिल्य', 'जातुकर्ण' => 'जातुकर्ण '
-]; 
-$reletionHindi = [
-    'पिता' => 'पिता', 'माता' => 'माता', 'पत्नी' => 'पत्नी', 'पुत्र' => 'पुत्र', 'पुत्री' => 'पुत्री', 'बहू' => 'बहू', 'भाई' => 'भाई', 'बहन' => 'बहन', 'दामाद' => 'दामाद', 'पौत्र (पोता)' => 'पौत्र (पोता)', 'पौत्री (पोती)' => 'पौत्री (पोती)', 'देवर' => 'देवर', 'जेठ' => 'जेठ ', 'भाभी'=>'भाभी', 'अन्य'=>'अन्य'
-];
+$gender = Configure::read('gender'); //print_r($gender); exit;
+$statesHindi = Configure::read('states'); //print_r($statesHindi); exit;
+$gotraHindi = Configure::read('gotras'); //print_r($gotraHindi); exit; upjatis
+$upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
+$reletionHindi = Configure::read('reletions'); //print_r($reletionHindi); exit;
+$marital_statuses = Configure::read('marital_statuses'); //print_r($marital_statuses); exit;
+$bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
+
 ?>
 
 <!-- Page Title -->
@@ -97,7 +98,7 @@ $reletionHindi = [
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-list"></i></span>                      
 
-                      <?php echo $this->Form->input('user_detail.gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>array('पुरुष'=>'पुरुष', 'महिला'=>'महिला', 'अन्य'=>'अन्य'),'empty'=>' -- लिंग चुनें* -- ','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Gender",'required'=>true, 'value'=>$userData['user_detail']['gender'] ?? ''));  ?>
+                      <?php echo $this->Form->input('user_detail.gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>' -- लिंग चुनें* -- ','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Gender",'required'=>true, 'value'=>$userData['user_detail']['gender'] ?? ''));  ?>
                       <div class="invalid-feedback">
                         लिंग चुनें.
                       </div>
@@ -125,7 +126,10 @@ $reletionHindi = [
                   <div class="col-md-4 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-list"></i></span>     
-                      <?php echo $this->Form->input('user_detail.upjati',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उपजाती*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['upjati'] ?? '']);?>
+                      <?php 
+                      //echo $this->Form->input('user_detail.upjati', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$upjatisHindi,'empty'=>' -- उपजाती चुनें* -- ','id'=>'upjati','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"उपजाती",'required'=>true, 'value'=>$userData['user_detail']['upjati'] ?? ''));
+
+                      echo $this->Form->input('user_detail.upjati',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उपजाती*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['upjati'] ?? '']);?>
                       <div class="invalid-feedback">उपजाती</div>
 
                     </div>
@@ -209,7 +213,7 @@ $reletionHindi = [
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
 
-                      <?php echo $this->Form->input('user_detail.address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पूर्ण डाक पता*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['address'] ?? '']);?>
+                      <?php echo $this->Form->input('user_detail.address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पूर्ण डाक पता*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['address'] ?? '', 'id'=>"mainAddress"]);?>
                       <div class="invalid-feedback">पूर्ण डाक पता</div>
 
                     </div>
@@ -237,12 +241,12 @@ $reletionHindi = [
                       <table class="table table-bordered" id="memberTable">
                         <thead class="table-light">
                           <tr>
-                            <th width="20%">परिवार प्रमुख से संबंध</th>
-                            <th width="35%">नाम</th>
-                            <th width="10%">वैवाहिक स्थिति</th>
+                            <th width="10%">परिवार प्रमुख से संबंध</th>
+                            <th width="20%">नाम</th>
+                            <th width="40%">वैवाहिक स्थिति</th>
                             <th width="10">आयु</th>
                             <th width="10%">लिंग</th>
-                            <th width="15%">क्रियाएँ</th>
+                            <th width="10%">क्रियाएँ</th>
                           </tr>
                         </thead>
                         <tbody id="memberTableBody">
@@ -335,7 +339,7 @@ $reletionHindi = [
 
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <?php echo $this->Form->input('gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>array('पुरुष'=>'पुरुष', 'महिला'=>'महिला', 'अन्य'=>'अन्य'),'empty'=>'लिंग चुनें','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"लिंग चुनें",'required'=>true, 'id'=>"fm_gender"));  ?>
+                <?php echo $this->Form->input('gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>'लिंग चुनें','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"लिंग चुनें",'required'=>true, 'id'=>"fm_gender"));  ?>
                 <div class="invalid-feedback"> लिंग चुनें. </div>
               </div> 
             </div>  
@@ -364,7 +368,7 @@ $reletionHindi = [
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-person"></i></span>                  
 
-                  <?php echo $this->Form->input('blood_group', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>array('A+'=>'A+', 'A−'=>'A−', 'B+'=>'B+', 'B−'=>'B−', 'AB+'=>'AB+', 'AB−'=>'AB−', 'O+'=>'O+', 'O−'=>'O−'),'empty'=>'रक्त समूह','id'=>'BloodGroup','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Blood Group",'required'=>true, 'id'=>"fm_blood_group"));  ?>
+                  <?php echo $this->Form->input('blood_group', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$bloodGroups,'empty'=>'रक्त समूह','id'=>'BloodGroup','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Blood Group",'required'=>true, 'id'=>"fm_blood_group"));  ?>
                   <div class="invalid-feedback"> रक्त समूह. </div>
 
                 </div>    
@@ -401,7 +405,7 @@ $reletionHindi = [
           
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('marital_status', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>array('अविवाहित'=>'अविवाहित', 'विवाहित'=>'विवाहित', 'तलाकशुदा'=>'तलाकशुदा', 'विधवा / विधुर'=>'विधवा / विधुर'),'empty'=>' -- वैवाहिक स्थिति * -- ','id'=>'marital_status','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"वैवाहिक स्थिति",'required'=>true, 'id'=>"fm_marital_status"));  ?>
+              <?php echo $this->Form->input('marital_status', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$marital_statuses,'empty'=>' -- वैवाहिक स्थिति * -- ','id'=>'marital_status','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"वैवाहिक स्थिति",'required'=>true, 'id'=>"fm_marital_status", 'onchange'=>"toggleDivIfMarried();"));  ?>
               <div class="invalid-feedback">वैवाहिक स्थिति.</div>
               
 
@@ -409,14 +413,49 @@ $reletionHindi = [
          
         </div>
 
-        <div class="row mb-3">
+        <div class="row mb-3" id="ifMarried" style="display:none;">
+
+            <h5>अगर शादीशुदा हैं, तो वैवाहिक विवरण दर्ज करें</h5>
+
             <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
-              <?php echo $this->Form->input('marital_details',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"अगर शादीशुदा हैं, तो वैवाहिक विवरण दर्ज करें।.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_details"]);?>
-            </div>          
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <?php echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार के मुख्य व्यक्ती का नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
+            </div>
+            
+            
+            <div class="input-group mt-3">
+                <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
+                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
+              
+            </div>
+
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_city',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"नगर / शहर",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_city"]);?>
+              
+            </div>
+
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_state', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$statesHindi,'empty'=>' -- राज्य चुनें* -- ','id'=>'State','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"राज्य",'required'=>false, 'id'=>"fm_marital_state"));  ?>   
+            </div>
+             
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_mobile',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"मोबाईल नंबर",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_mobile"]);?>
+              
+            </div>
+
+            <hr class="mt-3" />
         </div>
 
         <div class="row mb-3">
+            <div class="input-group">
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="copyAddress" onchange="copyMainAddress();">
+                <label class="form-check-label" for="copyAddress">Same as Main Address</label>
+              </div>
+            </div>
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
               <?php echo $this->Form->input('present_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"वर्तमान पता*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_present_address"]);?>
@@ -544,8 +583,18 @@ $reletionHindi = [
           const blood_group = document.getElementById('fm_blood_group').value.trim();
           const education = document.getElementById('fm_education').value.trim();
           const employment = document.getElementById('fm_employment').value.trim();
-          const marital_status = document.getElementById('fm_marital_status').value.trim();
-          const marital_details = document.getElementById('fm_marital_details').value.trim();
+          var marital_status = document.getElementById('fm_marital_status').value.trim();
+          const maritalStatuses = <?php echo json_encode($marital_statuses);?>;
+          var isMarried = maritalStatuses[marital_status];
+          var marital_full_name = document.getElementById('fm_marital_full_name').value.trim();
+          var marital_full_address = document.getElementById('fm_marital_full_address').value.trim();
+          var marital_city = document.getElementById('fm_marital_city').value.trim();
+          var marital_state = document.getElementById('fm_marital_state').value.trim();
+          var marital_mobile = document.getElementById('fm_marital_mobile').value.trim();
+          var maritalDetails ='';
+          if(marital_status ==='2'){
+            maritalDetails ='<br>परिवार के मुख्य व्यक्ती का नाम* - '+marital_full_name+' <br> पूर्ण डाक पता. - '+marital_full_address+'<br> नगर / शहर - '+marital_city+' <br> राज्य - '+marital_state+' <br> मोबाईल नंबर - '+marital_mobile+' ';
+          }
           const present_address = document.getElementById('fm_present_address').value.trim();
           const aboutme = document.getElementById('fm_aboutme').value.trim();
           
@@ -564,7 +613,7 @@ $reletionHindi = [
           row.innerHTML = `
             <td>${reletion}</td>
             <td>${fullName}</td>
-            <td>${marital_status}</td>
+            <td><b>${isMarried}</b> ${maritalDetails}</td>
             <td>${age}</td>
             <td>${gender}</td>
             <td>
@@ -575,7 +624,7 @@ $reletionHindi = [
           memberTableBody.appendChild(row);  
           
           let familyMembersArray = [];
-          const newMember = { reletion_with_family_head: reletion, full_name: fullName, gender: gender, age: age, dob: formattedDOB, blood_group: blood_group, education: education, employment: employment, marital_status: marital_status, marital_details: marital_details, present_address: present_address, aboutme: aboutme};
+          const newMember = { reletion_with_family_head: reletion, full_name: fullName, gender: gender, age: age, dob: formattedDOB, blood_group: blood_group, education: education, employment: employment, marital_status: marital_status, marital_full_name: marital_full_name, marital_full_address: marital_full_address, marital_city: marital_city, marital_state: marital_state, marital_mobile: marital_mobile, present_address: present_address, aboutme: aboutme};
           // Add to the array
           familyMembersArray.push(newMember);
           const memberIndex = familyMembersArray.length - 1;
@@ -618,6 +667,9 @@ $reletionHindi = [
             });
           }
           // Hide the modal
+          const ifMarriedDiv = document.getElementById('ifMarried');
+          ifMarriedDiv.style.display = 'none';
+
           modal.hide();
           
 
@@ -688,6 +740,31 @@ function confirmClearAll() {
       window.location.href = `/users/clear-parichay-patra/`;
     }
   });
+}
+
+function toggleDivIfMarried() {
+    //alert('showIfMarried'); //return false;
+    const select = document.getElementById('fm_marital_status'); //alert(select.value); 
+    const ifMarriedDiv = document.getElementById('ifMarried');
+
+    if (select.value === '2') {
+      ifMarriedDiv.style.display = 'block';
+    } else {
+      ifMarriedDiv.style.display = 'none';
+    }
+  
+}
+
+function copyMainAddress() {
+      const main = document.getElementById('mainAddress').value;
+      const presentInput = document.getElementById('fm_present_address');
+      const checkbox = document.getElementById('copyAddress');
+
+      if (checkbox.checked) {
+        presentInput.value = main;
+      } else {
+        presentInput.value = '';
+      }
 }
 
 

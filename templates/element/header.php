@@ -36,11 +36,11 @@ if($this->getRequest()->getParam('submenu')){
                 <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> हमारे बारे में','/aboutus',['title'=>'हमारे बारे में','class'=>($menu == 'about' ? 'active' : '')])); ?>
                 </li>
-                 
+                 <!--
                 <li>
                     <?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> हमारे बारे में','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
-                    <?php echo htmlspecialchars_decode($this->Html->link('प्रधान कार्यालय','/head-office',['title'=>'प्रधान कार्यालय','class'=>($submenu == 'head-office' ? 'active' : '')])); ?>
-                </li>
+                    <?php //echo htmlspecialchars_decode($this->Html->link('प्रधान कार्यालय','/head-office',['title'=>'प्रधान कार्यालय','class'=>($submenu == 'head-office' ? 'active' : '')])); ?>
+                </li> -->
                 <!--
                 <li class="dropdown">
                     <?php //echo htmlspecialchars_decode($this->Html->link('<span>About Paliwaal</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','/aboutus',['title'=>'About Us','class'=>($menu == 'about' ? 'active' : '')])); ?>
@@ -53,19 +53,21 @@ if($this->getRequest()->getParam('submenu')){
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('Disinguished Paliwaal','/disinguished-paliwaal',['title'=>'Disinguished Paliwaal','class'=>($submenu == 'disinguished-paliwaal' ? 'active' : '')])); ?></li>
                     </ul>
                 </li> -->
-                <!--
                 <li class="dropdown">
                     
-                    <?php //echo htmlspecialchars_decode($this->Html->link('<span>Office Bearers</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Office Bearers','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('<span>पदाधिकारी</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'पदाधिकारी','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
                     <ul>
-                        <li class=""><?php //echo htmlspecialchars_decode($this->Html->link('Head Office','/head-office',['title'=>'Head Office','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
-                        
-                        <li><?php //echo htmlspecialchars_decode($this->Html->link('Advisory Committee','/advisory-committee',['title'=>'Advisory Committee','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
+                        <li class=""><?php echo htmlspecialchars_decode($this->Html->link('प्रधान कार्यालय','/head-office',['title'=>'प्रधान कार्यालय','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('सभी अध्यक्ष','/all-presidents',['title'=>'सभी अध्यक्ष','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
+                         <li><?php echo htmlspecialchars_decode($this->Html->link('सलाहकार समिति','/advisory-committee',['title'=>'सलाहकार समिति','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
+                        <!--
+                        <li><?php //echo htmlspecialchars_decode($this->Html->link('सलाहकार समिति','/advisory-committee',['title'=>'सलाहकार समिति','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('All Presidents','/all-presidents',['title'=>'All Presidents','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('Block Members','/block-members',['title'=>'Block Members','class'=>($submenu == 'block-members' ? 'active' : '')])); ?></li>
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('Our Coordinators','/our-coordinators',['title'=>'Our Coordinators','class'=>($submenu == 'our-coordinators' ? 'active' : '')])); ?></li>
+                        -->
                     </ul>
-                </li>-->
+                </li>
                 <!--
                 <li class="dropdown">                    
                     <?php //echo htmlspecialchars_decode($this->Html->link('<span>Parichay Sammelan</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Parichay Sammelan','class'=>($menu == 'parichay' ? 'active' : '')])); ?>
