@@ -419,7 +419,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <?php echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार के मुख्य व्यक्ती का नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
+                <?php echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पूर्ण नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
             </div>
             
             
