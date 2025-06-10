@@ -419,8 +419,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <?php //echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पति/पत्नी का नाम, ससुराल / मायका का पता पूर्ण नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
-                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>5, 'placeholder'=>"पति/पत्नी का नाम, सास/ससुर/मायका/माता/पिता का पूर्ण नाम इत्यादी वैवाहिक विवरण दर्ज करें *.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
+                <?php //echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पति/पत्नी का नाम, ससुराल/मायका का पता पूर्ण नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
+                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>5, 'placeholder'=>"पति/पत्नी, सास/ससुर/मायका/माता/पिता का पूर्ण नाम इत्यादी वैवाहिक विवरण दर्ज करें *.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_name"]);?>
             </div>
             
             
@@ -593,8 +593,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
           var marital_state = document.getElementById('fm_marital_state').value.trim();
           var marital_mobile = document.getElementById('fm_marital_mobile').value.trim();
           var maritalDetails ='';
-          if(marital_status ==='2'){
-            maritalDetails ='<br>परिवार के मुख्य व्यक्ती का नाम* - '+marital_full_name+' <br> पूर्ण डाक पता. - '+marital_full_address+'<br> नगर / शहर - '+marital_city+' <br> राज्य - '+marital_state+' <br> मोबाईल नंबर - '+marital_mobile+' ';
+          if(marital_status ==='2' &&  !['पिता', 'माता'].includes(reletion)){
+            maritalDetails ='<br>पति/पत्नी, सास/ससुर/मायका/माता/पिता का पूर्ण नाम इत्यादी वैवाहिक विवरण * - <br>'+marital_full_name+' <br> पूर्ण डाक पता. - '+marital_full_address+'<br> नगर / शहर - '+marital_city+' <br> राज्य - '+marital_state+' <br> मोबाईल नंबर - '+marital_mobile+' ';
           }
           const present_address = document.getElementById('fm_present_address').value.trim();
           const aboutme = document.getElementById('fm_aboutme').value.trim();
@@ -745,10 +745,11 @@ function confirmClearAll() {
 
 function toggleDivIfMarried() {
     //alert('showIfMarried'); //return false;
+    const reletion = document.getElementById('fm_reletion_with_family_head'); //alert(reletion.value);
     const select = document.getElementById('fm_marital_status'); //alert(select.value); 
     const ifMarriedDiv = document.getElementById('ifMarried');
 
-    if (select.value === '2') {
+    if (select.value === '2' && !['पिता', 'माता'].includes(reletion.value)) {
       ifMarriedDiv.style.display = 'block';
     } else {
       ifMarriedDiv.style.display = 'none';
