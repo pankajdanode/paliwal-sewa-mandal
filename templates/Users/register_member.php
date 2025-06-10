@@ -420,7 +420,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <?php //echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पति/पत्नी का नाम, ससुराल / मायका का पता पूर्ण नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
-                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"पति/पत्नी का नाम, ससुर/सास/मायका का पूर्ण नाम इत्यादी वैवाहिक विवरण दर्ज करें *.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
+                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>5, 'placeholder'=>"पति/पत्नी का नाम, सास/ससुर/मायका/माता/पिता का पूर्ण नाम इत्यादी वैवाहिक विवरण दर्ज करें *.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
             </div>
             
             
