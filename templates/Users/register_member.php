@@ -415,17 +415,18 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
         <div class="row mb-3" id="ifMarried" style="display:none;">
 
-            <h5>अगर शादीशुदा हैं, तो वैवाहिक विवरण दर्ज करें</h5>
+            <h6>अगर शादीशुदा हैं, तो पति/पत्नी का नाम, ससुराल/मायका का पूर्ण नाम, पता इत्यादी वैवाहिक विवरण दर्ज करें</h6>
 
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <?php echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार के मुख्य व्यक्ती का नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
+                <?php //echo $this->Form->input('marital_full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पति/पत्नी का नाम, ससुराल / मायका का पता पूर्ण नाम*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_full_name"]);?>
+                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"पति/पत्नी का नाम, ससुर/सास/मायका का पूर्ण नाम इत्यादी वैवाहिक विवरण दर्ज करें *.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
             </div>
             
             
             <div class="input-group mt-3">
                 <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
-                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
+                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>3, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
               
             </div>
 
