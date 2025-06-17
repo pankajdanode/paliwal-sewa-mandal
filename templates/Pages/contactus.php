@@ -53,8 +53,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <div class="icon-box">
                 <i class="bi bi-telephone"></i>
               </div>
-              <h3>संपर्क नंबर</h3>
-              <p>मोबाइल : <span><?php echo Configure::read('ADMIN_CONTACT');?><br>
+              <h3>संपर्क नंबर</h3> फोन नंबर
+              <p>फोन नंबर : <span><?php echo Configure::read('ADMIN_CONTACT');?><br>
+              <!-- <p>मोबाइल : <span><?php //echo Configure::read('ADMIN_CONTACT');?><br> -->
                 ईमेल : <?php echo Configure::read('SERVER_ADMIN');?> </p>
             </div>
           </div>
