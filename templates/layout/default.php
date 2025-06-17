@@ -3,10 +3,9 @@ use Cake\Core\Configure;
 //$session = $this->request->session();
 $session = $this->getRequest()->getSession();
 $userData = $session->read('User'); //print_r($userData); exit;
-if ($userData) {
+if (isset($userData['type']) && $userData['type'] !='') {
     $userType = $userData['type'];
 }
-
 
 ?>
 

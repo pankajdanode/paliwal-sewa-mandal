@@ -22,7 +22,7 @@ use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
 use Cake\I18n\Time;
-
+use Cake\Mailer\MailerAwareTrait;
 /**
  * Static content controller
  *
@@ -32,7 +32,8 @@ use Cake\I18n\Time;
  */
 class UsersController extends AppController
 {
-    // ✅ Declare properties explicitly
+    use MailerAwareTrait;
+	//Declare properties explicitly
     protected \App\Model\Table\UserDetailsTable $UserDetails;
     protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
 	
@@ -45,7 +46,8 @@ class UsersController extends AppController
         
     }
     
-	public function registerMember(){		
+	public function registerMember(){	
+		$session = $this->request->getSession();	
 		$this->set("pageTitle","Parichay Online Registration");
 		$this->set('menu', 'parichay');
 		$this->set('submenu', 'parichay-online-registration');
@@ -90,6 +92,7 @@ class UsersController extends AppController
 				//$user->modified = Time::now();
 
 				if ($this->Users->save($user)) {
+					//print_r($user); exit;
 					/* if (!empty($familyMembersData)) {
 						//print_r($familyMembersData); exit;
 						$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
@@ -110,7 +113,18 @@ class UsersController extends AppController
 						}					
 					}*/
 					//$session->delete('UserRegistrationData');
-					//$session->delete('FamilyMembersData');
+					//$session->delete('FamilyMembersData');					
+					$session->write('User.unique_id', $user->unique_id);
+					// Send Email Notification to Member and Admin
+					try {
+						
+						$this->getMailer('User')->send('parichay', [$user]); 
+						$this->getMailer('User')->send('parichaytoadmin', [$user]);           
+						//$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
+					} catch (\Exception $e) {
+						//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+					}
+
 					$this->Flash->success(__('<div class="alert alert-success" role="alert">परिचय पत्र सफलतापूर्वक सहेजा गया है।.</div>'));
 					return $this->redirect(['action' => 'thankyou']);
 				}
@@ -378,6 +392,187 @@ class UsersController extends AppController
 		$this->set("pageTitle","Thank You");
 		$this->set('menu', 'thankyou');
 	}
+
+	public function downloadparichaypatra($uniqueID=null){
+		
+		//Configure::write('debug', 2);
+		$this->autoRender = false;
+		//echo 'downloadparichaypatra'; exit; 
+		$this->set("pageTitle","Download Parichay Patra");
+		$this->set('menu', 'parichay');
+		$this->set('submenu', 'parichay-online-registration');
+		$session = $this->request->getSession();
+        $userData = $session->read('User');
+		if(isset($userData['unique_id']) && $userData['unique_id'] !=''){
+			$uniqueID = $userData['unique_id'];
+		}		
+		$user = $this->Users->find()->where(['Users.unique_id' => $uniqueID])->contain(['UserDetails', 'FamilyMembers'])->first(); 
+		//print_r($user); exit;
+		$marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
+		// Include mpdf vendor for pdf generation
+		require_once(ROOT.DS.'vendor'.DS.'mpdf'.DS.'mpdf'.DS.'src'.DS.'Mpdf.php');
+		
+		//$img_url =  Router::url($img,true); //echo $img_url; exit;
+		$logo = WWW_ROOT.'/img/logo-main.png';
+		$summary='<h2 style="font-family:notodev;" align="center">परिचय पत्र - <strong>'.$user->unique_id.' </strong></h2><br>';
+		$summary .= '<table style=" width: 100%; margin-bottom: 20px; padding: 8px; background: #EEEEEE; border-left: 4px solid rgb(2, 39, 54); ">';
+		$summary .= '<tr> 
+		 	<td><b>परिवार के मुख्य व्यक्ती का नाम</b> - '.trim($user->user_detail->full_name).' </td>
+			<td><b>ई-मेल</b> - '.trim($user->username).'</td> 
+			</tr>';
+		$summary .= '<tr> 
+		 	<td><b>मोबाईल नंबर</b> - '.trim($user->user_detail->mobile).' </td>
+			<td>'.trim($user->user_detail->gender).', <b>रक्त समूह</b> - '.trim($user->user_detail->blood_group).'</td> 
+			</tr>';
+		$summary .= '<tr> 		 	
+			<td><b>गोत्र</b> - '.trim($user->user_detail->gotra).', <b>उपजाती </b> - '.trim($user->user_detail->upjati).' </td> 
+			<td><b>राजस्थान  का  मूल गाव</b> - '.trim($user->user_detail->marwad_gaon).' </td>
+			</tr>';
+		$summary .= '<tr> 
+		 	
+			<td><b>राज्य</b> - '.trim($user->user_detail->state).', <b>जिला </b> - '.trim($user->user_detail->district).' </td> 
+			<td><b>तहसील/तालुका/प्रखंड</b> - '.trim($user->user_detail->sub_district).' </td>
+			</tr>';
+		$summary .= '<tr> 		 	
+			<td><b>पिन कोड (डाक-कोड)</b> - '.trim($user->user_detail->pincode).' </td> 
+			<td><b>पूर्ण डाक पता</b> - '.trim($user->user_detail->address).' </td>
+			</tr>';
+		$summary .= '<tr> 
+		 	<td>&nbsp;</td> 
+			<td>&nbsp;</td> 
+			</tr>';
+		$summary .= '</table>';
+
+		$summary .='<h4 align="center">परिवार के सदस्य</h4><br>';
+
+		if(isset($user->family_members) && !empty($user->family_members)){
+			$summary .= '<table class="TFamilytable" style="">';
+			$summary .= '<thead><tr> 
+		 				<th width="10%">परिवार प्रमुख से संबंध</th>
+						<th width="40%">नाम, अन्य जानकारी</th> 						
+						<th width="10%">वैवाहिक स्थिति	</th> 
+						<th width="40%">वैवाहिक विवरण</th> 
+						
+						</tr></thead>'; 
+			$summary .= '<tbody>';
+			foreach($user->family_members as $fmember){
+				$relation = $fmember->reletion_with_family_head;
+				$dob = $fmember->dob->format('l, d F Y');
+				$summary .= '<tr>';
+				$summary .= ' <td valign="top">'.trim($relation).'</td>';
+				$summary .= '<td>
+				<b>नाम</b> - '.trim($fmember->full_name).' <br>
+				'.$fmember->gender.', <b>आयु</b> - '.$fmember->age.', <b>रक्त समूह</b> - '.trim($fmember->blood_group).'<br>
+				<b>जन्म तिथि</b> - '.$dob.',<br>
+				<b>उच्च शिक्षा</b> - '.trim($fmember->education).',<br>
+				<b>रोज़गार/व्यवसाय</b> - '.trim($fmember->employment).' <br>
+				<b>वर्तमान पता</b> - '.trim($fmember->present_address).' <br>
+				<b>व्यक्तित्व के बारे में</b> - '.trim($fmember->aboutme).'
+				</td>';
+				$summary .='<td>'.trim($fmember->marital_status).' </td>';
+				$summary .='<td>';
+				if($fmember->marital_status=='विवाहित'){
+					$title_1 = $marital_titles[$relation]['title_1'];
+					$title_2 = $marital_titles[$relation]['title_2'];
+					$summary .= '
+					<b>'.$title_1.'</b> - '.trim($fmember->marital_full_name).' <br>
+					<b>'.$title_2.'</b> - '.trim($fmember->marital_full_address).' <br>
+					<b>गोत्र</b> - '.trim($fmember->marital_gotra).', <b>उपजाती</b> - '.trim($fmember->marital_upjati).' <br>
+					<b>नगर/शहर</b> - '.trim($fmember->marital_city).' <br>
+					<b>राज्य</b> - '.trim($fmember->marital_state).' <br>
+					<b>मोबाईल नंबर</b> - '.trim($fmember->marital_mobile).' <br>
+					
+					';
+				}
+				$summary .='</td>';
+
+				$summary .= '</tr>';
+			}
+			$summary .= '</tbody>';
+			$summary .= '</table>';
+		}
+
+		$summary .=' <p> आपका परिचय पत्र सफलतापूर्वक प्राप्त हो गया है। आपका सदस्य पहचान क्रमांक <strong>'.$user->unique_id.' </strong> है। कृपया इसे संभालकर रखें। हमारी टीम आपके द्वारा भेजी गई जानकारी की समीक्षा करेगी और शीघ्र ही आपसे संपर्क करेगी।.<br> यदि आपके कोई प्रश्न हों, तो कृपया हमसे संपर्क करने में संकोच न करें । </p> <p>परिचय पत्र की जानकारी में सुधार के लिए <strong>एडमिन से संपर्क करें</strong>।<br> संपर्क नंबर: <strong>'.Configure::read('ADMIN_CONTACT').'</strong> <br> संपर्क ई-मेल : <strong>'.Configure::read('SERVER_ADMIN').'</strong> </p> ';
+		
+		$html = '';
+		$string = trim(file_get_contents(WWW_ROOT.'pdftemplates/parichay-patra.html'));
+		//echo $string; exit;
+		$needles = array('{logo}','{summary}');
+		$replacements = array($logo,$summary);
+		$html = str_replace($needles, $replacements, $string);
+		
+		$pdfFilename = 'Parichay-Patra-'.$uniqueID.'.pdf';
+		//$mpdf = new \Mpdf\Mpdf();
+		//$mpdf = new \Mpdf\Mpdf(['c','A4','','' ,'margin_left' => 10, 'margin_right' => 10, 'margin_top' => 5, 'margin_bottom' => 20, 'margin_header' => 5, 'margin_footer' => 10]);
+		$defaultConfig = (new \Mpdf\Config\ConfigVariables())->getDefaults();
+		$fontDirs = $defaultConfig['fontDir'];
+
+		$defaultFontConfig = (new \Mpdf\Config\FontVariables())->getDefaults();
+		$fontData = $defaultFontConfig['fontdata'];
+		
+		$mpdf = new \Mpdf\Mpdf([
+			'mode' => 'utf-8', 
+			'format' => 'A4',
+			'margin_left' => 10,
+			'margin_right' => 10,
+			'margin_top' => 5,
+			'margin_bottom' => 20,
+			'margin_header' => 5,
+			'margin_footer' => 10,
+			'tempDir' => TMP . 'mpdf',  // Use CakePHP's writable tmp folder
+			'fontDir' => array_merge($fontDirs, [WWW_ROOT.'font/Noto_Sans_Devanagari/static/']),
+			'fontdata' => $fontData + [
+				'notodev' => [
+					'R' => 'NotoSansDevanagari-Regular.ttf',
+					'B' => 'NotoSansDevanagari-Bold.ttf',
+					// You can add 'B', 'I', 'BI' if needed
+				]
+			],
+			'default_font' => 'notodev' // Use it as the default font
+		]);
+		$mpdf->SetProtection(array('print'));
+		$mpdf->SetTitle($user->user_detail->full_name);
+		$mpdf->SetAuthor($user->user_detail->full_name);
+		$mpdf->SetWatermarkText("पालीवाल सेवा मंडल");
+		$mpdf->showWatermarkText = true;
+		//$mpdf->watermark_font = 'DejaVuSansCondensed';
+		$mpdf->watermark_font = 'notodev';
+		$mpdf->watermarkTextAlpha = 0.05;
+		$mpdf->SetDisplayMode('fullpage');
+		$mpdf->autoScriptToLang = true;
+		$mpdf->autoLangToFont = true;
+		$mpdf->WriteHTML($html);
+		
+		$mpdf->Output($pdfFilename,'D');
+			
+		
+	}
+
+	public function checkemailparichay(){
+       
+		$user = $this->Users->find()->where(['Users.id' => 1])->contain(['UserDetails', 'FamilyMembers'])->first(); //print_r($user); exit;
+        try {
+            $this->getMailer('User')->send('parichay', [$user]); 
+			$this->getMailer('User')->send('parichaytoadmin', [$user]);           
+			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
+        } catch (\Exception $e) {
+			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+        }
+
+        return $this->redirect(['action' => 'thankyou']);
+    }
+
+
+	public function checkemail(){
+        $data = ['email' => 'pankajdanode13@gmail.com', 'name' => 'Pankaj'];
+        try {
+            $this->getMailer('User')->send('checkemail', [$data]);
+			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
+        } catch (\Exception $e) {
+			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+        }
+        return $this->redirect(['action' => 'thankyou']);
+    }
 
 	
 

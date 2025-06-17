@@ -1,0 +1,272 @@
+<html>
+	<head>
+		<style>
+			  .clearfix:after { content: ""; display: table; clear: both; }
+			  
+			  a { color: #0087C3; text-decoration: none; }
+			  
+			  body {
+				position: relative; width: 21cm; height: 29.7cm;  margin: 0 auto; 
+				color: #555555; background: #FFFFFF;  font-family: Arial, sans-serif; font-size: 10px; 
+			  }
+			  
+			  header { padding: 10px 0; margin-bottom: 20px; border-bottom: 1px solid #AAAAAA; }
+			  
+			  .logo { float: left; width:60%; margin-top: 8px; }	  
+			  
+			  .company {
+				float: right; width:40%; vertical-align:top; 
+			  }
+			  
+			  .details { margin-bottom: 50px; background-color: #ffffff; }
+			  
+			  .client { padding-left: 6px; border-left: 4px solid rgb(2, 39, 54);  }
+
+			  .invoice { float: right; width:50%; vertical-align:top; text-align: right; }
+			  
+			  h2{ color: rgb(5, 23, 31); line-height: 1em; font-size: 15px; font-weight: 600; margin: 0; padding:0; }			 
+			 
+			  h4{color: rgb(4, 43, 59); line-height: 1em; font-size: 15px; font-weight: 600; margin: 0; padding:0;}
+
+			  h5{line-height: 1.5em; font-size: 11px; font-weight: normal; margin: 0; padding:0;}
+
+			  h6{color: #777777; line-height: 1em; font-size: 12px; font-weight: normal; margin: 0; padding:0;}
+			  
+			 
+			  
+			  table { width: 100%; border-collapse: collapse; border-spacing: 0; margin-bottom: 20px; font-size: 1.9em;
+			  }			  
+			  table th, table td {
+				padding: 20px; background: #EEEEEE; text-align: center; 
+				border-bottom: 1px solid #FFFFFF;  
+			  }			  
+			  table th { white-space: nowrap;  font-weight: 600; height:40px; }
+			  table td { text-align: right; font-weight: normal; }
+			  table .desc { text-align: left; }
+			  table .no { font-weight: 600; }
+			  table .tot { font-weight: 600; background:#DDDDDD; color:#000000;  }
+			  table .unit { background: #DDDDDD; }
+			  table .borderBot {border-bottom: 1px solid #AAAAAA;}
+			  table tfoot td {
+				padding: 20px 20px; background: #FFFFFF; border-bottom: none; white-space: nowrap;  
+			  }
+			
+			  
+			  #thanks{ font-size: 12px; margin-bottom: 50px; }
+			  
+			  #notices{ padding-left: 6px; border-left: 2px solid rgb(5, 48, 66); }
+			  
+			  #notices .notice {  }
+			  
+			  footer {
+				color: #777777; width: 100%; height: 30px; position: absolute;
+				bottom: 0; border-top: 1px solid #AAAAAA; padding: 8px 0; text-align: center;
+			  }
+
+			  .column {
+				float: left;
+				width: 33.33%;
+			}
+
+			/* Clear floats after the columns */
+			.row:after {
+				content: "";
+				display: table;
+				clear: both;
+			}
+			</style>
+
+	</head>
+
+	<body>
+			
+			
+		<header class="clearfix" style="width: 100%;">
+				<div class="row">
+
+					<div style="float: left; width: 40%; " align="left"><img src="{logo}" style="height: 70px;"></div>
+
+					<div style="float: left; width: 60%;">
+
+						<div style="text-align: center; padding-bottom:5px;" align="center"><h2>{companyname}</h2></div>
+
+						<div style="float: left; width: 60%;">							
+							{companyaddress}
+							<h5>{companycity} - {companyzip}</h5>
+							<h5>{companyState} - {companyCountry}</h5>
+							<h5>{companyEmail}</h5>				
+						</div>
+						
+						<div style="float: left; width: 40%;">						
+							<h5>CIN : {centercinNumber}</h5>
+							<h5>GSTIN : {centergstNumber}</h5>
+							<h5>PAN : {centerpanNumber}</h5>
+							<h5>IEC : {centeriecNumber}</h5>
+							<h5>Phone : {companyphone}</h5>
+							
+						</div>
+					</div>
+				</div>
+		</header>
+
+		<htmlpagefooter name="myfooter">
+				
+				<div style="border-top: 1px solid #f1f1f1; font-size: 9pt; text-align: center; padding-top: 3mm; ">
+					Page {PAGENO} of {nb} <br>					
+					<p>This document has been created on www.mywahi.com.</p>
+					</div>
+		</htmlpagefooter>
+		<sethtmlpagefooter name="myfooter" value="on" />
+			
+		<main>
+				<h2 align="center">Purchase Invoice</h2><br>
+				<table style="margin-bottom: 20px; background: #ffffff !important;">
+			  		<tr>
+					<td class="client" width="40%" align="left">
+						<h6>Vendor/Supplier:</h6>
+						<h4>{customername}</h4>
+						{customeraddress}
+						<h5>{customerCity}, {customerState} - {customerZip}</h5>
+						<h5>{customerCountry}</h5>
+						<h5>Phone - {customermobile}, {customeremail}</h5>
+						<h5>GSTIN : {gstNumber} , PAN : {panNumber}</h5>
+						
+					</td>
+
+					<td class="invoice" width="40%" align="left">
+						<h6>Ship To:</h6>
+						{shipTo}						
+					</td>
+
+					<td class="invoice" width="20%" align="left">
+						<h4>Purchase Order No: {ordernumber}</h4>
+						<h5>Date of Invoice : {invoicedate}</h5>
+						<h5>Delivery Date   : {duedate}</h5>
+						<h5>Currency        : {customerCurrency}</h5>
+						<h5>Payment Mode    : {paymentType}</h5>
+						<h5>Payment Status  : {paymentstatus}</h5>
+						<h5>Due Date        : {creditPeriod} </h5>
+						
+					</td>
+					</tr>
+				</table>
+
+				<div class="clearfix"> </div>
+				<table border="0" cellspacing="5" cellpadding="5">
+					<thead>
+					<tr>
+						<th class="unit" width="5%"><b>#</b></th>
+						<th class="desc" width="20%"><b>Product</b></th>
+						<th class="unit" width="5%"><b>HSN Code</b></th>
+						<th class="" width="5%"><b>BAR Code</b></th>
+						<th class="unit" width="5%"><b>Qty</b></th>
+						<th class="" width="5%"><b>UoM</b></th>
+						<th class="unit" width="3%"><b>Unit Price</b></th>
+						<th class="" width="10%"><b>Gross</b></th>						
+						<th class="unit" width="3%"><b>Disc</b></th>
+						<th class="" width="5%"><b>Taxable Price</b></th>
+						<th class="unit" width="3%"><b>SGST (%)</b></th>						
+						<th class="" width="5%"><b>SGST</b></th>
+                        <th class="unit" width="3%"><b>CGST (%)</b></th>
+                        <th class="" width="5%"><b>CGST</b></th>                        
+                        <th class="unit" width="3%"><b>IGST (%)</b></th>
+                        <th class="" width="5%"><b>IGST</b></th>
+						<th class="unit" width="10%"><b>Net</b></th>
+					</tr>
+					</thead>
+					<tbody>
+					<!-- ITEMS HERE -->
+			  		{itemshtml}
+					<!-- END ITEMS HERE -->
+					</tbody>
+
+					<tr>
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot"> </th>						
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot"> </th>
+							<th class="tot" align="right"><strong>{taxableprice}</strong></th>
+							<th class="tot"> </th>
+							<th class="tot" align="right"><strong>{sgst}</strong></th>
+							<th class="tot"> </th>						
+							<th class="tot" align="right"><strong>{cgst}</strong></th>
+							<th class="tot"> </th>
+							<th class="tot" align="right"><strong>{igst}</strong></th>
+							<th class="tot"><strong>{totalnet}</strong></th>
+					</tr>
+
+					<tfoot>
+					
+					<tr>
+						<td colspan="16" class="borderBot">Shipping : </td>
+						<td  class="borderBot"><strong>{shipping}</strong></td>
+					</tr>
+					<tr>
+						<td colspan="16"  class="borderBot">Freight : </td>
+						<td  class="borderBot"><strong>{freight}</strong></td>
+					</tr>
+					<tr>
+						<td colspan="16"  class="borderBot">Add. Discount({otherDiscountPer}%) : </td>
+						<td  class="borderBot"><strong>{otherDiscountAmt}</strong></td>
+					</tr>
+                    <tr>
+						<td colspan="16"  class="borderBot">Total Amount : </td>
+						<td  class="borderBot"><strong>{amount}</strong></td>
+                    </tr>
+                    <tr>
+						<td align="right" colspan="17">Amount In Words : <strong>{amountinwords}</strong></td>
+					</tr>
+					</tfoot>
+				</table>
+
+				
+
+				<div id="notices">
+					<div><h5>Additional Information :</h5></div>
+					<div class="notice">{additionalInfo}</div>
+				</div>
+				<br><br>
+				<div id="notices">
+					<div><h5>Terms and Condition :</h5></div>
+					<div class="notice">{termsAndCondition}</div>
+				</div>
+				<br><br>
+				<div id="notices">
+						<div><h5>Note:</h5></div>
+						<div class="notice">{note}</div>
+				</div>
+
+				<br><br><br><br><br>
+
+
+				<div class="row">	
+					<div style="float:left; width:50%"><h5>Authorized Signatory  </h5></div>
+					<div style="float:left; width:50%"><h5><h5>Date - </h5></h5></div>
+						
+				</div>
+				<br>
+				<div class="row">
+
+					<div align="left" style="background:#f1f1f1; padding-top: 6px; padding-bottom: 6px; padding-left: 6px; border-left: 2px solid rgb(2, 41, 58); ">							
+						<h5>Bank Details</h5>
+						A/c Name - {bankAccountName}<br>
+						A/c Number - {bankAccountNumber}<br>
+						Bank  - {bankNameBranch}<br>
+						IFSC - {bankIFSC}<br>
+						MICR - {bankMICR}<br>								
+					</div>
+					
+				</div>
+
+				
+
+
+		</main>
+				
+	</body>
+</html>
