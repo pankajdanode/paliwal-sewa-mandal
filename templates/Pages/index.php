@@ -60,17 +60,19 @@ $userData = $session->read('User'); //print_r($userData); exit;
             </div>
           </div>
 
+          <!-- 
           <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="300">
             <div class="feature-box">
               <div class="feature-icon me-sm-4 mb-3 mb-sm-0">
                 <i class="bi bi-window"></i>
               </div>
               <div class="feature-content">
-                <h3 class="feature-title">वैवाहिक सहायता<!-- Matrimonial Assistance --></h3>
-                <p class="feature-text">समुदाय के सदस्यों को उपयुक्त जीवनसाथी खोजने में सहायता करना।<!-- Helping community members find the right life partners. --></p>
+                <h3 class="feature-title">वैवाहिक सहायता</h3>
+                <p class="feature-text">समुदाय के सदस्यों को उपयुक्त जीवनसाथी खोजने में सहायता करना।</p>
               </div>
             </div>
           </div>
+          -->
 
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
             <div class="feature-box">
@@ -84,23 +86,25 @@ $userData = $session->read('User'); //print_r($userData); exit;
             </div>
           </div>
 
-          
-
-        </div>
-
-        <div class="row feature-boxes">
-
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
             <div class="feature-box">
               <div class="feature-icon me-sm-4 mb-3 mb-sm-0">
                 <i class="bi bi-headset"></i>
               </div>
               <div class="feature-content">
-                <h3 class="feature-title">सांस्कृतिक कार्यक्रम: <!-- Cultural Programs: --></h3>
-                <p class="feature-text">त्योहारों का उत्सव, कार्यक्रमों का आयोजन, और युवाओं की भागीदारी को प्रोत्साहित करना।<!-- Celebrating festivals, hosting events, and encouraging youth participation.</p> -->
+                <h3 class="feature-title">सांस्कृतिक कार्यक्रम: </h3>
+                <p class="feature-text">त्योहारों का उत्सव, कार्यक्रमों का आयोजन, और युवाओं की भागीदारी को प्रोत्साहित करना।
               </div>
             </div>
           </div>
+
+          
+
+        </div>
+
+        <div class="row feature-boxes">
+
+          
           <!--
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="400">
             <div class="feature-box">

@@ -95,6 +95,13 @@ class PagesController extends AppController
 		$this->set('menu', 'office-bearers');	
 		$this->set('submenu', 'all-presidents');	
 		
+	} 
+
+	public function varshikahwal(){
+		$this->set("pageTitle","Varshik Ahwal");
+		$this->set('menu', 'varshikahwal');	
+		$this->set('submenu', 'varshikahwal');	
+		
 	}
 
 	public function blockmembers(){
