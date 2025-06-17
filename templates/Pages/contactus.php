@@ -1,4 +1,6 @@
-<?php 
+<?php
+use Cake\Core\Configure;
+
 $session = $this->getRequest()->getSession();
 $userData = $session->read('User'); //print_r($userData); exit;
 ?>
@@ -36,7 +38,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4 mb-5">
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="info-card">
               <div class="icon-box">
                 <i class="bi bi-geo-alt"></i>
@@ -46,17 +48,18 @@ $userData = $session->read('User'); //print_r($userData); exit;
             </div>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="info-card">
               <div class="icon-box">
                 <i class="bi bi-telephone"></i>
               </div>
               <h3>संपर्क नंबर</h3>
-              <p>मोबाइल : +91 97663 12484<br>
-                ईमेल : info@paliwalsevamandal.org</p>
+              <p>मोबाइल : <span><?php echo Configure::read('ADMIN_CONTACT');?><br>
+                ईमेल : <?php echo Configure::read('SERVER_ADMIN');?> </p>
             </div>
           </div>
 
+          <!--
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
             <div class="info-card">
               <div class="icon-box">
@@ -67,7 +70,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 
               रविवार: बंद</p>
             </div>
-          </div>
+          </div> -->
+
         </div>
 
         <div class="row">
