@@ -110,7 +110,7 @@ $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
                 <br><br>
                 <p>
                 -------- <br>
-                सादर धन्यवाद,, <br>
+                सादर धन्यवाद, <br>
                 टीम <?php echo Configure::read('SITENAME');?> <br>
                 ईमेल : <?php echo Configure::read('SERVER_ADMIN');?><br>
                 फोन : <?php echo Configure::read('ADMIN_CONTACT');?>

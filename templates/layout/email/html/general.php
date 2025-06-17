@@ -177,21 +177,11 @@ use Cake\Core\Configure;
         <!-- Visually Hidden Preheader Text : END -->
 
         <!-- Email Header : BEGIN -->
-        <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="100%" style="margin: auto;" class="email-container">
-        
-        	<!-- <tr>
-				<td style="height:20px;">&nbsp;</td>
-			</tr>
-			 -->
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="1000" style="margin: auto;" class="email-container">
 			
 			<tr>
-				<td style="background:#ffffff; --coach-border-opacity: 1;
-    border-top: 3px solid rgb(188, 183, 182) !important;">
-					<a href="<?php echo Configure::read('SITEURL');?>" title="<?php echo Configure::read('SITENAME');?>"><img src="<?php echo Configure::read('SITEURL').'img/logo-main.png';?>"  height="65px" alt="<?php echo Configure::read('SITENAME');?>" style="padding-left: 150px; padding-top: 10px;" border="0" title="<?php echo Configure::read('SITENAME');?>" ></a>
-
-                    <!-- <h1 style="font-size:24px; font-family: verdana;  font-weight:500; color:#ffffff; padding-top:10px; padding-left:20px;"><a href="<?php //echo Configure::read('SITEURL');?>" title="<?php //echo Configure::read('SITENAME');?>" style="color:#ffffff; text-decoration:none;"><?php //echo Configure::read('SITENAME');?> <br>
-                    <span style="font-size:12px; font-family: verdana;  font-weight:normal; "><?php //echo Configure::read('TAGLINE');?></span>
-                    </a></h1> -->
+				<td style="background:#ffffff; --coach-border-opacity: 1; border-top: 2px solid rgb(188, 183, 182) !important; border-bottom: 2px solid rgb(188, 183, 182) !important;" align="center">
+					<a href="<?php echo Configure::read('SITEURL');?>" title="<?php echo Configure::read('SITENAME');?>"><img src="https://www.paliwalsewamandal.com/img/logo-main.png<?php //echo Configure::read('SITEURL').'img/logo-main.png';?>"  width="800px" height="" alt="<?php echo Configure::read('SITENAME');?>" style="padding-top: 10px; padding-top: 10px;" border="0" title="<?php echo Configure::read('SITENAME');?>" ></a>
 					 
 				</td>
 			</tr>

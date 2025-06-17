@@ -3,7 +3,7 @@
 use Cake\Core\Configure;
 ?>
 
- <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="600" style="margin: auto;" class="email-container">
+ <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="1000" style="margin: auto;" class="email-container">
             
            
             <!-- 1 Column Text : BEGIN -->

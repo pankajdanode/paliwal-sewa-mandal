@@ -14,27 +14,71 @@ if($this->getRequest()->getParam('submenu')){
 
 ?>
 
-<style>
+<style type="text/css">
+    
+   /* body {
+  padding-top: 200px;
+}
 
-</style>
+.logo-wrapper {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1040;
+  transition: all 0.4s ease;
+  background-color: #fff;
+}
+
+.logo-wrapper.shrink {
+  padding: 5px 0;
+}
+
+.logo-wrapper img {
+  max-width: 100%;
+  height: auto;
+  transition: height 0.4s ease;
+}
+
+.logo-wrapper.shrink img {
+  height: 50px;
+  object-fit: contain;
+}
+
+.header {
+  top: 150px;
+  transition: top 0.4s ease;
+}
+
+.logo-wrapper.shrink + #header {
+  top: 80px;
+} */
+  </style>
+  
+  <!-- Logo Section -->
+        <!--<div class="logo-wrapper py-3 text-center shadow-sm">
+            <?php //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'50px','width'=>'', 'id'=>"logo"]),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>($menu == 'home' ? 'active' : '')])); ?>
+        </div> -->
 
 <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container position-relative d-flex align-items-center justify-content-between">
 
-       <?php //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'60','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'align-items-center'])); ?>
-       <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">   
-            <?php echo htmlspecialchars_decode($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'200','width'=>''])); ?> &nbsp;                   
-            <h3 class="sitename"><?php echo Configure::read('SITENAME_MAR');?></h3>
-        </a>
+
+        
+
+       <?php echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'logo d-flex align-items-center me-auto me-xl-0'])); ?>
+       <!-- <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">   
+            <?php //echo htmlspecialchars_decode($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'200','width'=>''])); ?> 
+        </a> -->
+
 
         <nav id="navmenu" class="navmenu">
             <ul>
                 <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>($menu == 'home' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>($menu == 'home' ? 'active' : '')])); ?>
                     </li>
                 
                 <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> हमारे बारे में','/aboutus',['title'=>'हमारे बारे में','class'=>($menu == 'about' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('हमारे बारे में','/aboutus',['title'=>'हमारे बारे में','class'=>($menu == 'about' ? 'active' : '')])); ?>
                 </li>
                  <!--
                 <li>
@@ -55,11 +99,12 @@ if($this->getRequest()->getParam('submenu')){
                 </li> -->
                 <li class="dropdown">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->link('<span>पदाधिकारी</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'पदाधिकारी','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('<span>कार्यकारिणी</span> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'कार्यकारिणी','class'=>($menu == 'office-bearers' ? 'active' : '')])); ?>
                     <ul>
-                        <li class=""><?php echo htmlspecialchars_decode($this->Html->link('प्रधान कार्यालय','/head-office',['title'=>'प्रधान कार्यालय','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('सभी अध्यक्ष','/all-presidents',['title'=>'सभी अध्यक्ष','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
-                         <li><?php echo htmlspecialchars_decode($this->Html->link('सलाहकार समिति','/advisory-committee',['title'=>'सलाहकार समिति','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
+                        <li class=""><?php echo htmlspecialchars_decode($this->Html->link('वर्तमान  कार्यकारिणी','/head-office',['title'=>'वर्तमान  कार्यकारिणी','class'=>($submenu == 'head-office' ? 'active' : '')])); ?></li>
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('१९६५ से २०२५ तक','/all-presidents',['title'=>'१९६५ से २०२५ तक','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('आजीवन सदस्य सूची','/advisory-committee',['title'=>'आजीवन सदस्य सूची','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
+                         <li><?php //echo htmlspecialchars_decode($this->Html->link('सलाहकार समिति','/advisory-committee',['title'=>'सलाहकार समिति','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
                         <!--
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('सलाहकार समिति','/advisory-committee',['title'=>'सलाहकार समिति','class'=>($submenu == 'advisory-committee' ? 'active' : '')])); ?></li>
                         <li><?php //echo htmlspecialchars_decode($this->Html->link('All Presidents','/all-presidents',['title'=>'All Presidents','class'=>($submenu == 'all-presidents' ? 'active' : '')])); ?></li>
@@ -92,6 +137,9 @@ if($this->getRequest()->getParam('submenu')){
                 </li> -->
 
                 <li>
+                    <?php echo htmlspecialchars_decode($this->Html->link('वार्षिक अहवाल','/varshik-ahwal',['title'=>'वार्षिक अहवाल','class'=>($menu == 'varshikahwal' ? 'active' : '')])); ?>
+                </li>
+                <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('मीडिया और समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
                 </li>
                 <!--
@@ -116,3 +164,14 @@ if($this->getRequest()->getParam('submenu')){
 
     </div>
 </header>
+
+<script>
+    /* const logoWrapper = document.querySelector('.logo-wrapper');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        logoWrapper.classList.add('shrink');
+      } else {
+        logoWrapper.classList.remove('shrink');
+      }
+    }); */ 
+  </script>

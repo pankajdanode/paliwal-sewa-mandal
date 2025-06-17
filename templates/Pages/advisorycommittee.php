@@ -10,7 +10,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
         <div class="container">
           <ol>
             <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">सलाहकार समिति</li>
+            <li class="current">आजीवन सदस्य सूची</li>
           </ol>
         </div>
       </nav>
@@ -19,7 +19,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
         <div class="container">
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
-              <h1 class="heading-title">सलाहकार समिति</h1>
+              <h1 class="heading-title">आजीवन सदस्य सूची</h1>
               <p class="mb-0">Paliwal Seva Mandal is a non-profit community organization dedicated to the upliftment, unity, and cultural preservation of the Paliwal community.</p>
             </div>
           </div>
