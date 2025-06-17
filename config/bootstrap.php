@@ -252,7 +252,7 @@ Configure::write('DOMAIN', 'paliwalsewamandal.com');
 Configure::write('SITEURL', "https://".$host.'/');
 //define('SERVER_ADMIN', 'info@paliwalsewamandal.com');
 Configure::write('SERVER_ADMIN', 'info@paliwalsewamandal.com');
-Configure::write('ADMIN_CONTACT', '+91 9766312484');
+Configure::write('ADMIN_CONTACT', '0712-2522494/2521943');
 Configure::write('ADMIN_EMAIL_CC', ['pankajdanode@gmail.com']); // paliwal9999@yahoo.co.in pankajdanode@gmail.com
 
 
