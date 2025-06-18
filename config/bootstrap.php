@@ -254,7 +254,7 @@ Configure::write('SITEURL', "https://".$host.'/');
 Configure::write('SERVER_ADMIN', 'info@paliwalsewamandal.com');
 Configure::write('ADMIN_CONTACT', '0712-2522494 / 2521943');
 Configure::write('ADMIN_CONTACT_MOBILE', '+91 8265064136');
-Configure::write('ADMIN_EMAIL_CC', ['pankajdanode@gmail.com']); // paliwal9999@yahoo.co.in pankajdanode@gmail.com
+Configure::write('ADMIN_EMAIL_CC', ['paliwal9999@yahoo.co.in']); // paliwal9999@yahoo.co.in pankajdanode@gmail.com
 
 
 //SEO Default meta tags.
