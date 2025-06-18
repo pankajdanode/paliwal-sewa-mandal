@@ -151,16 +151,22 @@ if($this->getRequest()->getParam('submenu')){
                 </li>
                 <li>
                     <?php //echo htmlspecialchars_decode($this->Html->link('Team','/team',['title'=>'Team','class'=>($menu == 'team' ? 'active' : '')])); ?>
-                </li>  -->        
+                </li>  -->   
+                     
+                 <li>
+                    <?php echo htmlspecialchars_decode($this->Html->link('परिचय पत्र','/parichay-online-registration',['title'=>'रिचय पत्र - ऑनलाइन पंजीकरण','class'=>($menu == 'parichay' ? 'active' : '').' d-block d-sm-none'])); ?>
+                </li>
+
                 <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('संपर्क करें','/contactus',['title'=>'संपर्क करें','class'=>($menu == 'contactus' ? 'active' : '')])); ?>
                 </li>
+               
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       
-      <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> परिचय पत्र ','/parichay-online-registration',['title'=>'परिचय पत्र - ऑनलाइन पंजीकरण','class'=>'btn-getstarted'])); ?>
+      <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> परिचय पत्र ','/parichay-online-registration',['title'=>'परिचय पत्र - ऑनलाइन पंजीकरण','class'=>'btn-getstarted d-none d-sm-inline-block'])); ?>
 
     </div>
 </header>
