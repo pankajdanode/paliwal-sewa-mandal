@@ -60,10 +60,9 @@ if($this->getRequest()->getParam('submenu')){
         </div> -->
 
 <header id="header" class="header d-flex align-items-center fixed-top">
+
+    
     <div class="container position-relative d-flex align-items-center justify-content-between">
-
-
-        
 
        <?php echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'logo d-flex align-items-center me-auto me-xl-0'])); ?>
        <!-- <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">   

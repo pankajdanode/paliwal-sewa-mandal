@@ -15,7 +15,7 @@
             <p>सीताबर्डी, नागपुर - 440012, </p>
             <p>महाराष्ट्र, भारत</p> 
             <p class="mt-3"><strong>फोन नंबर :</strong> <span><?php echo Configure::read('ADMIN_CONTACT');?></span></p>
-            <!--<p class="mt-3"><strong>मोबाइल:</strong> <span><?php //echo Configure::read('ADMIN_CONTACT');?></span></p> -->
+            <p class=""><strong>मोबाइल :</strong> <span><?php echo Configure::read('ADMIN_CONTACT_MOBILE');?></span></p>
             <p><strong>ईमेल:</strong> <span><?php echo Configure::read('SERVER_ADMIN');?></span></p>
           </div>
           <div class="social-links d-flex mt-4">

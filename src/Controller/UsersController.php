@@ -484,6 +484,11 @@ class UsersController extends AppController
 					
 					';
 				}
+
+				if($fmember->marital_status=='स्वर्गवासी'){
+					$summary .= '<b>स्वर्गवासी पती/पत्नी का नाम </b> <br> '.trim($fmember->late_husband_wife);
+				}
+
 				$summary .='</td>';
 
 				$summary .= '</tr>';

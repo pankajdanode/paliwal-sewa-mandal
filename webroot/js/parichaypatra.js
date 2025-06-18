@@ -98,6 +98,7 @@
           var marital_city = document.getElementById('fm_marital_city').value.trim();
           var marital_state = document.getElementById('fm_marital_state').value.trim();
           var marital_mobile = document.getElementById('fm_marital_mobile').value.trim();
+          var late_husband_wife = document.getElementById('fm_late_husband_wife').value.trim();
 
           var title1 = marital_titles[reletion]['title_1']; //alert(title1);
           var title2 = marital_titles[reletion]['title_2']; //alert(title2);
@@ -112,6 +113,11 @@
             maritalDetails +='<b>मोबाईल नंबर- </b>'+marital_mobile+'<br>';
             
           }
+
+          if(marital_status ==='स्वर्गवासी'){
+            maritalDetails +='<b>स्वर्गवासी पती/पत्नी का नाम - </b>'+late_husband_wife+'<br>';            
+          }
+
           const present_address = document.getElementById('fm_present_address').value.trim();
           const aboutme = document.getElementById('fm_aboutme').value.trim();
           
@@ -140,13 +146,13 @@
             <td><b>${marital_status}</b></td>
             <td>${maritalDetails}</td>            
             <td>
-              <button class="btn btn-sm btn-danger" onclick="confirmDeleteMember(${memberID});"><i class="bi bi-trash"></i></button>
+              <a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteMember(${memberID});"><i class="bi bi-trash"></i></a>
             </td>
           `;
           memberTableBody.appendChild(row);            
           
           let familyMembersArray = [];
-          const newMember = { reletion_with_family_head: reletion, full_name: fullName, gender: gender, age: age, dob: formattedDOB, blood_group: blood_group, education: education, employment: employment, marital_status: marital_status, marital_full_name: marital_full_name, marital_gotra: marital_gotra, marital_upjati: marital_upjati, marital_full_address: marital_full_address, marital_city: marital_city, marital_state: marital_state, marital_mobile: marital_mobile, present_address: present_address, aboutme: aboutme};
+          const newMember = { reletion_with_family_head: reletion, full_name: fullName, gender: gender, age: age, dob: formattedDOB, blood_group: blood_group, education: education, employment: employment, marital_status: marital_status, marital_full_name: marital_full_name, marital_gotra: marital_gotra, marital_upjati: marital_upjati, marital_full_address: marital_full_address, marital_city: marital_city, marital_state: marital_state, marital_mobile: marital_mobile, late_husband_wife:late_husband_wife, present_address: present_address, aboutme: aboutme};
           // Add to the array
           familyMembersArray.push(newMember);
           const memberIndex = familyMembersArray.length - 1;
@@ -272,6 +278,10 @@
       if (relation_ID === 'पिता') {
         marital_status.disabled = true;   // Disable dependent select
         marital_status.value = "";        // Optional: reset value        
+      }
+      else if (relation_ID === 'पत्नी') {
+        marital_status.disabled = false;   // Disable dependent select
+        marital_status.value = "विवाहित";        // Optional: reset value        
       }else{
         marital_status.disabled = false;  // Enable dependent select
       }
@@ -349,12 +359,19 @@ function toggleDivIfMarried() {
     const reletion = document.getElementById('fm_reletion_with_family_head'); //alert(reletion.value);
     const select = document.getElementById('fm_marital_status'); //alert(select.value); 
     const ifMarriedDiv = document.getElementById('ifMarried');
+    const latePatiPatniDiv = document.getElementById('latePatiPatniDiv');
 
     if (select.value === 'विवाहित') {
       ifMarriedDiv.style.display = 'block';
+      latePatiPatniDiv.style.display = 'none';
+    }else if(select.value === 'स्वर्गवासी'){
+      latePatiPatniDiv.style.display = 'block';
+      ifMarriedDiv.style.display = 'none';
     } else {
       ifMarriedDiv.style.display = 'none';
+       latePatiPatniDiv.style.display = 'none';
     }
+
   
 }
 
