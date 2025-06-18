@@ -39,7 +39,7 @@ class UsersTable extends Table
 
     private function generateMemberId(): string{
         // Example: MEM20250615XYZ123
-        $prefix = 'MEM';
+        $prefix = 'PSM';
         $datePart = date('dmY');
         $random = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'), 0, 6);
 

@@ -100,6 +100,11 @@ $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
                             <?php
                             } 
                             ?>
+
+                             <?php if($fmember->marital_status=='स्वर्गवासी'){ ?>                               
+                                <b>स्वर्गवासी पती/पत्नी का नाम</b> - <?php echo trim($fmember->late_husband_wife); ?> 
+                            <?php } ?>
+                            
                         </td>                    
                     </tr>
                     <?php }?>

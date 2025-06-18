@@ -61,9 +61,9 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>
                       
-                      <?php echo $this->Form->input('user_detail.full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार के मुख्य व्यक्ती का नाम*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['full_name'] ?? '']);?>
+                      <?php echo $this->Form->input('user_detail.full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार प्रमुख का नाम*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['user_detail']['full_name'] ?? '']);?>
                       <div class="invalid-feedback">
-                        परिवार के मुख्य व्यक्ती का नाम.
+                        परिवार प्रमुख का नाम.
                       </div>
 
                     </div>
@@ -238,7 +238,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                        
                   <div class="d-flex">
                       <div class="ms-auto">
-                        <button type="button" class="btn-getstarted" data-bs-toggle="modal" data-bs-target="#addFamilyMemberModal">+ परिवार के सदस्य जोड़ें</button>
+                        <a href="javascript:void(0);" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#addFamilyMemberModal">+ परिवार के सदस्य जोड़ें</a>
                       </div>
                     </div>
                 </div>
@@ -423,8 +423,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
              
-              <?php echo $this->Form->input('reletion_with_family_head', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$reletionHindi,'empty'=>' -- परिवार मुखिया से संबंध चुनें* -- ', 'data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"परिवार मुखिया से संबंध",'required'=>true, 'id'=>"fm_reletion_with_family_head"));  ?>     
-              <div class="invalid-feedback">परिवार मुखिया से संबंध.</div> 
+              <?php echo $this->Form->input('reletion_with_family_head', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$reletionHindi,'empty'=>' -- परिवार प्रमुख से संबंध चुनें * -- ', 'data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"परिवार मुखिया से संबंध",'required'=>true, 'id'=>"fm_reletion_with_family_head"));  ?>     
+              <div class="invalid-feedback">परिवार प्रमुख से संबंध.</div> 
             </div>          
         </div>
 
@@ -434,6 +434,16 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
               <?php echo $this->Form->input('marital_status', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$marital_statuses,'empty'=>' -- वैवाहिक स्थिति * -- ','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"वैवाहिक स्थिति",'required'=>true, 'id'=>"fm_marital_status", 'onchange'=>"toggleDivIfMarried();"));  ?>
               <div class="invalid-feedback">वैवाहिक स्थिति.</div>
             </div>
+        </div>
+
+        <div class="row mb-3" id="latePatiPatniDiv" style="display:none;">
+
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>                
+                <?php echo $this->Form->input('late_husband_wife',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"अगर स्वर्गवासी हैं, तो पती/पत्नी का नाम दर्ज करें",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्वर्गवासी पती/पत्नी का नाम", 'id'=>"fm_late_husband_wife"]);?>
+            </div>
+
+            <hr class="mt-3" />
         </div>
 
         <div class="row mb-3" id="ifMarried" style="display:none;">

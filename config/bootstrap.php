@@ -252,7 +252,8 @@ Configure::write('DOMAIN', 'paliwalsewamandal.com');
 Configure::write('SITEURL', "https://".$host.'/');
 //define('SERVER_ADMIN', 'info@paliwalsewamandal.com');
 Configure::write('SERVER_ADMIN', 'info@paliwalsewamandal.com');
-Configure::write('ADMIN_CONTACT', '0712-2522494/2521943');
+Configure::write('ADMIN_CONTACT', '0712-2522494 / 2521943');
+Configure::write('ADMIN_CONTACT_MOBILE', '+91 8265064136');
 Configure::write('ADMIN_EMAIL_CC', ['pankajdanode@gmail.com']); // paliwal9999@yahoo.co.in pankajdanode@gmail.com
 
 
@@ -262,7 +263,7 @@ Configure::write('META_DESC', 'Paliwal Sewa Mandal is dedicated to promoting soc
 Configure::write('META_KEY', 'Paliwal Sewa Mandal, Paliwal community, community service, cultural organization, social welfare, Paliwal events, community development, Indian heritage, non-profit organization, cultural preservation');
 
 //STATIC Globl START.
-Configure::write('marital_statuses', ['अविवाहित'=>'अविवाहित', 'विवाहित'=>'विवाहित', 'तलाकशुदा'=>'तलाकशुदा', 'विधवा/विधुर'=>'विधवा/विधुर']);
+Configure::write('marital_statuses', ['अविवाहित'=>'अविवाहित', 'विवाहित'=>'विवाहित', 'तलाकशुदा'=>'तलाकशुदा', 'स्वर्गवासी'=>'स्वर्गवासी']);
 Configure::write('gender', ['पुरुष'=>'पुरुष', 'महिला'=>'महिला', 'अन्य'=>'अन्य']);
 
 Configure::write('states', [
