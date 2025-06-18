@@ -154,7 +154,7 @@ if($this->getRequest()->getParam('submenu')){
                 </li>  -->   
                      
                  <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('परिचय पत्र','/parichay-online-registration',['title'=>'रिचय पत्र - ऑनलाइन पंजीकरण','class'=>($menu == 'parichay' ? 'active' : '').' d-block d-sm-none'])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('परिचय पत्र','/parichay-online-registration',['title'=>'परिचय पत्र - ऑनलाइन पंजीकरण','class'=>($menu == 'parichay' ? 'active' : '').' d-block d-sm-none'])); ?>
                 </li>
 
                 <li>
