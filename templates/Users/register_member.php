@@ -440,7 +440,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
             <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>                
-                <?php echo $this->Form->input('late_husband_wife',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"अगर स्वर्गवासी हैं, तो पती/पत्नी का नाम दर्ज करें",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्वर्गवासी पती/पत्नी का नाम", 'id'=>"fm_late_husband_wife"]);?>
+                <?php echo $this->Form->input('late_husband_wife',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"स्वर्गवासी पती/पत्नी का नाम दर्ज करें",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्वर्गवासी पती/पत्नी का नाम", 'id'=>"fm_late_husband_wife"]);?>
             </div>
 
             <hr class="mt-3" />
