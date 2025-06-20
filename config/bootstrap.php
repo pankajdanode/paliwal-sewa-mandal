@@ -263,7 +263,7 @@ Configure::write('META_DESC', 'Paliwal Sewa Mandal is dedicated to promoting soc
 Configure::write('META_KEY', 'Paliwal Sewa Mandal, Paliwal community, community service, cultural organization, social welfare, Paliwal events, community development, Indian heritage, non-profit organization, cultural preservation');
 
 //STATIC Globl START.
-Configure::write('marital_statuses', ['अविवाहित'=>'अविवाहित', 'विवाहित'=>'विवाहित', 'तलाकशुदा'=>'तलाकशुदा', 'स्वर्गवासी'=>'स्वर्गवासी']);
+Configure::write('marital_statuses', ['अविवाहित'=>'अविवाहित', 'विवाहित'=>'विवाहित', 'तलाकशुदा'=>'तलाकशुदा', 'अन्य(विधवा/विधुर)'=>'अन्य ( विधवा / विधुर )']);
 Configure::write('gender', ['पुरुष'=>'पुरुष', 'महिला'=>'महिला', 'अन्य'=>'अन्य']);
 
 Configure::write('states', [

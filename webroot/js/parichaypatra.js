@@ -114,7 +114,7 @@
             
           }
 
-          if(marital_status ==='स्वर्गवासी'){
+          if(marital_status ==='अन्य(विधवा/विधुर)'){
             maritalDetails +='<b>स्वर्गवासी पती/पत्नी का नाम - </b>'+late_husband_wife+'<br>';            
           }
 
@@ -364,7 +364,7 @@ function toggleDivIfMarried() {
     if (select.value === 'विवाहित') {
       ifMarriedDiv.style.display = 'block';
       latePatiPatniDiv.style.display = 'none';
-    }else if(select.value === 'स्वर्गवासी'){
+    }else if(select.value === 'अन्य(विधवा/विधुर)'){
       latePatiPatniDiv.style.display = 'block';
       ifMarriedDiv.style.display = 'none';
     } else {
