@@ -480,7 +480,7 @@ class UsersController extends AppController
 			$summary .= '<tbody>';
 			foreach($user->family_members as $fmember){
 				$relation = $fmember->reletion_with_family_head;
-				$dob = $fmember->dob->format('l, d F Y');
+				$dob = $fmember->dob ? $fmember->dob->format('l, d F Y') : '';
 				$summary .= '<tr>';
 				$summary .= ' <td valign="top">'.trim($relation).'</td>';
 				$summary .= '<td>

@@ -81,7 +81,7 @@ $dobUser = $user->user_detail->dob ? $user->user_detail->dob->format('l, d F Y')
                     <?php 
                     foreach($user->family_members as $fmember){
                         $relation = $fmember->reletion_with_family_head;
-				        $dob = $fmember->dob->format('l, d F Y');    
+				        $dob = $fmember->dob ? $fmember->dob->format('l, d F Y') : '';    
                     ?>
                     <tr>
                         <td valign="top"><?php echo $relation; ?></td>
