@@ -2,6 +2,10 @@
 
   flatpickr("#dateofbirth", {
     dateFormat: "d-m-Y", // Example format: 2025-05-20
+  }); 
+
+  flatpickr("#user_dateofbirth", {
+    dateFormat: "d-m-Y", // Example format: 2025-05-20
   });
   
   (() => {
@@ -58,6 +62,7 @@
         modalEl.addEventListener('show.bs.modal', function () {
           const form = document.getElementById('addfamilyform');
           if (form) {
+            //flatpickr("#dateofbirth").clear();
             form.reset();
             form.classList.remove('was-validated'); // Remove previous validation
           }
@@ -198,6 +203,7 @@
           const ifMarriedDiv = document.getElementById('ifMarried');
           ifMarriedDiv.style.display = 'none';
 
+          flatpickr("#dateofbirth").clear();
           modal.hide();
           
 
