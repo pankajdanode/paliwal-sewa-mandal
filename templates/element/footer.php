@@ -6,15 +6,17 @@
 <footer id="footer" class="footer light-background">
 
     <div class="container footer-top">
+     
+      
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
-          <?php echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'100','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'m-l-10'])); ?>
+          <?php //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'100','width'=>'']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'m-l-10'])); ?>
             
           <div class="footer-contact pt-3">
-            <p>पालीवाल सेवा मंडल,</p>
+            <!-- <p>पालीवाल सेवा मंडल,</p>
             <p>सीताबर्डी, नागपुर - 440012, </p>
-            <p>महाराष्ट्र, भारत</p> 
-            <p class="mt-3"><strong>फोन नंबर :</strong> <span><?php echo Configure::read('ADMIN_CONTACT');?></span></p>
+            <p>महाराष्ट्र, भारत</p>  -->
+            <p class="mt-1"><strong>फोन नंबर :</strong> <span><?php echo Configure::read('ADMIN_CONTACT');?></span></p>
             <p class=""><strong>मोबाइल :</strong> <span><?php echo Configure::read('ADMIN_CONTACT_MOBILE');?></span></p>
             <p><strong>ईमेल:</strong> <span><?php echo Configure::read('SERVER_ADMIN');?></span></p>
           </div>
@@ -93,6 +95,8 @@
     </div>
 
     <div class="container copyright text-center mt-4">
+       <?php echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'','width'=>'800']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'m-l-10 d-none d-sm-inline-block'])); ?> <hr>
+
       <p>© <span>Copyright</span> <strong class="px-1 sitename">Paliwal Sewa Mandal</strong> <span>All Rights Reserved</span></p>
       <div class="credits">
         
