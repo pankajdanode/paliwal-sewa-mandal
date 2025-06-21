@@ -3,6 +3,7 @@
 use Cake\Core\Configure;
 //print_r($user); exit;
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
+$dobUser = $user->user_detail->dob ? $user->user_detail->dob->format('l, d F Y') : '';
 ?>
 
  <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="1000" style="margin: auto;" class="email-container">
@@ -35,6 +36,10 @@ $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
                         <strong>मोबाईल नंबर : </strong> <?php echo ucfirst(trim($user->user_detail->mobile)); ?>
                     </li>
                     <li>
+                        <strong>आयु : </strong> <?php echo ucfirst(trim($user->user_detail->age)); ?>, 
+                        <strong>जन्म तिथि : </strong> <?php echo ucfirst(trim($dobUser)); ?>
+                    </li>
+                    <li>
                         <strong>लिंग : </strong> <?php echo ucfirst(trim($user->user_detail->gender)); ?>,
                         <strong>रक्त समूह : </strong> <?php echo ucfirst(trim($user->user_detail->blood_group)); ?>
                     </li>
@@ -52,6 +57,14 @@ $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
                         <strong>पिन कोड (डाक-कोड) : </strong> <?php echo ucfirst(trim($user->user_detail->pincode)); ?>
                     </li>
                     <li><strong>पूर्ण डाक पता : </strong> <?php echo ucfirst(trim($user->user_detail->address)); ?></li>
+                    <li>
+                        <strong>शिक्षा : </strong> <?php echo ucfirst(trim($user->user_detail->education)); ?>, 
+                        <strong>रोज़गार / व्यवसाय विवरण : </strong> <?php echo ucfirst(trim($user->user_detail->employment)); ?>
+                    </li>
+                    <li>
+                        <strong>व्यक्तित्व के बारे में : </strong> <?php echo ucfirst(trim($user->user_detail->aboutme)); ?>,
+                       
+                    </li>
                 </ul>
 
                 <h3>परिवार के सदस्य:</h3>

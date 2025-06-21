@@ -11,6 +11,10 @@ class UserDetail extends Entity
         'id' => false, // or true if you allow id to be mass assigned
     ];
 
+    protected $_casts = [
+        'dob' => 'date',
+    ];
+
     
 }
 

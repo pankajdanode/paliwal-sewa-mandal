@@ -75,10 +75,18 @@ class UsersController extends AppController
 					unset($data['members']);
 					//print_r($userData['family_members']); // flat array
 					//exit;
-				}				
+				}
+				
+				if (!empty($data['user_detail']['dob'])) {
+					$dob = \DateTime::createFromFormat('d-m-Y', $data['user_detail']['dob']);
+					if($dob){
+						$data['user_detail']['dob'] = $dob->format('Y-m-d');
+					}
+				}
 				//print_r($data); exit;
 				$flag=true;
 				$msg='';
+
 				$user = $this->Users->patchEntity($user, $data, [
 					'associated' => ['UserDetails', 'FamilyMembers']
 				]);
@@ -415,6 +423,7 @@ class UsersController extends AppController
 		//$img_url =  Router::url($img,true); //echo $img_url; exit;
 		$logo = WWW_ROOT.'/img/logo-main.png';
 		$summary='<h2 style="font-family:notodev;" align="center">परिचय पत्र - <strong>'.$user->unique_id.' </strong></h2><br>';
+		$dobUser = $user->user_detail->dob->format('l, d F Y');
 		$summary .= '<table style=" width: 100%; margin-bottom: 20px; padding: 8px; background: #EEEEEE; border-left: 4px solid rgb(2, 39, 54); ">';
 		$summary .= '<tr> 
 		 	<td><b>परिवार के मुख्य व्यक्ती का नाम</b> - '.trim($user->user_detail->full_name).' </td>
@@ -424,6 +433,12 @@ class UsersController extends AppController
 		 	<td><b>मोबाईल नंबर</b> - '.trim($user->user_detail->mobile).' </td>
 			<td>'.trim($user->user_detail->gender).', <b>रक्त समूह</b> - '.trim($user->user_detail->blood_group).'</td> 
 			</tr>';
+
+		$summary .= '<tr> 
+		 	<td><b>आयु</b> - '.trim($user->user_detail->age).' </td>
+			<td><b>जन्म तिथि</b> - '.trim($dobUser).'</td> 
+			</tr>';
+			
 		$summary .= '<tr> 		 	
 			<td><b>गोत्र</b> - '.trim($user->user_detail->gotra).', <b>उपजाती </b> - '.trim($user->user_detail->upjati).' </td> 
 			<td><b>राजस्थान  का  मूल गाव</b> - '.trim($user->user_detail->marwad_gaon).' </td>
@@ -437,6 +452,14 @@ class UsersController extends AppController
 			<td><b>पिन कोड (डाक-कोड)</b> - '.trim($user->user_detail->pincode).' </td> 
 			<td><b>पूर्ण डाक पता</b> - '.trim($user->user_detail->address).' </td>
 			</tr>';
+		$summary .= '<tr> 		 	
+			<td><b>शिक्षा</b> - '.trim($user->user_detail->education).' </td> 
+			<td><b>रोज़गार / व्यवसाय विवरण</b> - '.trim($user->user_detail->employment).' </td>
+			</tr>';
+		$summary .= '<tr> 		 	
+			<td colspan="2"><b>व्यक्तित्व के बारे में </b> - '.trim($user->user_detail->aboutme).' </td> 			
+			</tr>';
+
 		$summary .= '<tr> 
 		 	<td>&nbsp;</td> 
 			<td>&nbsp;</td> 

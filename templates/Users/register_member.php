@@ -57,7 +57,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
               
                 <div class="row">
 
-                  <div class="col-md-6 form-group">
+                  <div class="col-md-4 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>
                       
@@ -69,7 +69,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                     </div>
                   </div>
 
-                  <div class="col-md-6 form-group">
+                  <div class="col-md-4 form-group">   
 
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-envelope"></i></span>
@@ -80,10 +80,6 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       </div>
                     </div>
                   </div>
-
-                </div>
-
-                <div class="row mt-3">
 
                   <div class="col-md-4 form-group">
                     <div class="input-group">
@@ -96,20 +92,43 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                     </div>
                   </div>
 
-                  <div class="col-md-4 form-group">
+                </div>
+
+                <div class="row mt-3">
+
+                  
+
+                  <div class="col-md-3 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-list"></i></span>                      
 
-                      <?php echo $this->Form->input('user_detail.gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>' -- लिंग चुनें* -- ','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Gender",'required'=>true, 'value'=>$userData['user_detail']['gender'] ?? ''));  ?>
+                      <?php echo $this->Form->input('user_detail.gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>' -- आप कौन हैं -- ','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"आप कौन हैं",'required'=>true, 'value'=>$userData['user_detail']['gender'] ?? ''));  ?>
                       <div class="invalid-feedback">
-                        लिंग चुनें.
+                        आप कौन हैं.
                       </div>
 
                     </div>
 
                   </div>
 
-                  <div class="col-md-4 form-group">
+                  <div class="col-md-3 form-group">            
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php echo $this->Form->input('user_detail.dob',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"जन्म तिथि * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"user_dateofbirth"]);?>
+                      <div class="invalid-feedback">जन्म तिथि.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3 form-group">
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <?php echo $this->Form->input('user_detail.age',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"आयु*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"age" ]);?>
+                        <div class="invalid-feedback">आयु.</div>
+                      </div>   
+                    
+                  </div>
+
+                  <div class="col-md-3 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>                  
 
@@ -123,6 +142,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
                 </div>
                   
+                
+
                 <div class="row mt-3">
                  
                   <div class="col-md-4 form-group">
@@ -234,6 +255,37 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
                 </div>
 
+                <div class="row mt-3">
+          
+                  <div class="col-md-6 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php echo $this->Form->input('user_detail.education',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"शिक्षा*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"education"]);?>
+                      <div class="invalid-feedback">शिक्षा.</div>
+
+                    </div>
+                  </div>
+                
+              
+                  <div class="col-md-6 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php echo $this->Form->input('user_detail.employment',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"रोज़गार / व्यवसाय विवरण * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"employment" ]);?>
+                      <div class="invalid-feedback">रोज़गार / व्यवसाय विवरण.</div>
+
+                    </div>
+                  </div>
+                
+                </div>
+
+                <div class="row mt-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
+                    <?php echo $this->Form->input('user_detail.aboutme',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"व्यक्तित्व के बारे में ?",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Himself / Herself ?", 'id'=>"aboutme", 'style'=>"min-height: 80px !important;"]);?>
+                  
+                  </div>          
+                </div>
+
                 <div class="row mt-3"> 
                        
                   <div class="d-flex">
@@ -336,8 +388,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <?php echo $this->Form->input('gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>'लिंग चुनें','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"लिंग चुनें",'required'=>true, 'id'=>"fm_gender"));  ?>
-                <div class="invalid-feedback"> लिंग चुनें. </div>
+                <?php echo $this->Form->input('gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>'आप कौन हैं','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"आप कौन हैं",'required'=>true, 'id'=>"fm_gender"));  ?>
+                <div class="invalid-feedback"> आप कौन हैं. </div>
               </div> 
             </div>  
 
