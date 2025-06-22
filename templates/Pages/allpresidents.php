@@ -207,7 +207,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div><!-- End FAQ Item-->
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>तृतीय कार्यकारिणी - 17.02.1966 से 24.03.1968 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -325,7 +325,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div><!-- End FAQ Item-->
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>चतुर्थ कार्यकारिणी - 24.03.1968 से 15.08.1970 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -449,7 +449,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div><!-- End FAQ Item-->
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>पंचम कार्यकारिणी - 15.08.1970 से 15.08.1973 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -481,7 +481,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div><!-- End FAQ Item-->
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>षष्टम कार्यकारिणी - 15.08.1973 से 26.09.1976</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -611,7 +611,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div><!-- End FAQ Item-->
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>सप्तम कार्यकारिणी - 26.09.1976 से 07.08.1977 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -740,7 +740,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>अष्टम कार्यकारिणी - 07.08.1977 से 16.12.1979</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -870,7 +870,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>नवम कार्यकारिणी - 16.12.1979 से 21.03.1982 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -904,7 +904,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>दशम कार्यकारिणी - 21.03.1982 से 25.03.1984 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1033,7 +1033,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>11वीं कार्यकारिणी - 25.03.1984 से 17.08.1986 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1049,7 +1049,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>12वीं कार्यकारिणी - 17.08.1986 से 20.10.1991 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1065,7 +1065,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>13वीं कार्यकारिणी - 20.10.1991 से 29.08.1993 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1081,7 +1081,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>14वीं कार्यकारिणी - 29.08.1993 से 21.01.1996 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1097,7 +1097,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>15वीं कार्यकारिणी - 21.01.1996 से 12.04.1998 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1113,7 +1113,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>16वीं कार्यकारिणी - 12.04.1998 से 10.09.2000 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1129,7 +1129,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>17वीं कार्यकारिणी - 10.09.2000 से 17.11.2002 तक </h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1145,7 +1145,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>18वीं कार्यकारिणी - 17.11.2002 से 23.01.2005 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1161,7 +1161,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>19वीं कार्यकारिणी - 23.01.2005 से 25.03.2007.तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1177,7 +1177,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>20वीं कार्यकारिणी - 25.03.2007 से 22.03.2009 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1193,7 +1193,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>21वीं कार्यकारिणी - 22.03.2009 से 22.01.2012 तक</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1209,7 +1209,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>22वीं कार्यकारिणी - 22.01.2012 से 08.11.2014</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1225,7 +1225,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>23वीं कार्यकारिणी - 08.11.2014 से 15.08.2017</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1241,7 +1241,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>24वीं कार्यकारिणी - 15.08.2017 से 20,12,2020</h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1257,7 +1257,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>2५वीं कार्यकारिणी - २०/१२/२०२०  से २७/०४/२०२५ </h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
@@ -1273,7 +1273,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
 
-              <div class="faq-item">
+              <div class="faq-item" data-aos="zoom-in" data-aos-delay="200">
                 <div class="faq-header">
                   <h3>26 वीं कार्यकारिणी - २७/०४/२०२५ से </h3>
                   <i class="bi bi-chevron-down faq-toggle"></i>
