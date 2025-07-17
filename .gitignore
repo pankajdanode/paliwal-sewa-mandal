@@ -69,11 +69,13 @@ yarn-error.log
 # Ignore specific user uploads but keep the uploads folder itself
 /webroot/uploads/temp/*
 /webroot/uploads/users/*
+/webroot/uploads/scholarships/*
 
 # But keep the directory structure
 !webroot/uploads/
 !webroot/uploads/temp/
 !webroot/uploads/users/
+!webroot/uploads/scholarships/
 
 # Don't ignore other folders under webroot
 !webroot/css/
