@@ -2,6 +2,13 @@
 (function() {
   "use strict";
 
+  document.addEventListener('DOMContentLoaded', function () {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+            new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+  });
+
   /**
    * Apply .scrolled class to the body as the page is scrolled down
    */

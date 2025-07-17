@@ -378,9 +378,9 @@ class UsersController extends AppController
 		return $this->redirect(['action' => 'registerMember']);			
 	}
 
-	public function emptyTempDir(){	
+	public function emptydir($dirname=null){	
 		//echo 'in submitParichayPatra'; exit;		
-		$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
+		$dirTemp = WWW_ROOT.'uploads'.DS.$dirname;
 		if (is_dir($dirTemp)) {
 			$files = glob($dirTemp . '/*'); // Get all files in the directory
 			foreach ($files as $file) {
