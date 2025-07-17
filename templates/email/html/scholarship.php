@@ -29,9 +29,9 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
 
                 <ul>
                     <li><strong>सदस्य पहचान क्रमांक : </strong><?php echo ucfirst(trim($scholarship->unique_id)); ?></li>
-                    <li><strong>पूरा नाम (Full Name) : </strong> <?php echo ucfirst(trim($scholarship->student_name)); ?></li>
+                    <li><strong>पूरा नाम (Full Name) : </strong> <?php echo ucfirst(trim((string)$scholarship->student_name)); ?></li>
                     <li>
-                        <strong>पिता / माता का नाम : </strong> <?php echo ucfirst(trim($scholarship->username)); ?>, 
+                        <strong>पिता / माता का नाम : </strong> <?php echo ucfirst(trim((string)$scholarship->parents_name)); ?>, 
                         <strong>मोबाईल नंबर : </strong> <?php echo ucfirst(trim($scholarship->mobile)); ?>
                     </li>
                     <li>
