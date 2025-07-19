@@ -3,6 +3,13 @@ $session = $this->getRequest()->getSession();
 $userData = $session->read('User'); //print_r($userData); exit;
 ?>
 
+<style type="text/css">
+.hero .hero-image img {
+    width: 100%;
+    height: 400px  !important;
+    border-radius: 8px;
+}
+</style>
 
  <!-- Hero Section -->
     <section id="hero" class="hero section">
@@ -10,7 +17,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row align-items-center mb-5">
-          <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="col-lg-8 mb-4 mb-lg-0">
             <div class="badge-wrapper mb-3">
               <div class="d-inline-flex align-items-center rounded-pill border border-accent-light">
                 <div class="icon-circle me-2">
@@ -38,10 +45,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
             </div> -->
           </div>
 
-          <div class="col-lg-6">
+          <div class="col-lg-4">
             <div class="hero-image">
               
-              <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/illustration/illustration-16.webp', array('class'=>'img-fluid', 'loading'=>"lazy",'alt' => 'Business Growth', 'title' => 'Business Growth', 'height'=>"", 'width'=>"")));?>
+              <?php 
+              echo htmlspecialchars_decode($this->Html->image('/img/samaj-bhavan-new.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy",'alt' => 'पालीवाल सेवा मंडल', 'title' => 'पालीवाल सेवा मंडल', 'height'=>"200", 'width'=>"")));
+              //echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/illustration/illustration-16.webp', array('class'=>'img-fluid', 'loading'=>"lazy",'alt' => 'Business Growth', 'title' => 'Business Growth', 'height'=>"", 'width'=>"")));?>
             </div>
           </div>
         </div>
