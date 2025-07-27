@@ -139,6 +139,9 @@ if($this->getRequest()->getParam('submenu')){
                     <?php echo htmlspecialchars_decode($this->Html->link('वार्षिक अहवाल','/varshik-ahwal',['title'=>'वार्षिक अहवाल','class'=>($menu == 'varshikahwal' ? 'active' : '')])); ?>
                 </li>
                 <li>
+                    <?php echo htmlspecialchars_decode($this->Html->link('संविधान','/sanvidhan',['title'=>'संविधान','class'=>($menu == 'sanvidhan' ? 'active' : '')])); ?>
+                </li>
+                <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('मीडिया और समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
                 </li>
                 <!--
