@@ -104,6 +104,13 @@ class PagesController extends AppController
 		
 	}
 
+	public function sanvidhan(){
+		$this->set("pageTitle","Sanvidhan");
+		$this->set('menu', 'sanvidhan');	
+		$this->set('submenu', 'sanvidhan');	
+		
+	}
+
 	public function blockmembers(){
 		$this->set("pageTitle","Block Members");
 		$this->set('menu', 'office-bearers');	

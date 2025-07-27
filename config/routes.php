@@ -75,6 +75,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/advisory-committee', ['controller' => 'Pages', 'action' => 'advisorycommittee']);
         $builder->connect('/all-presidents', ['controller' => 'Pages', 'action' => 'allpresidents']);
         $builder->connect('/varshik-ahwal', ['controller' => 'Pages', 'action' => 'varshikahwal']);
+        $builder->connect('/sanvidhan', ['controller' => 'Pages', 'action' => 'sanvidhan']);
         $builder->connect('/block-members', ['controller' => 'Pages', 'action' => 'blockmembers']);
         $builder->connect('/our-coordinators', ['controller' => 'Pages', 'action' => 'ourcoordinators']);
         $builder->connect('/about-parichay-sammelan', ['controller' => 'Pages', 'action' => 'aboutparichaysammelan']);
