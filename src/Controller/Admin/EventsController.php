@@ -103,7 +103,8 @@ class EventsController extends AppController
 					$event_date = \DateTime::createFromFormat('d-m-Y', $data['event_date']);
 					if ($event_date) {
 						// Convert to CakePHP FrozenDate
-						$data['event_date'] = new FrozenDate($event_date->format('Y-m-d'));
+						$data['event_date'] = new Date($event_date->format('Y-m-d'));
+						//$data['event_date'] = new FrozenDate($event_date->format('Y-m-d'));
 					}
 				}				
 				//print_r($data); exit;
@@ -141,7 +142,7 @@ class EventsController extends AppController
 					$event_date = \DateTime::createFromFormat('d-m-Y', $data['event_date']);
 					if ($event_date) {
 						// Convert to CakePHP FrozenDate
-						$data['event_date'] = new FrozenDate($event_date->format('Y-m-d'));
+						$data['event_date'] = new Date($event_date->format('Y-m-d'));
 					}
 				}				
 				//print_r($data); exit;
