@@ -54,7 +54,8 @@ class UsersController extends AppController
 		$this->set('submenu', '');
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;
-		$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
+		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
+		$user = $this->Users->get($userID, contain: ['UserDetails']);
 		//print_r($user); exit;
     }
 
