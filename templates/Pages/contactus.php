@@ -74,7 +74,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
           </div> -->
 
         </div>
-
+        <!--
         <div class="row">
           <div class="col-lg-12">
             <h5>पलिवाल सेवा मंडल से संपर्क करें कार्यक्रम की जानकारी, सहायता, स्वयंसेवा या सदस्यता संबंधित पूछताछ के लिए। हम आपकी सहायता और आपसे जुड़ने के लिए यहां हैं। </h5>
@@ -135,6 +135,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
           </div>
 
         </div>
+        -->
 
       </div>
 </section><!-- /Contact Section -->
