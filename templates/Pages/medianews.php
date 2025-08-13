@@ -29,7 +29,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row col-lg-12"><h4 class="mt-3 mb-3">मान्यवर  महोदय/ महोदया, आप सभी को सूचित किया जाता है  की, ९ अगस्त २०२५  समय सुबह ९.३० स्थान पालीवाल सेवा मंडल, नागपुर की ओर से श्रावणी पूर्णिमा के दिन  पालीवाल एकता दिवस के रूप में मनाया गया | </h4>
+        <div class="row col-lg-12"><h4 class="mt-3 mb-3">मान्यवर  महोदय/ महोदया, आप सभी को सूचित किया जाता है  की, ९ अगस्त २०२५  समय सुबह ९.३० स्थान पालीवाल सेवा मंडल, नागपुर की ओर से श्रावणी पूर्णिमा के दिन  पालीवाल एकता दिवस के रूप में मनाया गया | खेलकूद प्रतियोगिता, १० अगस्त २०२५ ली गयी | </h4>
         </div>
 
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
@@ -47,316 +47,6 @@ $userData = $session->read('User'); //print_r($userData); exit;
           <div class="row g-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
 
             
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-1.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-1.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"])); 
-
-                     //echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-arrow-right"></i>','javascript:void(0);',['title'=>'', 'class'=>'details-link']));                     
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">News</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  <!-- <p>मान्यवर  महोदय/ महोदया, आप सभी को सूचित किया जाता है  की, ९ अगस्त २०२५  समय सुबह ९.३० स्थान पालीवाल सेवा मंडल, नागपुर की ओर से श्रावणी पूर्णिमा के दिन  पालीवाल एकता दिवस के रूप में मनाया गया | </p> -->
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-2.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-2.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-3.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-3.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-4.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-4.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-5.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-5.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-6.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-6.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-7.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-7.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-8.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-8.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-9.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-9.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-10.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-10.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-11.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-11.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-12.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-12.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-13.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-13.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
-              <div class="portfolio-card">
-                <div class="portfolio-image">                  
-                  <?php 
-                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-14.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
-                  <div class="portfolio-overlay">
-                    <div class="portfolio-actions">
-                     <?php 
-                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-14.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
-                     ?>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="portfolio-content">
-                  <span class="category">समाचार</span>
-                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
-                  
-                </div>
-              </div>
-            </div>
 
             <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
               <div class="portfolio-card">
@@ -643,6 +333,277 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 </div>
               </div>
             </div>
+
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-1.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-1.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"])); 
+
+                     //echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-arrow-right"></i>','javascript:void(0);',['title'=>'', 'class'=>'details-link']));                     
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">News</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  <!-- <p>मान्यवर  महोदय/ महोदया, आप सभी को सूचित किया जाता है  की, ९ अगस्त २०२५  समय सुबह ९.३० स्थान पालीवाल सेवा मंडल, नागपुर की ओर से श्रावणी पूर्णिमा के दिन  पालीवाल एकता दिवस के रूप में मनाया गया | </p> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-2.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-2.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-3.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-3.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-4.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-4.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-5.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-5.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-6.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-6.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-7.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-7.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-8.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-8.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+           
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-10.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-10.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-11.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-11.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-13.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-13.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-web">
+              <div class="portfolio-card">
+                <div class="portfolio-image">                  
+                  <?php 
+                   echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-14.jpeg', array('class'=>'img-fluid', 'loading'=>"lazy", 'alt' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'title' => 'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'height'=>"", 'width'=>"")));?>
+                  <div class="portfolio-overlay">
+                    <div class="portfolio-actions">
+                     <?php 
+                     echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-eye"></i>','/img/gallery/9-april-14.jpeg',['title'=>'पालीवाल एकता दिवस, ९ अगस्त २०२५', 'class'=>'glightbox preview-link', 'data-gallery'=>"portfolio-gallery-web"]));                   
+                     ?>
+                      
+                    </div>
+                  </div>
+                </div>
+                <div class="portfolio-content">
+                  <span class="category">समाचार</span>
+                  <h3>पालीवाल एकता दिवस, ९ अगस्त २०२५</h3>
+                  
+                </div>
+              </div>
+            </div>
+
 
             
 
