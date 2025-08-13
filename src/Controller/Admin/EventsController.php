@@ -26,7 +26,8 @@ use Cake\Mailer\MailerAwareTrait;
 use Authentication\IdentityInterface;
 use Cake\Event\EventInterface;
 use Cake\Utility\Inflector;
-use Cake\I18n\FrozenDate;
+use Cake\I18n\Date;
+//use Cake\I18n\FrozenDate;
 use Cake\Http\Client;
 
 class EventsController extends AppController
