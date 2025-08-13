@@ -6,6 +6,7 @@ use Cake\ORM\Table;
 
 use Cake\Event\EventInterface;
 use Cake\Datasource\EntityInterface;
+use Cake\Validation\Validator;
 
 class UsersTable extends Table
 {
@@ -45,6 +46,22 @@ class UsersTable extends Table
 
         // Final ID like MEM20250615XZ3B8Q
         return $prefix . $datePart . $random;
+    }
+
+    public function validationPasswordChange(Validator $validator): Validator
+    {
+        $validator
+            ->requirePresence('password')
+            ->notEmptyString('password', 'Please enter a new password')
+            ->minLength('password', 6, 'Password must be at least 6 characters long');
+
+        $validator
+            ->add('confirm_password', 'match', [
+                'rule' => ['compareWith', 'password'],
+                'message' => 'Passwords do not match',
+            ]);
+
+        return $validator;
     }
 }
 

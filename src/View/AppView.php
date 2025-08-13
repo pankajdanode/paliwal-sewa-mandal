@@ -39,5 +39,19 @@ class AppView extends View
     {
         parent::initialize();
     	$this->loadHelper('Encryption');
+        
+        $this->Paginator->setTemplates([
+            'number' => '<li class="page-item"><a class="page-link" href="{{url}}">{{text}}</a></li>',
+            'current' => '<li class="page-item active"><span class="page-link">{{text}}</span></li>',
+            'nextActive' => '<li class="page-item"><a class="page-link" rel="next" href="{{url}}">{{text}}</a></li>',
+            'nextDisabled' => '<li class="page-item disabled"><span class="page-link">{{text}}</span></li>',
+            'prevActive' => '<li class="page-item"><a class="page-link" rel="prev" href="{{url}}">{{text}}</a></li>',
+            'prevDisabled' => '<li class="page-item disabled"><span class="page-link">{{text}}</span></li>',
+            'first' => '<li class="page-item"><a class="page-link" href="{{url}}">{{text}}</a></li>',
+            'last' => '<li class="page-item"><a class="page-link" href="{{url}}">{{text}}</a></li>',
+            'sort' => '<a href="{{url}}">{{text}} <i class="bi bi-arrow-down-up"></i></a>',
+            'sortAsc' => '<a href="{{url}}">{{text}} <i class="bi bi-arrow-up"></i></a>',
+            'sortDesc' => '<a href="{{url}}">{{text}} <i class="bi bi-arrow-down"></i></a>'
+        ]);
     }
 }

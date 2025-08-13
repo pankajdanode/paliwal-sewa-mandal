@@ -23,6 +23,7 @@ use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
 use Cake\I18n\Time;
 use Cake\Mailer\MailerAwareTrait;
+use Cake\Event\EventInterface;
 
 use App\Model\Table\ScholarshipDocumentsTable;
 
@@ -40,6 +41,10 @@ class ScholarshipsController extends AppController
 		$this->ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
         
     }
+	public function beforeFilter(EventInterface $event): void{
+		parent::beforeFilter($event);
+		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize']);
+	}
     
 	public function index(){		
         //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
@@ -423,32 +428,7 @@ class ScholarshipsController extends AppController
 		
 	}
 
-	public function checkemailparichay(){
-       
-		$user = $this->Users->find()->where(['Users.id' => 1])->contain(['UserDetails', 'FamilyMembers'])->first(); //print_r($user); exit;
-        try {
-            $this->getMailer('User')->send('parichay', [$user]); 
-			$this->getMailer('User')->send('parichaytoadmin', [$user]);           
-			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
-        } catch (\Exception $e) {
-			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
-        }
-
-        return $this->redirect(['action' => 'thankyou']);
-    }
-
-
-	public function checkemail(){
-        $data = ['email' => 'pankajdanode13@gmail.com', 'name' => 'Pankaj'];
-        try {
-            $this->getMailer('User')->send('checkemail', [$data]);
-			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
-        } catch (\Exception $e) {
-			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
-        }
-        return $this->redirect(['action' => 'thankyou']);
-    }
-
+	
 	
 	public function readableFileSize($bytes, $precision = 2) {
 		$bytes = (float) $bytes; // ✅ Cast here once

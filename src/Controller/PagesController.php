@@ -21,6 +21,7 @@ use Cake\Http\Exception\ForbiddenException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
+use Cake\Event\EventInterface;
 
 /**
  * Static content controller
@@ -34,6 +35,12 @@ class PagesController extends AppController
     public function initialize(): void{
         parent::initialize();
     }
+	public function beforeFilter(EventInterface $event): void{
+		parent::beforeFilter($event);
+		$this->Authentication->addUnauthenticatedActions(['index','aboutus','aboutmaharaja','gotras','aarti','disinguishedpaliwaal','headoffice','advisorycommittee','allpresidents','varshikahwal','sanvidhan','blockmembers','ourcoordinators','aboutparichaysammelan','parichaysammelangallery','photos','videos','medianews','portfolio','team','howitworks','terms','faq','pricing','privacy','contactus','thankyou','allinone','phpinfo']);
+		
+	}
+
 
     public function index(){		
         //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
