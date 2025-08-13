@@ -43,11 +43,27 @@ class AppController extends Controller
 
         //$this->loadComponent('RequestHandler');
         $this->loadComponent('Flash');
+        $this->loadComponent('Authentication.Authentication');
+        $this->viewBuilder()->setHelpers([
+            'Authentication.Identity',
+        ]);
 
         /*
          * Enable the following component for recommended CakePHP form protection settings.
          * see https://book.cakephp.org/5/en/controllers/components/form-protection.html
          */
         //$this->loadComponent('FormProtection');
+    }
+
+    public function Message($message, $value = 2, $align = 'C') {
+		//echo $message; exit;
+    	if($value == 0){
+            $message = '<div class="alert alert-danger alert-dismissible fade show" role="alert"> ' . $message . ' <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    	}elseif($value == 1){    		    		
+            $message = '<div class="alert alert-warning alert-dismissible fade show" role="alert"> ' . $message . ' <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    	} else {
+    		$message = '<div class="alert alert-success alert-dismissible fade show" role="alert"> ' . $message . ' <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    	}    	
+    	$this->Flash->set($message);
     }
 }

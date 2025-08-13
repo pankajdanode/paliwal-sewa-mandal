@@ -24,6 +24,7 @@
 use Cake\Routing\Route\DashedRoute;
 use Cake\Routing\RouteBuilder;
 
+
 /*
  * This file is loaded in the context of the `Application` class.
  * So you can use `$this` to reference the application class instance
@@ -110,6 +111,14 @@ return function (RouteBuilder $routes): void {
          * See https://book.cakephp.org/5/en/development/routing.html#fallbacks-method for more information
          */
         $builder->fallbacks();
+    });
+
+    // Admin prefixed routes
+    $routes->prefix('admin', function (RouteBuilder $builder) {
+        $builder->setRouteClass(DashedRoute::class);
+
+        $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
+        $builder->fallbacks(DashedRoute::class);
     });
 
     /*

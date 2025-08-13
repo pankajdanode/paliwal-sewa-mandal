@@ -1,10 +1,13 @@
 <?php 
 use Cake\Core\Configure;
 $session = $this->getRequest()->getSession();
-$userData = $session->read('User'); //print_r($userData); exit;
+$this->Identity->isLoggedIn();
+$userID = $this->Identity->get('id'); //echo $userID;
+$isAdmin = $this->Identity->get('is_admin'); //echo $isAdmin;
+/*$userData = $session->read('User'); //print_r($userData); exit;
 if(isset($userData['type'])){
     $userType = $userData['type'];
-}
+}*/
 
 
 $submenu = '';
@@ -162,13 +165,36 @@ if($this->getRequest()->getParam('submenu')){
                 <li>
                     <?php echo htmlspecialchars_decode($this->Html->link('संपर्क करें','/contactus',['title'=>'संपर्क करें','class'=>($menu == 'contactus' ? 'active' : '')])); ?>
                 </li>
+
+
+                <?php if ($this->Identity->isLoggedIn()){ ?>
+                <li class="dropdown">
+                    
+                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-person"></i> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Users','class'=>($menu == 'gallery' ? 'active' : '')])); ?>
+                    <ul>
+                        <?php if($isAdmin ==1){?>
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('Dashboard','/admin/users/dashboard',['title'=>'Dashboard','class'=>($submenu == 'dashboard' ? 'active' : '')])); ?></li>
+                        <?php }?>
+                        
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('Profile','/users/profile',['title'=>'Profile','class'=>($submenu == 'profile' ? 'active' : '')])); ?></li>
+                          
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('Change Email','/users/changeemail',['title'=>'Change Email','class'=>($submenu == 'changeemail' ? 'active' : '')])); ?></li>
+                           
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('Change Password','/users/changepassword',['title'=>'Change Password','class'=>($submenu == 'changepassword' ? 'active' : '')])); ?></li>
+                         
+                         <li><?php echo htmlspecialchars_decode($this->Html->link('Logout','/users/logout',['title'=>'Logout','class'=>($submenu == 'logout' ? 'active' : '')])); ?></li>                        
+                       
+                    </ul>
+                </li> 
+                <?php }?>
                
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
-      
+      <?php if (!$this->Identity->isLoggedIn()){ ?>
       <?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> परिचय पत्र ','/parichay-online-registration',['title'=>'परिचय पत्र - ऑनलाइन पंजीकरण','class'=>'btn-getstarted d-none d-sm-inline-block'])); ?>
+      <?php }?>
 
     </div>
 </header>

@@ -23,6 +23,9 @@ use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
 use Cake\I18n\Time;
 use Cake\Mailer\MailerAwareTrait;
+use Authentication\IdentityInterface;
+use Cake\Event\EventInterface;
+use Cake\Utility\Inflector;
 /**
  * Static content controller
  *
@@ -37,14 +40,196 @@ class UsersController extends AppController
     protected \App\Model\Table\UserDetailsTable $UserDetails;
     protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
 	
-	public function initialize(): void
-    {
+	public function initialize(): void{
         parent::initialize();
 		// Users is automatically available in UsersController
         $this->UserDetails = $this->fetchTable('UserDetails');
-        $this->FamilyMembers = $this->fetchTable('FamilyMembers');
-        
+        $this->FamilyMembers = $this->fetchTable('FamilyMembers');        
     }
+
+	public function beforeFilter(EventInterface $event): void{
+		parent::beforeFilter($event);
+		$this->Authentication->addUnauthenticatedActions(['register','login','logout','registerMember','familyMembers','addFamilyMember','editFamilyMember','addFamilyMemberPhoto','deleteFamilyMember','removeAllFamilyMember','submitParichayPatra','clearParichayPatra','emptydir','thankyou','downloadparichaypatra','checkemailparichay']);
+	}
+
+	public function register(){
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Register");
+		$this->set('menu', 'register');
+		$this->set('submenu', 'register');
+		
+		//$this->loadModel('Users'); // load the model
+		$user = $this->Users->newEmptyEntity();
+		if($this->request->is('post')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {
+				$flag=true;
+				$msg='';
+				$user = $this->Users->patchEntity($user, $data, [
+					'associated' => ['UserDetails']
+				]);
+				$user->type = 1;
+				$user->is_admin = 1;
+				$user->email_verified = 1;
+				$user->is_active = 1;
+				$user->is_deleted = 0;			
+
+				if ($this->Users->save($user)) {
+					//print_r($user); exit;
+					$this->Flash->success(__('<div class="alert alert-success" role="alert">Account has been registered successfully.</div>'));
+					return $this->redirect(['action' => 'login']);
+				}
+				$this->Flash->error(__('<div class="alert alert-danger" role="alert">Account could not been registered successfully. Please try again.</div>'));				
+			}			
+			$this->Flash->error(__('<div class="alert alert-danger" role="alert">Account could not been registered successfully. Please try again.</div>'));
+		}
+
+		$this->set(compact('user'));
+	}
+
+	public function login(){
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Login");
+		$this->set('menu', 'Login');
+		$this->request->allowMethod(['get', 'post']);
+		$result = $this->Authentication->getResult();
+		$flag = true;
+		$msg='';
+		if($result->isValid()) {
+			$user = $result->getData(); //print_r($user); exit;
+			$userID = $user->id;
+			//echo $user->is_admin; exit;
+			// Redirect to dashboard or intended page
+			//$redirect = $this->request->getQuery('redirect', ['controller' => 'Dashboard', 'action' => 'index']);
+			//return $this->redirect($redirect);
+			if($flag == true){	
+				if($user->is_admin==1){
+					return $this->redirect('/admin/users/dashboard/');
+				}
+				return $this->redirect('/users/dashboard/');				
+			}
+		}
+		if ($this->request->is('post') && !$result->isValid()) {
+			//$this->request->data['username']='';
+			//$this->request->data['password']='';
+			$this->Flash->error(__('<div class="alert alert-danger" role="alert">Invalid username or password. Please try again.</div>'));
+		}
+
+		
+		
+	}
+
+	public function logout(){
+		$result = $this->Authentication->getResult();
+		if ($result->isValid()) {
+			$this->Authentication->logout();
+			return $this->redirect(['controller' => 'Users', 'action' => 'login']);
+		}
+	}
+
+	public function dashboard(){
+		// You can pass user data to the view
+		$identity = $this->request->getAttribute('identity');
+		$this->set('user', $identity);
+	}
+
+	public function profile(){		
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Profile");
+		$this->set('menu', 'profile');
+		$this->set('submenu', 'profile');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+		$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
+		//print_r($user); exit;
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {
+				$flag=true;
+				$msg='';
+				$user = $this->Users->patchEntity($user, $data, [
+					'associated' => ['UserDetails']
+				]);						
+
+				if ($this->Users->save($user)) {
+					//print_r($user); exit;
+					$this->Flash->success(__('<div class="alert alert-success" role="alert">Account details has been saved successfully.</div>'));
+					return $this->redirect(['action' => 'profile']);
+				}
+				$this->Flash->error(__('<div class="alert alert-danger" role="alert">Account details could not been saved successfully. Please try again.</div>'));				
+			}			
+			$this->Flash->error(__('<div class="alert alert-danger" role="alert">Account details could not been saved successfully. Please try again.</div>'));
+		}
+
+		$this->set(compact('user'));
+	}
+
+	public function changeemail(){		
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Change Email");
+		$this->set('menu', 'changeemail');
+		$this->set('submenu', 'changeemail');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+		$user = $this->Users->get($userID); 
+		//print_r($user); exit;
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$flag=true;
+			$msg='';
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {				
+				$user = $this->Users->patchEntity($user, $data);
+				if ($this->Users->save($user)) {					
+					$msg = 'Email has been saved successfully.';
+					$this->Message($msg);
+					return $this->redirect(['action' => 'changeemail']);
+				}
+				$msg = 'Email could not been saved successfully. Please try again.';
+				$this->Message($msg,0);								
+			}	
+			$msg = 'Email could not been saved successfully. Please try again.';
+			$this->Message($msg,1);	
+		}
+
+		$this->set(compact('user'));
+	}
+
+	public function changepassword(){		
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Change Password");
+		$this->set('menu', 'changepassword');
+		$this->set('submenu', 'changepassword');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+		$user = $this->Users->get($userID); 
+		//print_r($user); exit;
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			$user = $this->Users->patchEntity($user, $data,['validate' => 'passwordChange']);
+			if (!$user->getErrors()) {
+				if ($this->Users->save($user)) {
+					//print_r($user); exit;
+					$msg = 'Password has been changed successfully.';
+					$this->Message($msg);
+					return $this->redirect(['action' => 'profile']);
+				}
+			}else{
+				//print_r($user->getErrors()); exit;
+				$errorMsg = '';
+				foreach ($user->getErrors() as $field => $validationErrors) {
+					foreach ($validationErrors as $validationError) {
+						$errorMsg .= h(Inflector::humanize($field) . ': ' . $validationError) . "<br>";
+					}
+				}
+				$this->Message($errorMsg, 0);
+			}
+		}
+		$this->set(compact('user'));
+	}
     
 	public function registerMember(){	
 		$session = $this->request->getSession();	
@@ -576,31 +761,7 @@ class UsersController extends AppController
 		
 	}
 
-	public function checkemailparichay(){
-       
-		$user = $this->Users->find()->where(['Users.id' => 1])->contain(['UserDetails', 'FamilyMembers'])->first(); //print_r($user); exit;
-        try {
-            $this->getMailer('User')->send('parichay', [$user]); 
-			$this->getMailer('User')->send('parichaytoadmin', [$user]);           
-			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
-        } catch (\Exception $e) {
-			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
-        }
-
-        return $this->redirect(['action' => 'thankyou']);
-    }
-
-
-	public function checkemail(){
-        $data = ['email' => 'pankajdanode13@gmail.com', 'name' => 'Pankaj'];
-        try {
-            $this->getMailer('User')->send('checkemail', [$data]);
-			$this->Flash->success(__('<div class="alert alert-success" role="alert">Email sent successfully!</div>'));
-        } catch (\Exception $e) {
-			$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
-        }
-        return $this->redirect(['action' => 'thankyou']);
-    }
+	
 
 	
 
