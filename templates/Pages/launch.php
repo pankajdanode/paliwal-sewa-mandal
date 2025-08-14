@@ -19,7 +19,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
      echo htmlspecialchars_decode($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'','width'=>'', 'class'=>'', 'id'=>'logo', 'style'=>"width: 100%;"]));
      //echo htmlspecialchars_decode($this->Html->link($this->Html->image('/img/logo-main.png', ['class'=>'', 'alt'=>Configure::read('SITENAME_MAR'),'height'=>'','width'=>'800']),'/',['title'=>Configure::read('SITENAME_MAR'),'class'=>'', 'id'=>'logo', 'style'=>"width: 30%;"])); ?> <hr>
 
-    <h1 id="title" style="display: none;">Paliwal Sewa Mandal | 2025</h1>
+    <h1 id="title" style="display: none;">पालीवाल सेवा मंडल , नागपुर | 2025</h1>
     <h1 id="message" style="display: none;">Website opening in...</h1>
     <center><div id="countdown" style="display: none;"></div></center>
   </div>
