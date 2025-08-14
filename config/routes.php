@@ -58,7 +58,8 @@ return function (RouteBuilder $routes): void {
          */
         //$builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);
         //$builder->connect('/pages/*', 'Pages::display');
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);        
+        $builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);   
+        $builder->connect('/launch', ['controller' => 'Pages', 'action' => 'launch']);      
 	    $builder->connect('/register/*', ['controller' => 'Pages', 'action' => 'register']); 
         $builder->connect('/aboutus', ['controller' => 'Pages', 'action' => 'aboutus']);
         /* Parichay Patra START */

@@ -30,6 +30,8 @@ use Cake\I18n\Date;
 //use Cake\I18n\FrozenDate;
 use Cake\Http\Client;
 
+use App\Service\WhatsAppService;
+
 class EventsController extends AppController
 {
     use MailerAwareTrait;
@@ -184,35 +186,142 @@ class EventsController extends AppController
 		return $this->redirect(['action' => 'index']);
 	}
 
-	public function sendMessage(){
-        $accessToken = 'YOUR_LONG_LIVED_ACCESS_TOKEN';
-        $phoneNumberId = '603436089528703';
-        $recipientNumber = '9766138456'; // in international format
+	/* public function sendMessage(){
+        // Gupshup API Key
+		$appName = "PaliwalSewaMandal";
+		$apiKey = "cdawnelcw52gjwkipioy09ns5nrfdbbl"; // Main Account
+		//$apiKey = "sk_b8dddf9b88454b17a79b29fc798cd45e"; // PSM
+		// WhatsApp sender number from Gupshup
+		$sourceNumber = "918668929280";
+		// List of recipients (India numbers, with country code)
+		$recipients = [
+			"919766138456",
+			//"919767737812",
+			//"919011004108"
+			// ... Add all your numbers here (up to 10K+)
+		];
+		// Message to send
+		$message = "🇮🇳 Happy Independence Day! 🎉\n Join us for the celebration event on 15th August.";
 
-        $http = new Client();
-        $response = $http->post(
-            "https://graph.facebook.com/v19.0/{$phoneNumberId}/messages",
-            [
-                'messaging_product' => 'whatsapp',
-                'to' => $recipientNumber,
-                'type' => 'text',
-                'text' => [
-                    'body' => 'Hello! This is a test message from CakePHP 5 WhatsApp API. Paliwa Sewa Mandal.'
-                ]
-            ],
-            [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $accessToken,
-                    'Content-Type' => 'application/json'
-                ],
-                'type' => 'json'
-            ]
-        );
+		// Loop through each number and send the message
+		foreach ($recipients as $phone) {
+			$data = [
+				"channel" => "whatsapp",
+				"source" => $sourceNumber,
+				"destination" => $phone,
+				"message" => json_encode([
+					"type" => "text",
+					"text" => $message
+				]),
+				"src.name" => $appName
+			];
 
-        $this->set('response', $response->getJson());
-        $this->viewBuilder()->setOption('serialize', ['response']);
+			$ch = curl_init("https://api.gupshup.io/sm/api/v1/msg");
+			curl_setopt($ch, CURLOPT_HTTPHEADER, [
+				"apikey: $apiKey",
+				"Content-Type: application/x-www-form-urlencoded"
+			]);
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
+			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+			
+			$response = curl_exec($ch);
+			curl_close($ch);
+
+			echo "Sent to $phone: $response\n";
+
+			// Optional delay to avoid hitting API rate limits
+			usleep(200000); // 0.2 sec
+		}
+
 		exit;
     }
+
+	public function sendIndependenceDayMessages(){
+        $whatsapp = new WhatsAppService();
+        // Example numbers (fetch from DB in real use)
+        $members = [
+            "919766138456",
+			//"919767737812",
+			//"919011004108"            
+        ];
+
+        $message = "Happy Independence Day! Join us on 15th August for celebrations at our community hall.";
+
+        $result = $whatsapp->sendBulk($members, $message);
+
+        $this->set([
+            'success' => true,
+            'result' => $result,
+            '_serialize' => ['success', 'result']
+        ]);
+    }
+
+	public function sendIndependenceDayMessages(){
+        $whatsapp = new WhatsAppService();
+        // Example numbers (fetch from DB in real use)
+        $members = [
+            "919766138456",
+			//"919767737812",
+			//"919011004108"            
+        ];
+
+        $message = "Happy Independence Day! Join us on 15th August for celebrations at our community hall.";
+
+        $result = $whatsapp->sendBulk($members, $message);
+
+        $this->set([
+            'success' => true,
+            'result' => $result,
+            '_serialize' => ['success', 'result']
+        ]);
+    } */
+
+	public function sendultra(){
+        $whatsapp = new WhatsAppService();
+        // Example numbers (fetch from DB in real use)
+        $numbers = [
+            "919766138456",
+			"919767737812",
+			"919011004108"            
+        ];
+
+        $message = "Happy Independence Day! Join us on 15th August for celebrations at our community hall. \n From Paliwal Sewa Mandal.";
+		$whatsapp->ultramsg($numbers, $message);
+
+        //$result = $whatsapp->ultramsg($numbers, $message);
+        //$this->set(['success' => true, 'result' => $result, '_serialize' => ['success', 'result']]);
+    }
+
+
+	/* public function sendultramessage(){
+		$instanceId = "instance139096";
+		$token = "79xlwe7lel6bic75";
+
+		$numbers = ["919766138456", "919767737812", "919011004108"];
+		$message = "Hello! This is a test message from Paliwal Sewa Mandal.";
+
+		foreach ($numbers as $number) {
+			$data = [
+				"to" => $number,
+				"body" => $message
+			];
+
+			$url = "https://api.ultramsg.com/$instanceId/messages/chat?token=$token";
+
+			$ch = curl_init($url);
+			curl_setopt($ch, CURLOPT_HTTPHEADER, ["Content-Type: application/x-www-form-urlencoded"]);
+			curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+			curl_setopt($ch, CURLOPT_POST, true);
+			curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($data));
+			$response = curl_exec($ch);
+			curl_close($ch);
+
+			echo "Sent to $number: $response\n";
+		}
+		exit;
+	} */
+
 
 	
 
