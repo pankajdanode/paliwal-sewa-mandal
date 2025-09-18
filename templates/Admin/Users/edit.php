@@ -34,7 +34,7 @@ $marital_statuses = Configure::read('marital_statuses');
 
   <!-- Section Title -->
   <div class="container section-title" data-aos="fade-up">
-    <h2>Members Edit</h2>
+    <h2>सदस्य संपादन</h2>
        
   </div>
   <!-- End Section Title -->       
@@ -46,85 +46,85 @@ $marital_statuses = Configure::read('marital_statuses');
         <?= $this->Form->create($user, ['class' => 'card p-3 shadow-sm']) ?>
           <div class="row g-3">
             <div class="col-md-6">
-              <?= $this->Form->control('username', ['label' => 'Email', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('username', ['label' => 'ई-मेल', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-6">
-              <?= $this->Form->control('user_detail.mobile', ['label' => 'Mobile', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.mobile', ['label' => 'मोबाईल नंबर', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-8">
-              <?= $this->Form->control('user_detail.full_name', ['label' => 'Full Name', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.full_name', ['label' => 'परिवार प्रमुख का नाम', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.gender', ['type' => 'select', 'options' => $gender, 'empty' => 'Select Gender', 'label' => 'Gender', 'class' => 'form-select']) ?>
+              <?= $this->Form->control('user_detail.gender', ['type' => 'select', 'options' => $gender, 'empty' => ' -- आप कौन हैं -- ', 'label' => 'आप कौन हैं', 'class' => 'form-select']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.dob', ['label' => 'Date of Birth', 'type' => 'date', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.dob', ['label' => 'जन्म तिथि', 'type' => 'date', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.age', ['label' => 'Age', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.age', ['label' => 'आयु', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'Select Blood Group', 'label' => 'Blood Group', 'class' => 'form-select']) ?>
+              <?= $this->Form->control('user_detail.blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'रक्त समूह चुनें', 'label' => 'रक्त समूह', 'class' => 'form-select']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => 'Select Gotra', 'label' => 'Gotra', 'class' => 'form-select', 'id' => 'gotra']) ?>
+              <?= $this->Form->control('user_detail.gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => ' -- गोत्र चुनें -- ', 'label' => 'गोत्र', 'class' => 'form-select', 'id' => 'gotra']) ?>
             </div>
             <div class="col-md-4">
               <?php
                 $currentGotra = $user->user_detail->gotra ?? null;
                 $upjatiOptions = $currentGotra && isset($upjatisHindi[$currentGotra]) ? $upjatisHindi[$currentGotra] : [];
               ?>
-              <?= $this->Form->control('user_detail.upjati', ['type' => 'select', 'options' => $upjatiOptions, 'empty' => 'Select Upjati', 'label' => 'Upjati', 'class' => 'form-select', 'id' => 'upjati']) ?>
+              <?= $this->Form->control('user_detail.upjati', ['type' => 'select', 'options' => $upjatiOptions, 'empty' => ' -- उपजाती चुनें -- ', 'label' => 'उपजाती', 'class' => 'form-select', 'id' => 'upjati']) ?>
             </div>
             <div class="col-md-4">
-              <?= $this->Form->control('user_detail.marwad_gaon', ['label' => 'Marwad Gaon (Native Place in Rajasthan)', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.marwad_gaon', ['label' => 'राजस्थान  का  मूल गाव', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-3">
-              <?= $this->Form->control('user_detail.state', ['type' => 'select', 'options' => $statesHindi, 'empty' => 'Select State', 'label' => 'State', 'class' => 'form-select']) ?>
+              <?= $this->Form->control('user_detail.state', ['type' => 'select', 'options' => $statesHindi, 'empty' => ' -- राज्य चुनें -- ', 'label' => 'राज्य', 'class' => 'form-select']) ?>
             </div>
             <div class="col-md-3">
-              <?= $this->Form->control('user_detail.district', ['label' => 'District', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.district', ['label' => 'जिला', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-3">
-              <?= $this->Form->control('user_detail.sub_district', ['label' => 'Tehsil / Taluka / Block', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.sub_district', ['label' => 'तहसील / तालुका / प्रखंड', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-3">
-              <?= $this->Form->control('user_detail.pincode', ['label' => 'Pincode', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.pincode', ['label' => 'पिन कोड (डाक-कोड)', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-12">
-              <?= $this->Form->control('user_detail.address', ['label' => 'Full Postal Address', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.address', ['label' => 'पूर्ण डाक पता', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-6">
-              <?= $this->Form->control('user_detail.education', ['label' => 'Education', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.education', ['label' => 'शिक्षा', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-6">
-              <?= $this->Form->control('user_detail.employment', ['label' => 'Employment / Occupation', 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.employment', ['label' => 'रोज़गार / व्यवसाय विवरण', 'class' => 'form-control']) ?>
             </div>
             <div class="col-md-12">
-              <?= $this->Form->control('user_detail.aboutme', ['label' => 'About', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
+              <?= $this->Form->control('user_detail.aboutme', ['label' => 'व्यक्तित्व के बारे में', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
             </div>
           </div>
           <div class="mt-3 d-flex justify-content-end gap-2">
-            <?= $this->Html->link('Cancel', ['action' => 'members'], ['class' => 'btn btn-secondary']) ?>
-            <?= $this->Form->button('<i class="bi bi-check2"></i> Save', ['escapeTitle' => false, 'class' => 'btn btn-primary']) ?>
+            <?= $this->Html->link('रद्द करें', ['action' => 'members'], ['class' => 'btn btn-secondary']) ?>
+            <?= $this->Form->button('<i class="bi bi-check2"></i> सहेजें', ['escapeTitle' => false, 'class' => 'btn btn-primary']) ?>
           </div>
         <?= $this->Form->end() ?>
 
           <div class="card mt-4">
             <div class="card-header d-flex justify-content-between align-items-center">
-              <strong>Family Members</strong>
-              <a href="javascript:void(0);" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addFMModal">+ Add Family Member</a>
+              <strong>परिवार के सदस्य</strong>
+              <a href="javascript:void(0);" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addFMModal">+ परिवार के सदस्य जोड़ें</a>
             </div>
             <div class="card-body">
               <div class="table-responsive">
                 <table class="table table-bordered table-striped align-middle">
                   <thead>
                     <tr>
-                      <th>Relation</th>
-                      <th>Name & Info</th>
-                      <th>Marital Status</th>
-                      <th>Marital Details</th>
-                      <th>Actions</th>
+                      <th>परिवार प्रमुख से संबंध</th>
+                      <th>नाम एवं अन्य जानकारी</th>
+                      <th>वैवाहिक स्थिति</th>
+                      <th>वैवाहिक विवरण</th>
+                      <th>क्रियाएँ</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -133,24 +133,24 @@ $marital_statuses = Configure::read('marital_statuses');
                     <tr>
                       <td><?= h($fm->reletion_with_family_head ?? '') ?></td>
                       <td>
-                        <div><strong>Name:</strong> <?= h($fm->full_name ?? '') ?></div>
-                        <div><?= h($fm->gender ?? '') ?>, <strong>Age:</strong> <?= h($fm->age ?? '') ?>, <strong>Blood Group:</strong> <?= h($fm->blood_group ?? '') ?></div>
-                        <div><strong>DOB:</strong> <?= $fm->dob?->format('d-M-Y') ?></div>
-                        <div><strong>Education:</strong> <?= h($fm->education ?? '') ?></div>
-                        <div><strong>Employment:</strong> <?= h($fm->employment ?? '') ?></div>
-                        <div><strong>Present Address:</strong> <?= h($fm->present_address ?? '') ?></div>
-                        <div><strong>About:</strong> <?= nl2br(h($fm->aboutme ?? '')) ?></div>
+                        <div><strong>नाम:</strong> <?= h($fm->full_name ?? '') ?></div>
+                        <div><?= h($fm->gender ?? '') ?>, <strong>आयु:</strong> <?= h($fm->age ?? '') ?>, <strong>रक्त समूह:</strong> <?= h($fm->blood_group ?? '') ?></div>
+                        <div><strong>जन्म तिथि:</strong> <?= $fm->dob?->format('d-M-Y') ?></div>
+                        <div><strong>उच्च शिक्षा:</strong> <?= h($fm->education ?? '') ?></div>
+                        <div><strong>रोज़गार/व्यवसाय:</strong> <?= h($fm->employment ?? '') ?></div>
+                        <div><strong>वर्तमान पता:</strong> <?= h($fm->present_address ?? '') ?></div>
+                        <div><strong>व्यक्तित्व के बारे में:</strong> <?= nl2br(h($fm->aboutme ?? '')) ?></div>
                       </td>
                       <td><?= h($fm->marital_status ?? '') ?></td>
                       <td>
                         <?php if (($fm->marital_status ?? '') === 'विवाहित'): ?>
-                          <div><strong>Name:</strong> <?= h($fm->marital_full_name ?? '') ?></div>
-                          <div><strong>Address:</strong> <?= nl2br(h($fm->marital_full_address ?? '')) ?></div>
-                          <div><strong>Gotra:</strong> <?= h($fm->marital_gotra ?? '') ?>, <strong>Upjati:</strong> <?= h($fm->marital_upjati ?? '') ?></div>
-                          <div><strong>City:</strong> <?= h($fm->marital_city ?? '') ?>, <strong>State:</strong> <?= h($fm->marital_state ?? '') ?></div>
-                          <div><strong>Mobile:</strong> <?= h($fm->marital_mobile ?? '') ?></div>
+                          <div><strong>नाम:</strong> <?= h($fm->marital_full_name ?? '') ?></div>
+                          <div><strong>पता:</strong> <?= nl2br(h($fm->marital_full_address ?? '')) ?></div>
+                          <div><strong>गोत्र:</strong> <?= h($fm->marital_gotra ?? '') ?>, <strong>उपजाती:</strong> <?= h($fm->marital_upjati ?? '') ?></div>
+                          <div><strong>नगर/शहर:</strong> <?= h($fm->marital_city ?? '') ?>, <strong>राज्य:</strong> <?= h($fm->marital_state ?? '') ?></div>
+                          <div><strong>मोबाईल नंबर:</strong> <?= h($fm->marital_mobile ?? '') ?></div>
                         <?php elseif (($fm->marital_status ?? '') === 'अन्य(विधवा/विधुर)'): ?>
-                          <div><strong>Late Spouse:</strong> <?= h($fm->late_husband_wife ?? '') ?></div>
+                          <div><strong>स्वर्गवासी पती/पत्नी:</strong> <?= h($fm->late_husband_wife ?? '') ?></div>
                         <?php endif; ?>
                       </td>
                       <td class="text-nowrap">
@@ -162,7 +162,7 @@ $marital_statuses = Configure::read('marital_statuses');
                   <?php endforeach; ?>
                   <?php else: ?>
                     <tr>
-                      <td colspan="5" class="text-center">No family members found.</td>
+                      <td colspan="5" class="text-center">कोई परिवार सदस्य नहीं मिले।</td>
                     </tr>
                   <?php endif; ?>
                   </tbody>
@@ -193,77 +193,77 @@ $marital_statuses = Configure::read('marital_statuses');
   <div class="modal-dialog modal-lg">
     <?= $this->Form->create(null, ['url' => ['action' => 'addFamilyMember', $user->id], 'class' => 'modal-content']) ?>
       <div class="modal-header">
-        <h5 class="modal-title" id="addFMLabel">Add Family Member</h5>
+        <h5 class="modal-title" id="addFMLabel">परिवार सदस्य जोड़ें</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <div class="row g-3">
           <div class="col-md-6">
-            <?= $this->Form->control('reletion_with_family_head', ['type' => 'select', 'options' => $reletionHindi, 'empty' => 'Select Relation', 'label' => 'Relation', 'class' => 'form-select']) ?>
+            <?= $this->Form->control('reletion_with_family_head', ['type' => 'select', 'options' => $reletionHindi, 'empty' => ' -- परिवार प्रमुख से संबंध चुनें -- ', 'label' => 'परिवार प्रमुख से संबंध', 'class' => 'form-select']) ?>
           </div>
           <div class="col-md-6">
-            <?= $this->Form->control('full_name', ['label' => 'Full Name', 'class' => 'form-control']) ?>
+            <?= $this->Form->control('full_name', ['label' => 'पूरा नाम', 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('gender', ['type' => 'select', 'options' => $gender, 'empty' => 'Select Gender', 'label' => 'Gender', 'class' => 'form-select']) ?>
+            <?= $this->Form->control('gender', ['type' => 'select', 'options' => $gender, 'empty' => ' -- आप कौन हैं -- ', 'label' => 'आप कौन हैं', 'class' => 'form-select']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('age', ['label' => 'Age', 'class' => 'form-control']) ?>
+            <?= $this->Form->control('age', ['label' => 'आयु', 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('dob', ['label' => 'Date of Birth', 'type' => 'date', 'class' => 'form-control']) ?>
+            <?= $this->Form->control('dob', ['label' => 'जन्म तिथि', 'type' => 'date', 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'Select Blood Group', 'label' => 'Blood Group', 'class' => 'form-select']) ?>
+            <?= $this->Form->control('blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'रक्त समूह चुनें', 'label' => 'रक्त समूह', 'class' => 'form-select']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('education', ['label' => 'Education', 'class' => 'form-control']) ?>
+            <?= $this->Form->control('education', ['label' => 'उच्च शिक्षा', 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('employment', ['label' => 'Employment / Occupation', 'class' => 'form-control']) ?>
+            <?= $this->Form->control('employment', ['label' => 'रोज़गार / व्यवसाय विवरण', 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-12">
-            <?= $this->Form->control('present_address', ['label' => 'Present Address', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
+            <?= $this->Form->control('present_address', ['label' => 'वर्तमान पता', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-12">
-            <?= $this->Form->control('aboutme', ['label' => 'About', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
+            <?= $this->Form->control('aboutme', ['label' => 'व्यक्तित्व के बारे में', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-6">
-            <?= $this->Form->control('marital_status', ['type' => 'select', 'options' => $marital_statuses, 'empty' => 'Select Marital Status', 'label' => 'Marital Status', 'class' => 'form-select', 'id' => 'addfm_marital_status']) ?>
+            <?= $this->Form->control('marital_status', ['type' => 'select', 'options' => $marital_statuses, 'empty' => ' -- वैवाहिक स्थिति चुनें -- ', 'label' => 'वैवाहिक स्थिति', 'class' => 'form-select', 'id' => 'addfm_marital_status']) ?>
           </div>
           <div class="col-md-12" id="addfm_lateDiv" style="display:none;">
-            <?= $this->Form->control('late_husband_wife', ['label' => 'Late Husband/Wife Name', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
+            <?= $this->Form->control('late_husband_wife', ['label' => 'स्वर्गवासी पती/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
           </div>
           <div class="col-md-12" id="addfm_ifMarried" style="display:none;">
             <div class="row g-3">
               <div class="col-md-6">
-                <?= $this->Form->control('marital_full_name', ['label' => 'Spouse Name', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
+                <?= $this->Form->control('marital_full_name', ['label' => 'पति/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
               </div>
               <div class="col-md-6">
-                <?= $this->Form->control('marital_full_address', ['label' => 'Spouse Address', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
+                <?= $this->Form->control('marital_full_address', ['label' => 'ससुराल/मायका पूर्ण डाक पता', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
               </div>
               <div class="col-md-6">
-                <?= $this->Form->control('marital_gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => 'Select Gotra', 'label' => 'Spouse Gotra', 'class' => 'form-select', 'id' => 'addfm_marital_gotra']) ?>
+                <?= $this->Form->control('marital_gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => ' -- गोत्र चुनें -- ', 'label' => 'पति/पत्नी का गोत्र', 'class' => 'form-select', 'id' => 'addfm_marital_gotra']) ?>
               </div>
               <div class="col-md-6">
-                <?= $this->Form->control('marital_upjati', ['type' => 'select', 'options' => [], 'empty' => 'Select Upjati', 'label' => 'Spouse Upjati', 'class' => 'form-select', 'id' => 'addfm_marital_upjati']) ?>
+                <?= $this->Form->control('marital_upjati', ['type' => 'select', 'options' => [], 'empty' => ' -- उपजाती चुनें -- ', 'label' => 'पति/पत्नी की उपजाती', 'class' => 'form-select', 'id' => 'addfm_marital_upjati']) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_city', ['label' => 'Spouse City', 'class' => 'form-control']) ?>
+                <?= $this->Form->control('marital_city', ['label' => 'नगर/शहर', 'class' => 'form-control']) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_state', ['type' => 'select', 'options' => $statesHindi, 'empty' => 'Select State', 'label' => 'Spouse State', 'class' => 'form-select']) ?>
+                <?= $this->Form->control('marital_state', ['type' => 'select', 'options' => $statesHindi, 'empty' => ' -- राज्य चुनें -- ', 'label' => 'राज्य', 'class' => 'form-select']) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_mobile', ['label' => 'Spouse Mobile', 'class' => 'form-control']) ?>
+                <?= $this->Form->control('marital_mobile', ['label' => 'मोबाईल नंबर', 'class' => 'form-control']) ?>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">रद्द करें</button>
+        <button type="submit" class="btn btn-primary">सहेजें</button>
       </div>
     <?= $this->Form->end() ?>
   </div>
@@ -275,78 +275,78 @@ $marital_statuses = Configure::read('marital_statuses');
   <div class="modal-dialog modal-lg">
     <?= $this->Form->create(null, ['url' => ['action' => 'updateFamilyMember', $user->id, $fm->id], 'class' => 'modal-content']) ?>
       <div class="modal-header">
-        <h5 class="modal-title" id="editFMLabel-<?= (int)$fm->id ?>">Edit Family Member</h5>
+        <h5 class="modal-title" id="editFMLabel-<?= (int)$fm->id ?>">परिवार सदस्य संपादित करें</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <div class="row g-3">
           <div class="col-md-6">
-            <?= $this->Form->control('reletion_with_family_head', ['type' => 'select', 'options' => $reletionHindi, 'empty' => 'Select Relation', 'label' => 'Relation', 'class' => 'form-select', 'value' => $fm->reletion_with_family_head]) ?>
+            <?= $this->Form->control('reletion_with_family_head', ['type' => 'select', 'options' => $reletionHindi, 'empty' => ' -- परिवार प्रमुख से संबंध चुनें -- ', 'label' => 'परिवार प्रमुख से संबंध', 'class' => 'form-select', 'value' => $fm->reletion_with_family_head]) ?>
           </div>
           <div class="col-md-6">
-            <?= $this->Form->control('full_name', ['label' => 'Full Name', 'class' => 'form-control', 'value' => $fm->full_name]) ?>
+            <?= $this->Form->control('full_name', ['label' => 'पूरा नाम', 'class' => 'form-control', 'value' => $fm->full_name]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('gender', ['type' => 'select', 'options' => $gender, 'empty' => 'Select Gender', 'label' => 'Gender', 'class' => 'form-select', 'value' => $fm->gender]) ?>
+            <?= $this->Form->control('gender', ['type' => 'select', 'options' => $gender, 'empty' => ' -- आप कौन हैं -- ', 'label' => 'आप कौन हैं', 'class' => 'form-select', 'value' => $fm->gender]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('age', ['label' => 'Age', 'class' => 'form-control', 'value' => $fm->age]) ?>
+            <?= $this->Form->control('age', ['label' => 'आयु', 'class' => 'form-control', 'value' => $fm->age]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('dob', ['label' => 'Date of Birth', 'type' => 'date', 'class' => 'form-control', 'value' => $fm->dob?->format('Y-m-d')]) ?>
+            <?= $this->Form->control('dob', ['label' => 'जन्म तिथि', 'type' => 'date', 'class' => 'form-control', 'value' => $fm->dob?->format('Y-m-d')]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'Select Blood Group', 'label' => 'Blood Group', 'class' => 'form-select', 'value' => $fm->blood_group]) ?>
+            <?= $this->Form->control('blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'रक्त समूह चुनें', 'label' => 'रक्त समूह', 'class' => 'form-select', 'value' => $fm->blood_group]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('education', ['label' => 'Education', 'class' => 'form-control', 'value' => $fm->education]) ?>
+            <?= $this->Form->control('education', ['label' => 'उच्च शिक्षा', 'class' => 'form-control', 'value' => $fm->education]) ?>
           </div>
           <div class="col-md-4">
-            <?= $this->Form->control('employment', ['label' => 'Employment / Occupation', 'class' => 'form-control', 'value' => $fm->employment]) ?>
+            <?= $this->Form->control('employment', ['label' => 'रोज़गार / व्यवसाय विवरण', 'class' => 'form-control', 'value' => $fm->employment]) ?>
           </div>
           <div class="col-md-12">
-            <?= $this->Form->control('present_address', ['label' => 'Present Address', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control', 'value' => $fm->present_address]) ?>
+            <?= $this->Form->control('present_address', ['label' => 'वर्तमान पता', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control', 'value' => $fm->present_address]) ?>
           </div>
           <div class="col-md-12">
-            <?= $this->Form->control('aboutme', ['label' => 'About', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control', 'value' => $fm->aboutme]) ?>
+            <?= $this->Form->control('aboutme', ['label' => 'व्यक्तित्व के बारे में', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control', 'value' => $fm->aboutme]) ?>
           </div>
           <div class="col-md-6">
-            <?= $this->Form->control('marital_status', ['type' => 'select', 'options' => $marital_statuses, 'empty' => 'Select Marital Status', 'label' => 'Marital Status', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_status', 'value' => $fm->marital_status]) ?>
+            <?= $this->Form->control('marital_status', ['type' => 'select', 'options' => $marital_statuses, 'empty' => ' -- वैवाहिक स्थिति चुनें -- ', 'label' => 'वैवाहिक स्थिति', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_status', 'value' => $fm->marital_status]) ?>
           </div>
           <div class="col-md-12" id="editfm_<?= (int)$fm->id ?>_lateDiv" style="display:none;">
-            <?= $this->Form->control('late_husband_wife', ['label' => 'Late Husband/Wife Name', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->late_husband_wife]) ?>
+            <?= $this->Form->control('late_husband_wife', ['label' => 'स्वर्गवासी पती/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->late_husband_wife]) ?>
           </div>
           <div class="col-md-12" id="editfm_<?= (int)$fm->id ?>_ifMarried" style="display:none;">
             <div class="row g-3">
               <div class="col-md-6">
-                <?= $this->Form->control('marital_full_name', ['label' => 'Spouse Name', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->marital_full_name]) ?>
+                <?= $this->Form->control('marital_full_name', ['label' => 'पति/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->marital_full_name]) ?>
               </div>
               <div class="col-md-6">
-                <?= $this->Form->control('marital_full_address', ['label' => 'Spouse Address', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->marital_full_address]) ?>
+                <?= $this->Form->control('marital_full_address', ['label' => 'ससुराल/मायका पूर्ण डाक पता', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control', 'value' => $fm->marital_full_address]) ?>
               </div>
               <div class="col-md-6">
-                <?= $this->Form->control('marital_gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => 'Select Gotra', 'label' => 'Spouse Gotra', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_gotra', 'value' => $fm->marital_gotra]) ?>
+                <?= $this->Form->control('marital_gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => ' -- गोत्र चुनें -- ', 'label' => 'पति/पत्नी का गोत्र', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_gotra', 'value' => $fm->marital_gotra]) ?>
               </div>
               <div class="col-md-6">
                 <?php $mUpjatis = isset($upjatisHindi[$fm->marital_gotra ?? '']) ? $upjatisHindi[$fm->marital_gotra] : []; ?>
-                <?= $this->Form->control('marital_upjati', ['type' => 'select', 'options' => $mUpjatis, 'empty' => 'Select Upjati', 'label' => 'Spouse Upjati', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_upjati', 'value' => $fm->marital_upjati]) ?>
+                <?= $this->Form->control('marital_upjati', ['type' => 'select', 'options' => $mUpjatis, 'empty' => ' -- उपजाती चुनें -- ', 'label' => 'पति/पत्नी की उपजाती', 'class' => 'form-select', 'id' => 'editfm_'.(int)$fm->id.'_marital_upjati', 'value' => $fm->marital_upjati]) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_city', ['label' => 'Spouse City', 'class' => 'form-control', 'value' => $fm->marital_city]) ?>
+                <?= $this->Form->control('marital_city', ['label' => 'नगर/शहर', 'class' => 'form-control', 'value' => $fm->marital_city]) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_state', ['type' => 'select', 'options' => $statesHindi, 'empty' => 'Select State', 'label' => 'Spouse State', 'class' => 'form-select', 'value' => $fm->marital_state]) ?>
+                <?= $this->Form->control('marital_state', ['type' => 'select', 'options' => $statesHindi, 'empty' => ' -- राज्य चुनें -- ', 'label' => 'राज्य', 'class' => 'form-select', 'value' => $fm->marital_state]) ?>
               </div>
               <div class="col-md-4">
-                <?= $this->Form->control('marital_mobile', ['label' => 'Spouse Mobile', 'class' => 'form-control', 'value' => $fm->marital_mobile]) ?>
+                <?= $this->Form->control('marital_mobile', ['label' => 'मोबाईल नंबर', 'class' => 'form-control', 'value' => $fm->marital_mobile]) ?>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">रद्द करें</button>
+        <button type="submit" class="btn btn-primary">परिवर्तन सहेजें</button>
       </div>
     <?= $this->Form->end() ?>
   </div>
@@ -357,12 +357,12 @@ $marital_statuses = Configure::read('marital_statuses');
   // SweetAlert delete for family members
   function confirmDeleteFamilyMember(memberID) {
     Swal.fire({
-      title: 'Are you sure?',
-      text: 'Delete this family member? This action cannot be undone.',
+      title: 'क्या आप सुनिश्चित हैं?',
+      text: 'क्या आप इस परिवार के सदस्य को हटाना चाहते हैं? यह क्रिया वापस नहीं की जा सकती।',
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: 'Yes, delete',
-      cancelButtonText: 'Cancel',
+      confirmButtonText: 'हाँ, हटाएँ',
+      cancelButtonText: 'रद्द करें',
       customClass: {
         confirmButton: 'btn btn-danger me-2',
         cancelButton: 'btn btn-secondary'
@@ -397,7 +397,7 @@ $marital_statuses = Configure::read('marital_statuses');
     const g = addMaritalGotra.value;
     const opts = (g && upjatisMap[g]) ? upjatisMap[g] : {};
     while (addMaritalUpjati.firstChild) addMaritalUpjati.removeChild(addMaritalUpjati.firstChild);
-    const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Select Upjati'; addMaritalUpjati.appendChild(empty);
+    const empty = document.createElement('option'); empty.value = ''; empty.textContent = ' -- उपजाती चुनें -- '; addMaritalUpjati.appendChild(empty);
     Object.keys(opts).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = opts[k]; addMaritalUpjati.appendChild(o); });
   }
   if (addMaritalGotra) { addMaritalGotra.addEventListener('change', populateAddMaritalUpjati); populateAddMaritalUpjati(); }
@@ -422,7 +422,7 @@ $marital_statuses = Configure::read('marital_statuses');
       if (!gotraEl || !upjatiEl) return;
       const g = gotraEl.value; const opts = (g && upjatisMap[g]) ? upjatisMap[g] : {};
       while (upjatiEl.firstChild) upjatiEl.removeChild(upjatiEl.firstChild);
-      const empty = document.createElement('option'); empty.value = ''; empty.textContent = 'Select Upjati'; upjatiEl.appendChild(empty);
+      const empty = document.createElement('option'); empty.value = ''; empty.textContent = ' -- उपजाती चुनें -- '; upjatiEl.appendChild(empty);
       Object.keys(opts).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = opts[k]; upjatiEl.appendChild(o); });
       // Set current value
       <?php if (!empty($fm->marital_upjati)): ?>

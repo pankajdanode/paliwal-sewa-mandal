@@ -54,7 +54,6 @@ class UsersController extends AppController
 		$this->set('submenu', '');
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;
-		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
 		$user = $this->Users->get($userID, contain: ['UserDetails']);
 		//print_r($user); exit;
     }
@@ -121,10 +120,10 @@ class UsersController extends AppController
                 'associated' => ['UserDetails']
             ]);
             if ($this->Users->save($user)) {
-                $this->Flash->success(__('The member has been updated.'));
+                $this->Flash->success(__('सदस्य विवरण सफलतापूर्वक सहेजा गया।'));
                 return $this->redirect(['action' => 'members']);
             }
-            $this->Flash->error(__('The member could not be updated. Please, try again.'));
+            $this->Flash->error(__('सदस्य विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।'));
         }
         $this->set(compact('user'));
     }
@@ -153,9 +152,9 @@ class UsersController extends AppController
         $data['user_id'] = $userId;
         $fm = $this->FamilyMembers->patchEntity($fm, $data);
         if ($this->FamilyMembers->save($fm)) {
-            $this->Flash->success(__('Family member has been added.'));
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक जोड़ा गया।'));
         } else {
-            $this->Flash->error(__('Family member could not be added. Please, try again.'));
+            $this->Flash->error(__('परिवार सदस्य जोड़ा नहीं जा सका। कृपया पुनः प्रयास करें।'));
         }
         return $this->redirect(['action' => 'edit', $userId]);
     }
@@ -171,9 +170,9 @@ class UsersController extends AppController
         $data = $this->request->getData();
         $fm = $this->FamilyMembers->patchEntity($fm, $data);
         if ($this->FamilyMembers->save($fm)) {
-            $this->Flash->success(__('Family member has been updated.'));
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक अद्यतन किया गया।'));
         } else {
-            $this->Flash->error(__('Family member could not be updated. Please, try again.'));
+            $this->Flash->error(__('परिवार सदस्य अद्यतन नहीं किया जा सका। कृपया पुनः प्रयास करें।'));
         }
         return $this->redirect(['action' => 'edit', $userId]);
     }
@@ -187,9 +186,9 @@ class UsersController extends AppController
             throw new NotFoundException('Family member not found for this user');
         }
         if ($this->FamilyMembers->delete($fm)) {
-            $this->Flash->success(__('Family member has been deleted.'));
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक हटाया गया।'));
         } else {
-            $this->Flash->error(__('Family member could not be deleted. Please, try again.'));
+            $this->Flash->error(__('परिवार सदस्य हटाया नहीं जा सका। कृपया पुनः प्रयास करें।'));
         }
         return $this->redirect(['action' => 'edit', $userId]);
     }
