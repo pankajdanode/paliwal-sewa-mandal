@@ -68,6 +68,23 @@ use Cake\Core\Configure;
 
             <div class="mb-3">
               <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-flag"></i></span>
+                <?= $this->Form->control('country_code', [
+                  'type' => 'select',
+                  'options' => ['+91' => '+91', '+1' => '+1', '+44' => '+44', '+61' => '+61', '+971' => '+971'],
+                  'empty' => false,
+                  'default' => '+91',
+                  'templates' => ['inputContainer' => '{{content}}'],
+                  'class' => 'form-select input-sm',
+                  'label' => false,
+                  'id' => 'country_code',
+                  'required' => true
+                ]); ?>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-telephone"></i></span>
                 <?= $this->Form->control('phone', [
                   'templates' => ['inputContainer' => '{{content}}'],
@@ -75,7 +92,10 @@ use Cake\Core\Configure;
                   'placeholder' => 'Phone *',
                   'label' => false,
                   'id' => 'phone',
-                  'required' => true
+                  'required' => true,
+                  'maxlength' => 10,
+                  'pattern' => '\\d{10}',
+                  'inputmode' => 'numeric'
                 ]); ?>
                 <div class="invalid-feedback">Enter phone number</div>
               </div>
@@ -89,7 +109,10 @@ use Cake\Core\Configure;
                   'class' => 'form-control input-sm',
                   'placeholder' => 'Alternate Phone (optional)',
                   'label' => false,
-                  'id' => 'phone2'
+                  'id' => 'phone2',
+                  'maxlength' => 10,
+                  'pattern' => '\\d{10}',
+                  'inputmode' => 'numeric'
                 ]); ?>
               </div>
             </div>
@@ -107,28 +130,20 @@ use Cake\Core\Configure;
               </div>
             </div>
 
+
             <div class="mb-3">
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-chat-left-text"></i></span>
-                <?= $this->Form->control('message', [
+                <?= $this->Form->control('contact_information', [
                   'type' => 'textarea',
                   'templates' => ['inputContainer' => '{{content}}'],
                   'class' => 'form-control input-sm',
                   'rows' => 4,
-                  'placeholder' => 'Message',
+                  'placeholder' => 'Contact Information',
                   'label' => false,
-                  'id' => 'message'
+                  'id' => 'contact_information'
                 ]); ?>
               </div>
-            </div>
-
-            <div class="mb-3 form-check">
-              <?= $this->Form->control('is_active', [
-                'type' => 'checkbox',
-                'label' => 'Active',
-                'class' => 'form-check-input',
-                'id' => 'is_active'
-              ]); ?>
             </div>
 
             <div class="mb-3">

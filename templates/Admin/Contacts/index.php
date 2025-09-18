@@ -29,6 +29,14 @@ use Cake\Core\Configure;
                   ['class' => 'btn btn-lg btn-primary']
               )
           ); ?>
+          <?= $this->Form->create(null, ['url' => ['action' => 'import'], 'type' => 'file', 'class' => 'd-inline ms-2']) ?>
+            <label class="btn btn-lg btn-warning mb-0">
+              <i class="bi bi-file-earmark-arrow-up"></i> Import
+              <?= $this->Form->control('file', ['type' => 'file', 'label' => false, 'accept' => '.csv,.xlsx', 'class' => 'd-none', 'onchange' => 'this.form.submit()']) ?>
+            </label>
+          <?= $this->Form->end() ?>
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'csv'], ['class' => 'btn btn-lg btn-success ms-2'])) ?>
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Sample CSV', ['action' => 'sample', 'csv'], ['class' => 'btn btn-lg btn-secondary ms-2'])) ?>
         </div>
       </div>
     </div>
@@ -64,7 +72,7 @@ use Cake\Core\Configure;
       <table class="table table-bordered table-striped table-hover align-middle">
         <thead class="table-primary">
           <tr>
-            <th width="5%"><?= $this->Paginator->sort('Contacts.id', 'S.N') ?></th>
+            <th width="5%">S.N</th>
             <th width="30%"><?= $this->Paginator->sort('Contacts.name', 'Name') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Contacts.phone', 'Phone') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Contacts.phone2', 'Phone 2') ?></th>
@@ -75,11 +83,11 @@ use Cake\Core\Configure;
         </thead>
         <tbody>
         <?php if ($contacts->count()): ?>
-          <?php foreach ($contacts as $contact): ?>
+          <?php $sn = 1; foreach ($contacts as $contact): ?>
           <tr>
-            <td><?= h($contact->id) ?></td>
+            <td><?= h($sn++) ?></td>
             <td><?= h($contact->name) ?></td>
-            <td><?= h($contact->phone) ?></td>
+            <td><?= h(($contact->country_code ?? '+91') . ' ' . $contact->phone) ?></td>
             <td><?= h($contact->phone2) ?></td>
             <td><?= h($contact->email) ?></td>
             <td><?= $contact->created?->format('d-M-Y H:i') ?></td>
