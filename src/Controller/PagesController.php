@@ -32,196 +32,225 @@ use Cake\Event\EventInterface;
  */
 class PagesController extends AppController
 {
-    public function initialize(): void{
-        parent::initialize();
-    }
-	public function beforeFilter(EventInterface $event): void{
+	public function initialize(): void
+	{
+		parent::initialize();
+	}
+	public function beforeFilter(EventInterface $event): void
+	{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['launch','index','aboutus','aboutmaharaja','gotras','aarti','disinguishedpaliwaal','headoffice','advisorycommittee','allpresidents','varshikahwal','sanvidhan','blockmembers','ourcoordinators','aboutparichaysammelan','parichaysammelangallery','photos','videos','medianews','portfolio','team','howitworks','terms','faq','pricing','privacy','contactus','thankyou','allinone','phpinfo']);
-		
+		$this->Authentication->addUnauthenticatedActions(['launch', 'index', 'aboutus', 'aboutmaharaja', 'gotras', 'aarti', 'disinguishedpaliwaal', 'headoffice', 'advisorycommittee', 'allpresidents', 'varshikahwal', 'sanvidhan', 'blockmembers', 'ourcoordinators', 'aboutparichaysammelan', 'parichaysammelangallery', 'photos', 'videos', 'medianews', 'portfolio', 'team', 'howitworks', 'terms', 'faq', 'pricing', 'privacy', 'contactus', 'thankyou', 'allinone', 'phpinfo']);
+
 	}
 
 
-	public function launch(){				
+	public function launch()
+	{
 		$this->viewBuilder()->setLayout('launch');
 		$this->set('pageTitle', 'Lanuching of Paliwal Sewa Mandal');
-        return $this->render();
+		return $this->render();
 
-    }
+	}
 
-    public function index(){		
-        //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
+	public function index()
+	{
+		//$this->request->getSession()->write('Auth.user.name', 'Pankaj');
 		//$this->set('pageTitle', 'Home');
 		$this->set('menu', 'home');
-        return $this->render();
+		return $this->render();
 
-    }	
-	
-    public function aboutus(){
-		$this->set("pageTitle","About Us");
-		$this->set('menu', 'about');		
-		
 	}
 
-	public function aboutmaharaja(){
-		$this->set("pageTitle","About Maharaja Paliwaal");
-		$this->set('menu', 'about');	
-		$this->set('submenu', 'maharaja-paliwaal');	
-		
+	public function aboutus()
+	{
+		$this->set("pageTitle", "About Us");
+		$this->set('menu', 'about');
+
 	}
 
-	public function gotras(){
-		$this->set("pageTitle","Gotras Details");
-		$this->set('menu', 'about');	
-		$this->set('submenu', 'gotras');	
-		
-	}
-	public function aarti(){
-		$this->set("pageTitle","Aarti Paliwal Ji Ki");
-		$this->set('menu', 'about');	
-		$this->set('submenu', 'aarti');	
-		
+	public function aboutmaharaja()
+	{
+		$this->set("pageTitle", "About Maharaja Paliwaal");
+		$this->set('menu', 'about');
+		$this->set('submenu', 'maharaja-paliwaal');
+
 	}
 
-	public function disinguishedpaliwaal(){
-		$this->set("pageTitle","Disinguished Paliwaal");
-		$this->set('menu', 'about');	
-		$this->set('submenu', 'disinguished-paliwaal');	
-		
-	}
-	
-	public function headoffice(){
-		$this->set("pageTitle","Head Office");
-		$this->set('menu', 'office-bearers');	
-		$this->set('submenu', 'head-office');	
-		
-	}
+	public function gotras()
+	{
+		$this->set("pageTitle", "Gotras Details");
+		$this->set('menu', 'about');
+		$this->set('submenu', 'gotras');
 
-	public function advisorycommittee(){
-		$this->set("pageTitle","Advisory Committee");
-		$this->set('menu', 'office-bearers');	
-		$this->set('submenu', 'advisory-committee');	
-		
+	}
+	public function aarti()
+	{
+		$this->set("pageTitle", "Aarti Paliwal Ji Ki");
+		$this->set('menu', 'about');
+		$this->set('submenu', 'aarti');
+
 	}
 
-	public function allpresidents(){
-		$this->set("pageTitle","All Presidents");
-		$this->set('menu', 'office-bearers');	
-		$this->set('submenu', 'all-presidents');	
-		
-	} 
+	public function disinguishedpaliwaal()
+	{
+		$this->set("pageTitle", "Disinguished Paliwaal");
+		$this->set('menu', 'about');
+		$this->set('submenu', 'disinguished-paliwaal');
 
-	public function varshikahwal(){
-		$this->set("pageTitle","Varshik Ahwal");
-		$this->set('menu', 'varshikahwal');	
-		$this->set('submenu', 'varshikahwal');	
-		
 	}
 
-	public function sanvidhan(){
-		$this->set("pageTitle","Sanvidhan");
-		$this->set('menu', 'sanvidhan');	
-		$this->set('submenu', 'sanvidhan');	
-		
+	public function headoffice()
+	{
+		$this->set("pageTitle", "Head Office");
+		$this->set('menu', 'office-bearers');
+		$this->set('submenu', 'head-office');
+
 	}
 
-	public function blockmembers(){
-		$this->set("pageTitle","Block Members");
-		$this->set('menu', 'office-bearers');	
-		$this->set('submenu', 'block-members');	
-		
+	public function advisorycommittee()
+	{
+		$this->set("pageTitle", "Advisory Committee");
+		$this->set('menu', 'office-bearers');
+		$this->set('submenu', 'advisory-committee');
+
 	}
 
-	public function ourcoordinators(){
-		$this->set("pageTitle","Our Coordinators");
-		$this->set('menu', 'office-bearers');	
-		$this->set('submenu', 'our-coordinators');	
-		
+	public function allpresidents()
+	{
+		$this->set("pageTitle", "All Presidents");
+		$this->set('menu', 'office-bearers');
+		$this->set('submenu', 'all-presidents');
+
 	}
 
-	public function aboutparichaysammelan(){
-		$this->set("pageTitle","About Parichay Sammelan");
-		$this->set('menu', 'parichay');	
-		$this->set('submenu', 'about-parichay-sammelan');	
-		
+	public function varshikahwal()
+	{
+		$this->set("pageTitle", "Varshik Ahwal");
+		$this->set('menu', 'varshikahwal');
+		$this->set('submenu', 'varshikahwal');
+
 	}
 
-	public function parichaysammelangallery(){
-		$this->set("pageTitle","Our Coordinators");
-		$this->set('menu', 'parichay');	
-		$this->set('submenu', 'parichay-sammelan-photo-gallery');	
-		
+	public function sanvidhan()
+	{
+		$this->set("pageTitle", "Sanvidhan");
+		$this->set('menu', 'sanvidhan');
+		$this->set('submenu', 'sanvidhan');
+
 	}
 
-	public function photos(){
-		$this->set("pageTitle","Photos");
-		$this->set('menu', 'gallery');	
-		$this->set('submenu', 'photos');	
-		
+	public function blockmembers()
+	{
+		$this->set("pageTitle", "Block Members");
+		$this->set('menu', 'office-bearers');
+		$this->set('submenu', 'block-members');
+
 	}
 
-	public function videos(){
-		$this->set("pageTitle","Videos");
-		$this->set('menu', 'gallery');	
-		$this->set('submenu', 'videos');	
-		
+	public function ourcoordinators()
+	{
+		$this->set("pageTitle", "Our Coordinators");
+		$this->set('menu', 'office-bearers');
+		$this->set('submenu', 'our-coordinators');
+
 	}
 
-	public function medianews(){
-		$this->set("pageTitle","Media News");
-		$this->set('menu', 'media-news');	
+	public function aboutparichaysammelan()
+	{
+		$this->set("pageTitle", "About Parichay Sammelan");
+		$this->set('menu', 'parichay');
+		$this->set('submenu', 'about-parichay-sammelan');
+
+	}
+
+	public function parichaysammelangallery()
+	{
+		$this->set("pageTitle", "Our Coordinators");
+		$this->set('menu', 'parichay');
+		$this->set('submenu', 'parichay-sammelan-photo-gallery');
+
+	}
+
+	public function photos()
+	{
+		$this->set("pageTitle", "Photos");
+		$this->set('menu', 'gallery');
+		$this->set('submenu', 'photos');
+
+	}
+
+	public function videos()
+	{
+		$this->set("pageTitle", "Videos");
+		$this->set('menu', 'gallery');
+		$this->set('submenu', 'videos');
+
+	}
+
+	public function medianews()
+	{
+		$this->set("pageTitle", "Media News");
+		$this->set('menu', 'media-news');
 		//$this->set('submenu', 'medianews');	
-		
+
 	}
 
-	public function portfolio(){
-		$this->set("pageTitle","Portfolio");
-		$this->set('menu', 'portfolio');	
+	public function portfolio()
+	{
+		$this->set("pageTitle", "Portfolio");
+		$this->set('menu', 'portfolio');
 		//$this->set('submenu', 'portfolio');	
-		
+
 	}
 
-	public function team(){
-		$this->set("pageTitle","Team");
-		$this->set('menu', 'team');	
+	public function team()
+	{
+		$this->set("pageTitle", "Team");
+		$this->set('menu', 'team');
 		//$this->set('submenu', 'team');	
-		
+
 	}
 
-	public function howitworks(){
-		$this->set("pageTitle","How It Works");
+	public function howitworks()
+	{
+		$this->set("pageTitle", "How It Works");
 		$this->set('menu', 'how-it-works');
-		
-		
+
+
 	}
-	
-	public function terms(){
+
+	public function terms()
+	{
 		//$this->disAllowSubdomain();
-		$this->set("pageTitle","Terms and Conditions");
-		$this->set('menu', 'terms');		
+		$this->set("pageTitle", "Terms and Conditions");
+		$this->set('menu', 'terms');
 	}
-	
-	public function faq(){	
-		$this->set("pageTitle","Frequently Asked Questions");
-		$this->set('menu', 'faq');	
-	} 	
-	
-	public function pricing(){
-		$this->set("pageTitle","Pricing");
+
+	public function faq()
+	{
+		$this->set("pageTitle", "Frequently Asked Questions");
+		$this->set('menu', 'faq');
+	}
+
+	public function pricing()
+	{
+		$this->set("pageTitle", "Pricing");
 		$this->set('menu', 'pricing');
 	}
-	
-	public function privacy(){
-		$this->set("pageTitle","Privacy Policy");	
-		$this->set('menu', 'privacy');	
+
+	public function privacy()
+	{
+		$this->set("pageTitle", "Privacy Policy");
+		$this->set('menu', 'privacy');
 	}
 
-	public function contactus(){
+	public function contactus()
+	{
 		//Configure::write('debug', 2);
 		//$this->disAllowSubdomain();
-		$this->set("pageTitle","Contact Us");
+		$this->set("pageTitle", "Contact Us");
 		$this->set('menu', 'contactus');
-		
+
 		/* $this->loadModel('Enquiries');
 		$enquiry = $this->Enquiries->newEntity();
 		if ($this->request->is('post')) {
@@ -243,8 +272,8 @@ class PagesController extends AppController
 				->viewVars($userArray)
 				->subject('Enquiry')
 				->send();
-				 
-				 
+
+
 				$adminEmail = 'info@eventpremi.com';
 				//$adminEmail = $from;
 				$adminArray = array('name' => $this->request->data['name'],'email' => $to,'phone' => $this->request->data['phone'],'desc' => $this->request->data['message']);
@@ -262,7 +291,7 @@ class PagesController extends AppController
 					$this->Message('Your enquiry could not been submitted. Please, try again.');
 				}
 				return $this->redirect(['action' => 'contactus']);
-				 
+
 			} else {
 				$this->Message('Date could not been saved. Please, try again.',0);
 			}
@@ -271,29 +300,39 @@ class PagesController extends AppController
 	}
 
 
-	public function thankyou(){
-		$this->set("pageTitle","Thank You");
+	public function thankyou()
+	{
+		$this->set("pageTitle", "Thank You");
 		$this->set('menu', 'thankyou');
 	}
 
-	// The Complete Landing page contnts as the theme
-	public function allinone(){		
-        //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
-		//$this->set('pageTitle', 'Home');
-		$this->set('menu', 'home');
-        return $this->render();
-
-    }
-
-	public function phpinfo(){
-		echo phpinfo(); exit;
+	public function memberList()
+	{
+		$this->viewBuilder()->disableAutoLayout();
+		// This will render templates/Pages/member_list.php automatically.
 	}
 
-    
-}    
+	// The Complete Landing page contnts as the theme
+	public function allinone()
+	{
+		//$this->request->getSession()->write('Auth.user.name', 'Pankaj');
+		//$this->set('pageTitle', 'Home');
+		$this->set('menu', 'home');
+		return $this->render();
+
+	}
+
+	public function phpinfo()
+	{
+		echo phpinfo();
+		exit;
+	}
+
+
+}
 
 
 
 
-    
+
 ?>
