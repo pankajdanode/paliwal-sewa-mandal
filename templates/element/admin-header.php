@@ -50,6 +50,14 @@ if($this->getRequest()->getParam('submenu')){
                     <?php echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/users/annual_report',['title'=>'Annual Report','class'=>($menu == 'annual_report' ? 'active' : '')])); ?>
                 </li>
 
+                 <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/users/savidhan',['title'=>'Savidhan','class'=>($menu == 'savidhan' ? 'active' : '')])); ?>
+                </li>
+
+                <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('News','/admin/users/news',['title'=>'News','class'=>($menu == 'news' ? 'active' : '')])); ?>
+                </li>
+
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Scholarships','/admin/scholarships/',['title'=>'Scholarships','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>
                 </li>
@@ -58,9 +66,6 @@ if($this->getRequest()->getParam('submenu')){
                     <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($menu == 'events' ? 'active' : '')])); ?>
                 </li>
 
-                <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('News','/admin/news/',['title'=>'News','class'=>($menu == 'news' ? 'active' : '')])); ?>
-                </li>
 
                 <?php if ($this->Identity->isLoggedIn()){ ?>
                 <li class="dropdown">

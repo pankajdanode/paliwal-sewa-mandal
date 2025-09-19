@@ -136,6 +136,10 @@ return function (RouteBuilder $routes): void {
 
         $builder->resources('AnnualReports');
 
+        $builder->resources('Savidhan');
+
+        $builder->resources('News');
+
         $builder->fallbacks(DashedRoute::class);
     });
 

@@ -160,6 +160,18 @@ class UsersController extends AppController
 		// no extra data — the UI will call the API endpoints to load data
 	}
 
+	public function savidhan()
+	{
+		// sets the active menu variable you already use in header
+		$this->set('menu', 'savidhan');
+		// no extra data — the UI will call the API endpoints to load data
+	}
+
+	public function news()
+	{
+		$this->set('menu', 'news');
+		$this->render('/Admin/Users/news'); // loads templates/Admin/Users/news.php
+	}
 
 
 }
