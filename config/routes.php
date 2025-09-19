@@ -58,16 +58,16 @@ return function (RouteBuilder $routes): void {
          */
         //$builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);
         //$builder->connect('/pages/*', 'Pages::display');
-        $builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);   
-        $builder->connect('/launch', ['controller' => 'Pages', 'action' => 'launch']);      
-	    $builder->connect('/register/*', ['controller' => 'Pages', 'action' => 'register']); 
+        $builder->connect('/', ['controller' => 'Pages', 'action' => 'index']);
+        $builder->connect('/launch', ['controller' => 'Pages', 'action' => 'launch']);
+        $builder->connect('/register/*', ['controller' => 'Pages', 'action' => 'register']);
         $builder->connect('/aboutus', ['controller' => 'Pages', 'action' => 'aboutus']);
         /* Parichay Patra START */
         $builder->connect('/parichay-online-registration', ['controller' => 'Users', 'action' => 'registerMember']);
         $builder->connect('/family-members', ['controller' => 'Users', 'action' => 'familyMembers']);
         $builder->connect('/add-family-member', ['controller' => 'Users', 'action' => 'addFamilyMember']);
-        $builder->connect('/add-photo-family-member', ['controller' => 'Users', 'action' => 'addPhotoFamilyMember']);       
-        
+        $builder->connect('/add-photo-family-member', ['controller' => 'Users', 'action' => 'addPhotoFamilyMember']);
+
         /* Parichay Patra END */
         $builder->connect('/maharaja-paliwaal', ['controller' => 'Pages', 'action' => 'aboutmaharaja']);
         $builder->connect('/gotra-details', ['controller' => 'Pages', 'action' => 'gotras']);
@@ -87,18 +87,19 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/media-news', ['controller' => 'Pages', 'action' => 'medianews']);
         $builder->connect('/contactus', ['controller' => 'Pages', 'action' => 'contactus']);
         $builder->connect('/portfolio', ['controller' => 'Pages', 'action' => 'portfolio']);
-        $builder->connect('/team', ['controller' => 'Pages', 'action' => 'team']);        
+        $builder->connect('/team', ['controller' => 'Pages', 'action' => 'team']);
 
         // Default Routes
-        $builder->connect('/howitworks', ['controller' => 'Pages', 'action' => 'howitworks']);                
+        $builder->connect('/howitworks', ['controller' => 'Pages', 'action' => 'howitworks']);
         $builder->connect('/terms', ['controller' => 'Pages', 'action' => 'terms']);
         $builder->connect('/faq', ['controller' => 'Pages', 'action' => 'faq']);
         $builder->connect('/pricing', ['controller' => 'Pages', 'action' => 'pricing']);
-        $builder->connect('/privacy', ['controller' => 'Pages', 'action' => 'privacy']);        
+        $builder->connect('/privacy', ['controller' => 'Pages', 'action' => 'privacy']);
         $builder->connect('/thankyou', ['controller' => 'Pages', 'action' => 'thankyou']);
         $builder->connect('/allinone', ['controller' => 'Pages', 'action' => 'allinone']);
 
         $builder->connect('/member-list', ['controller' => 'Pages', 'action' => 'memberList']);
+        $builder->connect('/current', ['controller' => 'Members', 'action' => 'current']);
 
 
         /*
@@ -119,17 +120,25 @@ return function (RouteBuilder $routes): void {
         $builder->setExtensions(['json']);
         $builder->resources('Members');
 
-        
+
         $builder->fallbacks();
     });
 
     // Admin prefixed routes
     $routes->prefix('admin', function (RouteBuilder $builder) {
         $builder->setRouteClass(DashedRoute::class);
+         $builder->setExtensions(['json']);
 
         $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
+
+        // Add karyakarini route
+        $builder->connect('/users/karyakarini', ['controller' => 'Users', 'action' => 'karyakarini']);
+
+        $builder->resources('AnnualReports');
+
         $builder->fallbacks(DashedRoute::class);
     });
+
 
     /*
      * If you need a different set of middleware or none at all,

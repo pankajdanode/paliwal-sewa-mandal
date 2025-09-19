@@ -308,7 +308,7 @@ class PagesController extends AppController
 
 	public function memberList()
 	{
-		$this->viewBuilder()->disableAutoLayout();
+		// $this->viewBuilder()->disableAutoLayout();
 		// This will render templates/Pages/member_list.php automatically.
 	}
 

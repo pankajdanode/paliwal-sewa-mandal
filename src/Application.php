@@ -134,6 +134,16 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         ->add(new RoutingMiddleware($this))
         ->add(new BodyParserMiddleware())   // important: before CSRF
         // ->add($csrf)
+         ->add(function ($request, $handler) {
+            // Handle the request
+            $response = $handler->handle($request);
+
+            // Add CORS headers
+            return $response
+                ->withHeader('Access-Control-Allow-Origin', '*')
+                ->withHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+                ->withHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+        })
         ->add(new AuthenticationMiddleware($this));
 
     return $middlewareQueue;

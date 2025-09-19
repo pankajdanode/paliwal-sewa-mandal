@@ -29,27 +29,30 @@ use Cake\Utility\Inflector;
 
 class UsersController extends AppController
 {
-    use MailerAwareTrait;
+	use MailerAwareTrait;
 	//Declare properties explicitly
-    protected \App\Model\Table\UserDetailsTable $UserDetails;
-    protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
-	
-	public function initialize(): void{
-        parent::initialize();
-		// Users is automatically available in UsersController
-        $this->UserDetails = $this->fetchTable('UserDetails');
-        $this->FamilyMembers = $this->fetchTable('FamilyMembers'); 
-		//$this->viewBuilder()->setLayout('admin');       
-    }
+	protected \App\Model\Table\UserDetailsTable $UserDetails;
+	protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
 
-	public function beforeFilter(EventInterface $event): void{
-		parent::beforeFilter($event);
-		
+	public function initialize(): void
+	{
+		parent::initialize();
+		// Users is automatically available in UsersController
+		$this->UserDetails = $this->fetchTable('UserDetails');
+		$this->FamilyMembers = $this->fetchTable('FamilyMembers');
+		//$this->viewBuilder()->setLayout('admin');       
 	}
 
-	public function dashboard(){
-        $session = $this->request->getSession();	
-		$this->set("pageTitle","Dashboard");
+	public function beforeFilter(EventInterface $event): void
+	{
+		parent::beforeFilter($event);
+
+	}
+
+	public function dashboard()
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Dashboard");
 		$this->set('menu', 'dashboard');
 		$this->set('submenu', '');
 		$getAuth = $this->Authentication->getIdentity();
@@ -57,11 +60,12 @@ class UsersController extends AppController
 		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
 		$user = $this->Users->get($userID, contain: ['UserDetails']);
 		//print_r($user); exit;
-    }
+	}
 
-	public function members(){
-        $session = $this->request->getSession();	
-		$this->set("pageTitle","Members");
+	public function members()
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
 		$getAuth = $this->Authentication->getIdentity();
@@ -71,52 +75,55 @@ class UsersController extends AppController
 
 		$search = $this->request->getQuery('search');
 
-        $query = $this->Users->find()
+		$query = $this->Users->find()
 			->where(['Users.type' => 2]) // join user_details
-            ->contain(['UserDetails']) // join user_details
-            ->order(['Users.id' => 'DESC']);
+			->contain(['UserDetails']) // join user_details
+			->order(['Users.id' => 'DESC']);
 
-        if (!empty($search)) {
-            $query->where([
-                'OR' => [
-                    'Users.username LIKE' => '%' . $search . '%',
-                    //'Users.email LIKE' => '%' . $search . '%',
-                    'UserDetails.full_name LIKE' => '%' . $search . '%',
-                    //'UserDetails.gotra LIKE' => '%' . $search . '%',
+		if (!empty($search)) {
+			$query->where([
+				'OR' => [
+					'Users.username LIKE' => '%' . $search . '%',
+					//'Users.email LIKE' => '%' . $search . '%',
+					'UserDetails.full_name LIKE' => '%' . $search . '%',
+					//'UserDetails.gotra LIKE' => '%' . $search . '%',
 					//'UserDetails.upjati LIKE' => '%' . $search . '%',
-					
-                ]
-            ]);
-        }
 
-        $users = $this->paginate($query, [
-            'limit' => 50,
-			'sortableFields' => ['Users.id','Users.unique_id','Users.username', 'Users.created', 'UserDetails.full_name']
-        ]);
+				]
+			]);
+		}
 
-        $this->set(compact('users', 'search'));
-		
-    }
+		$users = $this->paginate($query, [
+			'limit' => 50,
+			'sortableFields' => ['Users.id', 'Users.unique_id', 'Users.username', 'Users.created', 'UserDetails.full_name']
+		]);
 
-	public function view($id = null){
-		$session = $this->request->getSession();	
-		$this->set("pageTitle","Members View");
+		$this->set(compact('users', 'search'));
+
+	}
+
+	public function view($id = null)
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members View");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
 		$user = $this->Users->get($id);
-		
+
 	}
 
-	public function edit($id = null){
-		$session = $this->request->getSession();	
-		$this->set("pageTitle","Members Edit");
+	public function edit($id = null)
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		
-		$user = $this->Users->get($id);		
+
+		$user = $this->Users->get($id);
 	}
 
-	public function delete($id = null){
+	public function delete($id = null)
+	{
 		$this->request->allowMethod(['post', 'delete']);
 		$user = $this->Users->get($id);
 		if ($this->Users->delete($user)) {
@@ -127,17 +134,38 @@ class UsersController extends AppController
 		return $this->redirect(['action' => 'index']);
 	}
 
-	
+	// GET /members
+	public function index()
+	{
+		$members = $this->Members->find()
+			->order(['Members.id' => 'DESC'])
+			->toArray();
 
-	
+		$this->set(compact('members'));
+		$this->viewBuilder()->setOption('serialize', ['members']);
+	}
 
-	
-
-    
-}    
-
-
+	public function karyakarini()
+	{
+		$this->set('menu', 'karyakarini');
+	}
 
 
-    
+
+
+	public function annualReport()
+	{
+		// sets the active menu variable you already use in header
+		$this->set('menu', 'annual_report');
+		// no extra data — the UI will call the API endpoints to load data
+	}
+
+
+
+}
+
+
+
+
+
 ?>

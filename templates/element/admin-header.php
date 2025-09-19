@@ -41,6 +41,15 @@ if($this->getRequest()->getParam('submenu')){
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')])); ?>
                 </li>
+
+                 <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/users/karyakarini',['title'=>'Karyakarini','class'=>($menu == 'karyakarini' ? 'active' : '')])); ?>
+                </li>
+
+                  <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/users/annual_report',['title'=>'Annual Report','class'=>($menu == 'annual_report' ? 'active' : '')])); ?>
+                </li>
+
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Scholarships','/admin/scholarships/',['title'=>'Scholarships','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>
                 </li>

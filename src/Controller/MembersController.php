@@ -9,7 +9,7 @@ class MembersController extends AppController
     public function initialize(): void
     {
         parent::initialize();
-      
+
         // Render API responses as JSON by default
         $this->viewBuilder()->setClassName('Json');
     }
@@ -45,7 +45,7 @@ class MembersController extends AppController
             $file = $this->request->getData('image');
             if ($file && $file->getSize() > 0) {
                 // validate file type
-                $allowed = ['jpg','jpeg','png','gif'];
+                $allowed = ['jpg', 'jpeg', 'png', 'gif'];
                 $orig = $file->getClientFilename();
                 $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
                 if (!in_array($ext, $allowed)) {
@@ -85,48 +85,55 @@ class MembersController extends AppController
     }
 
     // PUT/PATCH/POST (with _method=PUT) /members/{id}
-    public function edit($id = null)
-    {
-        $member = $this->Members->get($id);
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $data = $this->request->getData();
+   public function edit($id = null)
+{
+    $report = $this->AnnualReports->get($id);
 
-            $file = $this->request->getData('image');
-            if ($file && $file->getSize() > 0) {
-                $allowed = ['jpg','jpeg','png','gif'];
-                $orig = $file->getClientFilename();
-                $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
-                if (!in_array($ext, $allowed)) {
-                    $this->response = $this->response->withStatus(422);
-                    $this->set(['error' => 'Invalid image type.']);
-                    $this->viewBuilder()->setOption('serialize', ['error']);
-                    return;
-                }
-                $uploadPath = WWW_ROOT . 'img' . DS . 'members' . DS;
-                if (!is_dir($uploadPath)) {
-                    mkdir($uploadPath, 0755, true);
-                }
-                $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '', $orig);
-                $file->moveTo($uploadPath . $filename);
-                $data['image_url'] = '/img/members/' . $filename;
-            }
+    if ($this->request->is(['patch', 'post', 'put'])) {
+        $data = $this->request->getData();
 
-            $member = $this->Members->patchEntity($member, $data);
-            if ($this->Members->save($member)) {
-                $this->set(['message' => 'Updated', 'member' => $member]);
-                $this->viewBuilder()->setOption('serialize', ['message', 'member']);
-                return;
-            } else {
+        // Remove id from data to avoid overriding entity
+        unset($data['id']);
+
+        $upload = $this->request->getData('file');
+        if ($upload && $upload->getSize() > 0) {
+            $allowed = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'zip'];
+            $orig = $upload->getClientFilename();
+            $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+
+            if (!in_array($ext, $allowed)) {
                 $this->response = $this->response->withStatus(422);
-                $this->set(['errors' => $member->getErrors()]);
-                $this->viewBuilder()->setOption('serialize', ['errors']);
+                $this->set(['error' => 'Invalid file type']);
+                $this->viewBuilder()->setOption('serialize', ['error']);
                 return;
             }
+
+            $uploadPath = WWW_ROOT . 'files' . DS . 'annual_reports' . DS;
+            if (!is_dir($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+            $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '', $orig);
+            $upload->moveTo($uploadPath . $filename);
+            $data['file_url'] = '/files/annual_reports/' . $filename;
         }
 
-        $this->set(compact('member'));
-        $this->viewBuilder()->setOption('serialize', ['member']);
+        $report = $this->AnnualReports->patchEntity($report, $data);
+
+        if ($this->AnnualReports->save($report)) {
+            $this->set(['message' => 'Updated', 'report' => $report]);
+            $this->viewBuilder()->setOption('serialize', ['message', 'report']);
+            return;
+        } else {
+            $this->response = $this->response->withStatus(422);
+            $this->set(['errors' => $report->getErrors()]);
+            $this->viewBuilder()->setOption('serialize', ['errors']);
+            return;
+        }
     }
+
+    $this->set(compact('report'));
+    $this->viewBuilder()->setOption('serialize', ['report']);
+}
 
     // DELETE /members/{id} (or POST with _method=DELETE)
     public function delete($id = null)
@@ -140,5 +147,74 @@ class MembersController extends AppController
             $this->set(['message' => 'Could not delete']);
         }
         $this->viewBuilder()->setOption('serialize', ['message']);
+    }
+
+    public function current()
+    {
+        $this->request->allowMethod(['get']);
+
+        $members = $this->Members->find()
+            ->where([
+                'OR' => [
+                    'valid_till IS' => null,
+                    'valid_till >=' => date('Y-m-d')
+                ]
+            ])
+            ->order(['name' => 'ASC'])
+            ->toArray();
+
+        $this->set([
+            'success' => true,
+            'data' => $members
+        ]);
+        $this->viewBuilder()->setOption('serialize', ['success', 'data']);
+
+
+    }
+
+    /**
+     * Permanent Members API
+     * GET /members/permanent
+     */
+    public function permanent()
+    {
+        $this->request->allowMethod(['get']);
+
+        $members = $this->Members->find()
+            ->where(['is_permanent_menber' => 1])
+            ->order(['name' => 'ASC'])
+            ->toArray();
+
+        $this->set([
+            'success' => true,
+            'data' => $members
+        ]);
+        $this->viewBuilder()->setOption('serialize', ['success', 'data']);
+    }
+
+    /**
+     * Past Members API (Grouped by karyakarini)
+     * GET /members/past
+     */
+    public function past()
+    {
+        $this->request->allowMethod(['get']);
+
+        $members = $this->Members->find()
+            ->where(['valid_till <' => date('Y-m-d')])
+            ->order(['karyakarini' => 'ASC', 'name' => 'ASC'])
+            ->toArray();
+
+        // Group by karyakarini
+        $grouped = [];
+        foreach ($members as $m) {
+            $grouped[$m->karyakarini][] = $m;
+        }
+
+         $this->set([
+            'success' => true,
+            'data' => $members
+        ]);
+        $this->viewBuilder()->setOption('serialize', ['success', 'data']);
     }
 }

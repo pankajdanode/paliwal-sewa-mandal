@@ -70,6 +70,24 @@ class MembersTable extends Table
             ->dateTime('created_at')
             ->notEmptyDateTime('created_at');
 
+        $validator
+            ->scalar('city')
+            ->maxLength('city', 50)
+            ->allowEmptyString('city');
+
+        $validator
+            ->date('valid_till')
+            ->allowEmptyDate('valid_till');
+
+        $validator
+            ->boolean('is_permanent_member')
+            ->notEmptyString('is_permanent_member');
+
+        $validator
+            ->integer('karyakarini')
+            ->notEmptyString('karyakarini', 'Karyakarini is required');
+
+
         return $validator;
     }
 }

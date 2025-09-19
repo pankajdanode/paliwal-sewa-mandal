@@ -10,5 +10,9 @@ class Member extends Entity
         'designation' => true,
         'image_url' => true,
         'created_at' => true,
+        'city' => true,
+        'valid_till' => true,
+        'is_permanent_member' => true,
+        'karyakarini' => true
     ];
 }
