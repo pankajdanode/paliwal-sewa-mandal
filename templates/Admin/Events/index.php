@@ -29,14 +29,14 @@ $userData = $session->read('User'); //print_r($userData); exit;
               $this->Html->link(
                   '<i class="bi bi-people"></i> Manage Contacts',
                   ['controller' => 'Contacts', 'action' => 'index'],
-                  ['class' => 'btn btn-lg btn-secondary me-2']
+                  ['class' => 'btn btn-sm btn-secondary me-2']
               )
           ); ?>
           <?= htmlspecialchars_decode(
               $this->Html->link(
                   '<i class="bi bi-plus"></i> Create New',
                   ['action'=>'add'],
-                  ['class' => 'btn btn-lg btn-primary']
+                  ['class' => 'btn btn-sm btn-primary']
               )
           ); ?>
         </div>
