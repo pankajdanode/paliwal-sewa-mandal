@@ -54,7 +54,6 @@ class UsersController extends AppController
 		$this->set('submenu', '');
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;
-		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
 		$user = $this->Users->get($userID, contain: ['UserDetails']);
 		//print_r($user); exit;
     }
@@ -99,39 +98,104 @@ class UsersController extends AppController
     }
 
 	public function view($id = null){
-		$session = $this->request->getSession();	
-		$this->set("pageTitle","Members View");
-		$this->set('menu', 'members');
-		$this->set('submenu', '');
-		$user = $this->Users->get($id);
-		
-	}
+        $session = $this->request->getSession(); 
+        $this->set("pageTitle","Members View");
+        $this->set('menu', 'members');
+        $this->set('submenu', '');
+        $user = $this->Users->get($id, contain: ['UserDetails', 'FamilyMembers']);
+        $this->set(compact('user'));
+        
+    }
 
 	public function edit($id = null){
-		$session = $this->request->getSession();	
-		$this->set("pageTitle","Members Edit");
-		$this->set('menu', 'members');
-		$this->set('submenu', '');
-		
-		$user = $this->Users->get($id);		
-	}
+        $session = $this->request->getSession(); 
+        $this->set("pageTitle","Members Edit");
+        $this->set('menu', 'members');
+        $this->set('submenu', '');
+        
+        $user = $this->Users->get($id, contain: ['UserDetails', 'FamilyMembers']);
+        if ($this->request->is(['patch', 'post', 'put'])) {
+            $data = $this->request->getData();
+            $user = $this->Users->patchEntity($user, $data, [
+                'associated' => ['UserDetails']
+            ]);
+            if ($this->Users->save($user)) {
+                $this->Flash->success(__('सदस्य विवरण सफलतापूर्वक सहेजा गया।'));
+                return $this->redirect(['action' => 'members']);
+            }
+            $this->Flash->error(__('सदस्य विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।'));
+        }
+        $this->set(compact('user'));
+    }
 
 	public function delete($id = null){
-		$this->request->allowMethod(['post', 'delete']);
-		$user = $this->Users->get($id);
-		if ($this->Users->delete($user)) {
-			$this->Flash->success(__('The user has been deleted.'));
-		} else {
-			$this->Flash->error(__('The user could not be deleted. Please, try again.'));
-		}
-		return $this->redirect(['action' => 'index']);
-	}
+        $this->request->allowMethod(['post', 'delete']);
+        $user = $this->Users->get($id);
+        if ($this->Users->delete($user)) {
+            $this->Flash->success(__('The user has been deleted.'));
+        } else {
+            $this->Flash->error(__('The user could not be deleted. Please, try again.'));
+        }
+        return $this->redirect(['action' => 'members']);
+    }
 
-	
+    public function addFamilyMember($userId)
+    {
+        $this->request->allowMethod(['post']);
+        $userId = (int)$userId;
+        $user = $this->Users->find()->select(['id'])->where(['id' => $userId])->first();
+        if (!$user) {
+            throw new NotFoundException('User not found');
+        }
+        $fm = $this->FamilyMembers->newEmptyEntity();
+        $data = $this->request->getData();
+        $data['user_id'] = $userId;
+        $fm = $this->FamilyMembers->patchEntity($fm, $data);
+        if ($this->FamilyMembers->save($fm)) {
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक जोड़ा गया।'));
+        } else {
+            $this->Flash->error(__('परिवार सदस्य जोड़ा नहीं जा सका। कृपया पुनः प्रयास करें।'));
+        }
+        return $this->redirect(['action' => 'edit', $userId]);
+    }
 
-	
+    public function updateFamilyMember($userId, $memberId)
+    {
+        $this->request->allowMethod(['post', 'put', 'patch']);
+        $userId = (int)$userId; $memberId = (int)$memberId;
+        $fm = $this->FamilyMembers->get($memberId);
+        if ($fm->user_id !== $userId) {
+            throw new NotFoundException('Family member not found for this user');
+        }
+        $data = $this->request->getData();
+        $fm = $this->FamilyMembers->patchEntity($fm, $data);
+        if ($this->FamilyMembers->save($fm)) {
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक अद्यतन किया गया।'));
+        } else {
+            $this->Flash->error(__('परिवार सदस्य अद्यतन नहीं किया जा सका। कृपया पुनः प्रयास करें।'));
+        }
+        return $this->redirect(['action' => 'edit', $userId]);
+    }
 
-	
+    public function deleteFamilyMember($userId, $memberId)
+    {
+        $this->request->allowMethod(['post', 'delete']);
+        $userId = (int)$userId; $memberId = (int)$memberId;
+        $fm = $this->FamilyMembers->get($memberId);
+        if ($fm->user_id !== $userId) {
+            throw new NotFoundException('Family member not found for this user');
+        }
+        if ($this->FamilyMembers->delete($fm)) {
+            $this->Flash->success(__('परिवार सदस्य सफलतापूर्वक हटाया गया।'));
+        } else {
+            $this->Flash->error(__('परिवार सदस्य हटाया नहीं जा सका। कृपया पुनः प्रयास करें।'));
+        }
+        return $this->redirect(['action' => 'edit', $userId]);
+    }
+
+    
+
+    
 
     
 }    

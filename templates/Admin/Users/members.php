@@ -96,6 +96,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
               $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $userID], ['class' => 'btn btn-sm btn-info']));
               $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $userID], ['class' => 'btn btn-sm btn-warning'])); 
               $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$userID.');']));
+             $deleteForm = $this->Form->create(null, ['url' => ['action' => 'delete', $userID], 'id' => 'delete-form-'.$userID, 'style' => 'display:none']) . $this->Form->end();
             ?>
             <tr>
               <td><?= h($user->id) ?></td>
@@ -106,7 +107,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                               
               <td><?= $user->created->format('d-M-Y H:i') ?></td>
               <td>
-                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> 
+                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete.$deleteForm;?> 
               </td>
             </tr>
             <?php endforeach; ?>
@@ -157,13 +158,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
   })();
 
 function confirmdelete(userID) {
-  //alert(keyId); return false;
   Swal.fire({
     title: 'Are you sure?',
-    text: 'Want to Delete this Member! ',
+    text: 'Delete this member? This action cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
-    confirmButtonText: 'Yes!',
+    confirmButtonText: 'Yes, delete',
     cancelButtonText: 'Cancel',
     customClass: {
       confirmButton: 'btn btn-danger me-2',
@@ -171,8 +171,9 @@ function confirmdelete(userID) {
     },
     buttonsStyling: false
   }).then((result) => {
-    if (result.isConfirmed) {      
-      window.location.href = `/users/clear-parichay-patra/`;
+    if (result.isConfirmed) {
+      const form = document.getElementById('delete-form-' + userID);
+      if (form) form.submit();
     }
   });
 }
