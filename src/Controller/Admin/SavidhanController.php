@@ -7,7 +7,7 @@ class SavidhanController extends AppController
 {
     public function initialize(): void
     {
-       parent::initialize();
+        parent::initialize();
         $this->viewBuilder()->setClassName('Json');
     }
 
@@ -28,57 +28,62 @@ class SavidhanController extends AppController
     }
 
     // POST /admin/savidhan/add.json
-  public function add()
-{
-    $entity = $this->Savidhan->newEmptyEntity();
-    $data = $this->request->getData();
+    public function add()
+    {
+        $entity = $this->Savidhan->newEmptyEntity();
+        $data = $this->request->getData();
 
-    // Handle file upload
-    if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
-        $filename = time() . "_" . $data['file']->getClientFilename();
-        $targetPath = WWW_ROOT . 'img/savidhan/' . $filename;
-        $data['file']->moveTo($targetPath);
-        $data['file_url'] = '/img/savidhan/' . $filename; // save relative URL
+        // Handle file upload
+        if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
+            $uploadPath = WWW_ROOT . 'uploads' . DS . 'savidhan' . DS;
+
+            // Ensure directory exists
+            if (!is_dir($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+
+            $filename = time() . "_" . $data['file']->getClientFilename();
+            $data['file']->moveTo($uploadPath . $filename);
+
+            // Save relative URL (public access)
+            $data['file_url'] = '/uploads/savidhan/' . $filename;
+        }
+
+        $entity = $this->Savidhan->patchEntity($entity, $data);
+
+        $message = $this->Savidhan->save($entity) ? "Saved successfully" : "Error saving";
+
+        $this->set(compact('entity', 'message'));
+        $this->viewBuilder()->setOption('serialize', ['entity', 'message']);
     }
-
-    $entity = $this->Savidhan->patchEntity($entity, $data);
-
-    if ($this->Savidhan->save($entity)) {
-        $message = "Saved successfully";
-    } else {
-        $message = "Error saving";
-    }
-
-    $this->set(compact('entity', 'message'));
-    $this->viewBuilder()->setOption('serialize', ['entity', 'message']);
-}
-
 
     // PUT /admin/savidhan/edit/1.json
-   public function edit($id = null)
-{
-    $entity = $this->Savidhan->get($id);
-    $data = $this->request->getData();
+    public function edit($id = null)
+    {
+        $entity = $this->Savidhan->get($id);
+        $data = $this->request->getData();
 
-    // Handle file upload
-    if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
-        $filename = time() . "_" . $data['file']->getClientFilename();
-        $targetPath = WWW_ROOT . 'img/savidhan/' . $filename;
-        $data['file']->moveTo($targetPath);
-        $data['file_url'] = '/img/savidhan/' . $filename;
+        // Handle file upload
+        if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
+            $uploadPath = WWW_ROOT . 'uploads' . DS . 'savidhan' . DS;
+
+            if (!is_dir($uploadPath)) {
+                mkdir($uploadPath, 0755, true);
+            }
+
+            $filename = time() . "_" . $data['file']->getClientFilename();
+            $data['file']->moveTo($uploadPath . $filename);
+
+            $data['file_url'] = '/uploads/savidhan/' . $filename;
+        }
+
+        $entity = $this->Savidhan->patchEntity($entity, $data);
+
+        $message = $this->Savidhan->save($entity) ? "Updated successfully" : "Error updating";
+
+        $this->set(compact('entity', 'message'));
+        $this->viewBuilder()->setOption('serialize', ['entity', 'message']);
     }
-
-    $entity = $this->Savidhan->patchEntity($entity, $data);
-
-    if ($this->Savidhan->save($entity)) {
-        $message = "Updated successfully";
-    } else {
-        $message = "Error updating";
-    }
-
-    $this->set(compact('entity', 'message'));
-    $this->viewBuilder()->setOption('serialize', ['entity', 'message']);
-}
 
     // DELETE /admin/savidhan/delete/1.json
     public function delete($id = null)
@@ -86,11 +91,7 @@ class SavidhanController extends AppController
         $this->request->allowMethod(['delete']);
         $entity = $this->Savidhan->get($id);
 
-        if ($this->Savidhan->delete($entity)) {
-            $message = "Deleted successfully";
-        } else {
-            $message = "Error deleting";
-        }
+        $message = $this->Savidhan->delete($entity) ? "Deleted successfully" : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);

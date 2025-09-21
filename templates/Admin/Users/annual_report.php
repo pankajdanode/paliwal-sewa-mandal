@@ -142,10 +142,11 @@
           <td class="px-4 py-2 border">${sn++}</td>
           <td class="px-4 py-2 border">${r.fin_year}</td>
           <td class="px-4 py-2 border">${r.description || ''}</td>
-          <td class="px-4 py-2 border">
-            ${r.file_url ? `<a target="_blank" class="text-blue-600 hover:underline" href="${r.file_url}">
-              <i class="fa-solid fa-download"></i> Download</a>` : ''}
-          </td>
+         <td class="px-4 py-2 border">
+  ${r.file_url ? `<a download class="text-blue-600 hover:underline" href="${r.file_url}">
+    <i class="fa-solid fa-download"></i> Download</a>` : ''}
+</td>
+
           <td class="px-4 py-2 border">${created}</td>
           <td class="px-4 py-2 border space-x-2">
             <button class="bg-yellow-400 hover:bg-yellow-500 text-white px-2 py-1 rounded" onclick="editReport(${r.id})">
@@ -154,7 +155,7 @@
             <button class="bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="deleteReport(${r.id}, this)">
               <i class="fa-solid fa-trash"></i>
             </button>
-          </td>
+          </td> 
         </tr>`;
         }).join('');
       } catch (err) {

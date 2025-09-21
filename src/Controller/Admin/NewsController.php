@@ -7,14 +7,14 @@ use Cake\Http\Exception\NotFoundException;
 class NewsController extends AppController
 {
 
-      public function initialize(): void
+    public function initialize(): void
     {
-       parent::initialize();
+        parent::initialize();
         // Force JSON API responses
         $this->viewBuilder()->setClassName('Json');
     }
 
-     public function index()
+    public function index()
     {
         $data = $this->News->find()->order(['id' => 'DESC'])->toArray();
         $this->set(compact('data'));
@@ -22,40 +22,51 @@ class NewsController extends AppController
     }
 
     // POST /admin/news/add.json
-   public function add()
-{
-    $entity = $this->News->newEmptyEntity();
-    $data = $this->request->getData();
+    public function add()
+    {
+        $session = $this->request->getSession();
+        $this->set("pageTitle", "News");
+        $this->set('menu', 'news');
+        $this->set('submenu', 'news');
 
-    // Handle file upload
-    if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
-        $filename = time() . "_" . $data['file']->getClientFilename();
-        $targetPath = WWW_ROOT . 'img/news/' . $filename;
+        $news = $this->News->newEmptyEntity();
 
-        $data['file']->moveTo($targetPath);
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $msg = '';
 
-        // 👇 set correct db field
-        $data['image_url'] = '/img/news/' . $filename;
+            if (!empty($data)) {
+                // ✅ Handle file upload
+                if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
+                    $filename = time() . "_" . $data['file']->getClientFilename();
+                    $targetPath = WWW_ROOT . '/uploads/news/' . $filename;
+                    $data['file']->moveTo($targetPath);
+                    $data['image_url'] = '/uploads/news/' . $filename;
+                }
+
+                unset($data['file']); // remove file object from entity patch
+
+                // ✅ Patch entity
+                $news = $this->News->patchEntity($news, $data);
+
+                // ✅ Save
+                if ($this->News->save($news)) {
+                    $msg = 'News has been created successfully.';
+                    $this->Message($msg); // your flash/message method
+                    return $this->redirect(['action' => 'index']);
+                } else {
+                    $msg = 'News could not be created. Please try again.';
+                    $this->Message($msg, 0);
+                }
+            } else {
+                $msg = 'Invalid data. Please try again.';
+                $this->Message($msg, 0);
+            }
+        }
+
+        $this->set(compact('news'));
     }
 
-    // Remove "file" key so Cake doesn’t try to save it
-    unset($data['file']);
-
-    $entity = $this->News->patchEntity($entity, $data);
-
-    if ($this->News->save($entity)) {
-        $message = "Saved successfully";
-    } else {
-        $message = "Error saving";
-    }
-
-    $this->set([
-        'success' => (bool)$this->News->save($entity),
-        'data' => $entity,
-        'message' => $message,
-        '_serialize' => ['success', 'data', 'message']
-    ]);
-}
 
 
     // POST /admin/news/edit/1.json
@@ -67,9 +78,9 @@ class NewsController extends AppController
         // Handle file upload
         if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
             $filename = time() . "_" . $data['file']->getClientFilename();
-            $targetPath = WWW_ROOT . 'img/news/' . $filename;
+            $targetPath = WWW_ROOT . '/uploads/news/' . $filename;
             $data['file']->moveTo($targetPath);
-            $data['image_url'] = '/img/news/' . $filename;
+            $data['image_url'] = '/uploads/news/' . $filename;
         }
 
         $entity = $this->News->patchEntity($entity, $data);
