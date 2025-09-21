@@ -11,6 +11,14 @@ class SavidhanController extends AppController
         $this->viewBuilder()->setClassName('Json');
     }
 
+    public function manage()
+{
+    $data = $this->Savidhan->find()->order(['id' => 'DESC'])->toArray();
+    $this->set(compact('data'));
+    $this->viewBuilder()->setOption('serialize', ['data']);
+}
+
+
     // GET /admin/savidhan.json
     public function index()
     {
@@ -19,13 +27,14 @@ class SavidhanController extends AppController
         $this->viewBuilder()->setOption('serialize', ['data']);
     }
 
-    // GET /admin/savidhan/view/1.json
-    public function view($id = null)
-    {
-        $record = $this->Savidhan->get($id);
-        $this->set(compact('record'));
-        $this->viewBuilder()->setOption('serialize', ['record']);
-    }
+   // GET /admin/savidhan/view/13.json
+public function view($id = null)
+{
+    $savidhan = $this->Savidhan->get($id); // fetch by primary key
+    $this->set(compact('savidhan'));
+    $this->viewBuilder()->setOption('serialize', ['savidhan']);
+}
+
 
     // POST /admin/savidhan/add.json
     public function add()

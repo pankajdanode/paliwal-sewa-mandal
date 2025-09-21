@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2 mb-4">
             <input id="searchInput" type="text" placeholder="Search news..." class="border rounded-lg px-3 py-2 w-72" />
             <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg hover:bg-gray-700">
-                Reset
+                index
             </button>
         </div>
         <button id="showFormBtn"

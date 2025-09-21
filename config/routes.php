@@ -127,14 +127,16 @@ return function (RouteBuilder $routes): void {
     // Admin prefixed routes
     $routes->prefix('admin', function (RouteBuilder $builder) {
         $builder->setRouteClass(DashedRoute::class);
-         $builder->setExtensions(['json']);
+        $builder->setExtensions(['json']);
 
         $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
 
         // Add karyakarini route
-        $builder->connect('/users/karyakarini', ['controller' => 'Users', 'action' => 'karyakarini']);
+        // $builder->connect('/users/karyakarini', ['controller' => 'Users', 'action' => 'karyakarini']);
 
         $builder->resources('AnnualReports');
+
+        $builder->resources('Karyakarini');
 
         $builder->resources('Savidhan');
 

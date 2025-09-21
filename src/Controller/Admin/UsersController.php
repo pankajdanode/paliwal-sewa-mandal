@@ -145,10 +145,24 @@ class UsersController extends AppController
 		$this->viewBuilder()->setOption('serialize', ['members']);
 	}
 
+	// public function Karyakarini()
+	// {
+	// 	$this->set('menu', 'karyakarini');
+
+	// 	$this->viewBuilder()
+	// 		->setTemplatePath('Admin/Karyakarini')
+	// 		->setTemplate('index');
+	// }
+
 	public function karyakarini()
-	{
-		$this->set('menu', 'karyakarini');
-	}
+{
+    $this->set('menu', 'karyakarini');
+
+    $this->viewBuilder()
+        ->setTemplatePath('Admin/Karyakarini')
+        ->setTemplate('index');
+}
+
 
 
 
@@ -157,20 +171,29 @@ class UsersController extends AppController
 	{
 		// sets the active menu variable you already use in header
 		$this->set('menu', 'annual_report');
-		// no extra data — the UI will call the API endpoints to load data
+
+		// Force load template from templates/Admin/Savidhan/index.php
+		$this->viewBuilder()
+			->setTemplatePath('Admin/AnnualReport')
+			->setTemplate('index');
 	}
 
 	public function savidhan()
 	{
-		// sets the active menu variable you already use in header
 		$this->set('menu', 'savidhan');
-		// no extra data — the UI will call the API endpoints to load data
+
+		// Force load template from templates/Admin/Savidhan/index.php
+		$this->viewBuilder()
+			->setTemplatePath('Admin/Savidhan')
+			->setTemplate('index');
 	}
 
 	public function news()
 	{
 		$this->set('menu', 'news');
-		$this->render('/Admin/Users/news'); // loads templates/Admin/Users/news.php
+		$this->viewBuilder()
+			->setTemplatePath('Admin/News')
+			->setTemplate('index');
 	}
 
 
