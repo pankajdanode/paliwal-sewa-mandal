@@ -1,290 +1,297 @@
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<div class="container my-4" style="margin-top: 150px;">
-    <h1 class="text-center mb-4">👥 Members List</h1>
-
-    <button id="showFormBtn" class="btn btn-success mb-3">➕ Add Member</button>
-
-    <form id="memberForm" class="card p-3 mb-3" style="display:none;">
-        <input type="hidden" name="id" id="memberId">
-
-        <div class="mb-3">
-            <label class="form-label">Name</label>
-            <input type="text" class="form-control" name="name" id="memberName" required>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Designation</label>
-            <input type="text" class="form-control" name="designation" id="memberDesignation">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">City</label>
-            <input type="text" class="form-control" name="city" id="memberCity">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Valid Till</label>
-            <input type="date" class="form-control" name="valid_till" id="memberValidTill">
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Permanent Member</label>
-            <select class="form-select" name="is_permanent_member" id="memberPermanent">
-                <option value="0">No</option>
-                <option value="1">Yes</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Profile Image</label>
-            <input type="file" class="form-control" name="image" id="memberImage" accept="image/*">
-            <div id="previewBox" class="mt-2" style="display:none;">
-                <img id="previewImg" class="img-thumbnail" style="max-width:150px;">
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Karyakarini</label>
-            <input type="number" class="form-control" name="karyakarini" id="memberKaryakarini" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary">💾 Save</button>
-        <button type="button" id="cancelBtn" class="btn btn-secondary ms-2">❌ Cancel</button>
-    </form>
-
-    <div id="loader" class="text-center my-3" style="display:none;">
-        <div class="spinner-border text-primary" role="status"></div>
-    </div>
-
-    <div class="table-responsive">
-        <table id="membersTable" class="table table-bordered table-striped align-middle">
-            <thead class="table-dark">
-                <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Designation</th>
-                    <th>Photo</th>
-                    <th>Created At</th>
-                    <th>City</th>
-                    <th>Valid Till</th>
-                    <th>Permanent</th>
-                    <th>Karyakarini</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td colspan="10" class="text-center">Loading...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+<div class="max-w-6xl mx-auto p-6 mt-[80px] h-[80vh]">
+
+
+    <!-- Tabs -->
+    <div class="mb-4 border-b border-gray-200">
+        <ul class="flex flex-wrap -mb-px text-sm font-medium text-center">
+            <li><a href="#" data-tab="all"
+                    class="tab-link inline-block p-4 text-blue-600 border-b-2 border-blue-600">All Members</a></li>
+            <li><a href="#" data-tab="current"
+                    class="tab-link inline-block p-4 text-gray-500 hover:text-blue-600">Current Karyakarini</a></li>
+            <li><a href="#" data-tab="karyakarini"
+                    class="tab-link inline-block p-4 text-gray-500 hover:text-blue-600">Karyakarini</a></li>
+            <li><a href="#" data-tab="permanent"
+                    class="tab-link inline-block p-4 text-gray-500 hover:text-blue-600">Permanent Members</a></li>
+        </ul>
+    </div>
+    <!-- Header -->
+    <div class="flex justify-between items-center">
+
+        <!-- Search -->
+        <div class="mb-4">
+            <input id="searchInput" type="text" placeholder=" Search members..."
+                class="w-full px-4 py-2 border rounded shadow-sm focus:ring focus:ring-blue-300">
+        </div>
+        <button id="showFormBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-700">
+            <i class="fas fa-user-plus"></i> Add Member
+        </button>
+    </div>
+
+    <!-- Tables -->
+    <div id="tab-all" class="tab-content"></div>
+    <div id="tab-current" class="tab-content hidden"></div>
+    <div id="tab-karyakarini" class="tab-content hidden"></div>
+    <div id="tab-permanent" class="tab-content hidden"></div>
+</div>
+
+<!-- Modal -->
+<div id="memberModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-2xl p-6">
+        <h2 id="modalTitle" class="text-xl font-semibold mb-4">Add Member</h2>
+        <form id="memberForm" enctype="multipart/form-data" class="grid grid-cols-2 gap-4">
+            <input type="hidden" id="memberId" name="id">
+
+            <div>
+                <label class="block font-medium">Name</label>
+                <input type="text" id="memberName" name="name" required class="w-full border rounded px-3 py-2">
+            </div>
+
+            <div>
+                <label class="block font-medium">Designation</label>
+                <input type="text" id="memberDesignation" name="designation" class="w-full border rounded px-3 py-2">
+            </div>
+
+            <div>
+                <label class="block font-medium">City</label>
+                <input type="text" id="memberCity" name="city" class="w-full border rounded px-3 py-2">
+            </div>
+
+            <div>
+                <label class="block font-medium">Valid Till</label>
+                <input type="date" id="memberValidTill" name="valid_till" class="w-full border rounded px-3 py-2">
+            </div>
+
+            <div>
+                <label class="block font-medium">Permanent</label>
+                <select id="memberPermanent" name="is_permanent_member" class="w-full border rounded px-3 py-2">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-medium">Karyakarini</label>
+                <input type="number" id="memberKaryakarini" name="karyakarini" required
+                    class="w-full border rounded px-3 py-2">
+            </div>
+
+            <div class="col-span-2">
+                <label class="block font-medium">Profile Image</label>
+                <input type="file" id="memberImage" name="image" accept="image/*"
+                    class="w-full border rounded px-3 py-2">
+                <div id="previewBox" class="mt-2 hidden">
+                    <img id="previewImg" class="w-32 rounded shadow">
+                </div>
+            </div>
+
+            <div class="col-span-2 flex justify-end mt-4">
+                <button type="button" id="cancelBtn"
+                    class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">Cancel</button>
+                <button type="submit"
+                    class="ml-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const tableBody = document.querySelector('#membersTable tbody');
-    const apiUrl = 'http://localhost:8765/admin/karyakarini'; // ✅ base URL (no .json here)
-    const baseUrl = 'http://localhost:8765';
+    document.addEventListener('DOMContentLoaded', () => {
+        const apiUrl = 'http://localhost:8765/admin/karyakarini'; // ✅ same as bootstrap
+        const baseUrl = 'http://localhost:8765';
+        const modal = document.getElementById('memberModal');
+        const showFormBtn = document.getElementById('showFormBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const memberForm = document.getElementById('memberForm');
+        const previewBox = document.getElementById('previewBox');
+        const previewImg = document.getElementById('previewImg');
+        const searchInput = document.getElementById('searchInput');
 
-    const showFormBtn = document.getElementById('showFormBtn');
-    const memberForm = document.getElementById('memberForm');
-    const cancelBtn = document.getElementById('cancelBtn');
-    const memberId = document.getElementById('memberId');
-    const memberName = document.getElementById('memberName');
-    const memberDesignation = document.getElementById('memberDesignation');
-    const memberCity = document.getElementById('memberCity');
-    const memberValidTill = document.getElementById('memberValidTill');
-    const memberPermanent = document.getElementById('memberPermanent');
-    const memberImage = document.getElementById('memberImage');
-    const memberKaryakarini = document.getElementById('memberKaryakarini');
-    const previewBox = document.getElementById('previewBox');
-    const previewImg = document.getElementById('previewImg');
-    const loader = document.getElementById('loader');
+        // open/close modal
+        function openModal() { modal.classList.remove('hidden'); }
+        function closeModal() { modal.classList.add('hidden'); memberForm.reset(); previewBox.classList.add('hidden'); }
 
-    // toggle add form
-    showFormBtn.addEventListener('click', () => {
-        resetForm();
-        memberForm.style.display = 'block';
-    });
+        showFormBtn.addEventListener('click', openModal);
+        cancelBtn.addEventListener('click', closeModal);
 
-    cancelBtn.addEventListener('click', () => {
-        resetForm();
-        memberForm.style.display = 'none';
-    });
-
-    // preview image
-    memberImage.addEventListener('change', function () {
-        if (this.files && this.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                previewImg.src = e.target.result;
-                previewBox.style.display = 'block';
-            };
-            reader.readAsDataURL(this.files[0]);
-        }
-    });
-
-    function resetForm() {
-        memberId.value = '';
-        memberName.value = '';
-        memberDesignation.value = '';
-        memberCity.value = '';
-        memberValidTill.value = '';
-        memberPermanent.value = '0';
-        memberImage.value = '';
-        memberKaryakarini.value = '';
-        previewImg.src = '';
-        previewBox.style.display = 'none';
-    }
-
-    // show/hide loader
-    function showLoader() { loader.style.display = 'block'; }
-    function hideLoader() { loader.style.display = 'none'; }
-
-    // fetch & render
-    function loadMembers() {
-        showLoader();
-        fetch(apiUrl + '.json')
-            .then(resp => resp.json())
-            .then(data => {
-                hideLoader();
-                const members = data.data || [];
-                if (members.length === 0) {
-                    tableBody.innerHTML = '<tr><td colspan="10" class="text-center">No members found.</td></tr>';
-                    return;
-                }
-                tableBody.innerHTML = members.map(m => {
-                    const created = m.created_at ? (new Date(m.created_at)).toLocaleString() : '';
-                    let img = '';
-                    if (m.image_url) {
-                        const fullPath = m.image_url.startsWith('/')
-                            ? baseUrl + m.image_url
-                            : m.image_url;
-                        img = `<img src="${escapeAttr(fullPath)}" style="max-width:80px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,0.2);">`;
-                    }
-                    return `
-                        <tr>
-                            <td>${escapeHtml(m.id)}</td>
-                            <td>${escapeHtml(m.name)}</td>
-                            <td>${escapeHtml(m.designation || '')}</td>
-                            <td>${img}</td>
-                            <td>${escapeHtml(created)}</td>
-                            <td>${escapeHtml(m.city || '')}</td>
-                            <td>${m.valid_till ? escapeHtml(new Date(m.valid_till).toLocaleDateString()) : ''}</td>
-                            <td>${m.is_permanent_member == 1 ? '✅ Yes' : '❌ No'}</td>
-                            <td>${escapeHtml(m.karyakarini || '')}</td>
-                            <td>
-                                <button onclick="editMember(${m.id}, '${escapeAttr(m.name)}', '${escapeAttr(m.designation || '')}', '${escapeAttr(m.city || '')}', '${escapeAttr(m.valid_till || '')}', ${m.is_permanent_member}, '${escapeAttr(m.image_url || '')}', '${escapeAttr(m.karyakarini || '')}')" class="btn btn-warning btn-sm">✏️ Edit</button>
-                                <button onclick="deleteMember(${m.id})" class="btn btn-danger btn-sm">🗑️ Delete</button>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-            })
-            .catch(err => {
-                hideLoader();
-                console.error(err);
-                tableBody.innerHTML = '<tr><td colspan="10" class="text-center text-danger">Error loading members.</td></tr>';
-            });
-    }
-
-    // add/edit form submit
-    memberForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const formData = new FormData(memberForm);
-        const id = memberId.value;
-
-        let url = apiUrl + '.json';
-        let method = 'POST';
-        if (id) { // editing
-            url = apiUrl + '/' + id + '.json';
-            method = 'PUT';
-        }
-
-        showLoader();
-        fetch(url, { method: method, body: formData })
-            .then(resp => resp.json())
-            .then(data => {
-                hideLoader();
-                if (data.error || data.errors) {
-                    Swal.fire('❌ Error', 'Something went wrong while saving.', 'error');
-                } else {
-                    Swal.fire('✅ Success', id ? 'Member updated!' : 'Member added!', 'success');
-                    resetForm();
-                    memberForm.style.display = 'none';
-                    loadMembers();
-                }
-            })
-            .catch(err => {
-                hideLoader();
-                console.error(err);
-                Swal.fire('❌ Error', 'Failed to save member.', 'error');
-            });
-    });
-
-    // edit member
-    window.editMember = function (id, name, designation, city, validTill, isPermanent, imageUrl, karyakarini) {
-        memberId.value = id;
-        memberName.value = name;
-        memberDesignation.value = designation;
-        memberCity.value = city;
-        memberValidTill.value = validTill ? new Date(validTill).toISOString().split('T')[0] : '';
-        memberPermanent.value = isPermanent;
-        memberKaryakarini.value = karyakarini || '';
-        memberForm.style.display = 'block';
-        if (imageUrl) {
-            const fullPath = imageUrl.startsWith('/') ? baseUrl + imageUrl : imageUrl;
-            previewImg.src = fullPath;
-            previewBox.style.display = 'block';
-        }
-    };
-
-    // delete member
-    window.deleteMember = function (id) {
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "This will permanently delete the member.",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                showLoader();
-                fetch(apiUrl + '/' + id + '.json', { method: 'DELETE' })
-                    .then(resp => resp.json())
-                    .then(data => {
-                        hideLoader();
-                        Swal.fire('Deleted!', data.message || 'Member has been deleted.', 'success');
-                        loadMembers();
-                    })
-                    .catch(err => {
-                        hideLoader();
-                        console.error(err);
-                        Swal.fire('❌ Error', 'Failed to delete member.', 'error');
-                    });
+        // image preview
+        document.getElementById('memberImage').addEventListener('change', function () {
+            if (this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    previewImg.src = e.target.result;
+                    previewBox.classList.remove('hidden');
+                };
+                reader.readAsDataURL(this.files[0]);
             }
         });
-    };
 
-    function escapeHtml(str) {
-        if (str == null) return '';
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+        // load members
+        function loadMembers() {
+            fetch(apiUrl + '.json')
+                .then(r => r.json())
+                .then(res => {
+                    const members = res.data || [];
+                    renderAll(members);
+                    renderCurrent(members);
+                    renderPermanent(members);
+                    renderKaryakarini(members);
+
+                    // search
+                    searchInput.addEventListener('input', () => {
+                        const term = searchInput.value.toLowerCase();
+                        document.querySelectorAll('tbody tr').forEach(row => {
+                            row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+                        });
+                    });
+                })
+                .catch(err => console.error("❌ API load error", err));
+        }
+
+        function buildTable(members) {
+            if (!members.length) return '<p class="text-gray-500">No data found.</p>';
+            return `
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border">
+            <thead class="bg-blue-100">
+              <tr>
+                <th class="px-3 py-2">Sr. No</th>
+                <th class="px-3 py-2">Name</th>
+                <th class="px-3 py-2">Designation</th>
+                <th class="px-3 py-2">City</th>
+                <th class="px-3 py-2">Valid Till</th>
+                <th class="px-3 py-2">Permanent</th>
+                <th class="px-3 py-2">Image</th>
+                <th class="px-3 py-2">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${members.map((m, i) => `
+                <tr class="hover:bg-gray-50">
+                  <td class="px-3 py-2 border">${i + 1}</td>
+                  <td class="px-3 py-2 border">${m.name}</td>
+                  <td class="px-3 py-2 border">${m.designation || ''}</td>
+                  <td class="px-3 py-2 border">${m.city || ''}</td>
+                  <td class="px-3 py-2 border">${m.valid_till || ''}</td>
+                  <td class="px-3 py-2 border">${m.is_permanent_member == 1 ? '<i class="fas fa-check text-green-600"></i>' : '<i class="fas fa-times text-red-600"></i>'}</td>
+                  <td class="px-3 py-2 border">
+                    ${m.image_url ? `<img src="${baseUrl + m.image_url}" class="w-12 h-12 object-cover rounded shadow">` : '—'}
+                  </td>
+                   <td class="px-4 py-2 border text-left space-x-2 border">
+          <button onclick='editMember(${JSON.stringify(m)})'
+    class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
+    <i class="fa fa-edit"></i>
+</button>
+
+            <button  onclick="deleteMember(${m.id})"  class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+        }
+
+        function renderAll(m) { document.getElementById('tab-all').innerHTML = buildTable(m); }
+        function renderCurrent(m) { document.getElementById('tab-current').innerHTML = buildTable(m.filter(x => new Date(x.valid_till) >= new Date())); }
+        function renderPermanent(m) { document.getElementById('tab-permanent').innerHTML = buildTable(m.filter(x => x.is_permanent_member == 1)); }
+        function renderKaryakarini(m) {
+            const groups = {};
+            m.forEach(x => { if (!groups[x.karyakarini]) groups[x.karyakarini] = []; groups[x.karyakarini].push(x); });
+            document.getElementById('tab-karyakarini').innerHTML = Object.entries(groups).map(([k, arr]) => `
+          <div class="border rounded mb-2 shadow">
+            <button class="w-full flex justify-between px-4 py-2 bg-gray-100 font-semibold toggle-collapse">
+              Karyakarini #${k} <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="hidden p-2">${buildTable(arr)}</div>
+          </div>`).join('');
+            document.querySelectorAll('.toggle-collapse').forEach(btn => btn.addEventListener('click', () => btn.nextElementSibling.classList.toggle('hidden')));
+        }
+
+        // form submit (add/update)
+        memberForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const formData = new FormData(memberForm);
+            const id = formData.get('id');
+            let url = apiUrl + '.json';
+            let method = 'POST';
+            if (id) { url = apiUrl + '/' + id + '.json'; method = 'PUT'; }
+
+            fetch(url, { method, body: formData })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.error) {
+                        Swal.fire('❌ Error', 'Save failed.', 'error');
+                    } else {
+                        Swal.fire('✅ Success', id ? 'Member updated!' : 'Member added!', 'success');
+                        closeModal();
+                        loadMembers();
+                    }
+                })
+                .catch(err => { console.error(err); Swal.fire('❌ Error', 'API error.', 'error'); });
+        });
+
+        // edit
+       window.editMember = (m) => {
+    openModal();
+    document.getElementById('memberId').value = m.id;
+    document.getElementById('memberName').value = m.name;
+    document.getElementById('memberDesignation').value = m.designation || '';
+    document.getElementById('memberCity').value = m.city || '';
+    document.getElementById('memberValidTill').value = m.valid_till ? new Date(m.valid_till).toISOString().split('T')[0] : '';
+    document.getElementById('memberPermanent').value = m.is_permanent_member;
+    document.getElementById('memberKaryakarini').value = m.karyakarini || '';
+    if (m.image_url) {
+        previewImg.src = baseUrl + m.image_url;
+        previewBox.classList.remove('hidden');
     }
-    function escapeAttr(str) { return escapeHtml(str); }
+};
 
-    loadMembers();
+        // delete
+        window.deleteMember = id => {
+            Swal.fire({ title: 'Are you sure?', text: 'This will delete permanently.', icon: 'warning', showCancelButton: true })
+                .then(res => {
+                    if (res.isConfirmed) {
+                        fetch(apiUrl + '/' + id + '.json', { method: 'DELETE' })
+                            .then(r => r.json())
+                            .then(() => { Swal.fire('Deleted!', 'Member removed.', 'success'); loadMembers(); })
+                            .catch(err => Swal.fire('❌ Error', 'Delete failed', 'error'));
+                    }
+                });
+        };
+
+        // tab switching
+document.querySelectorAll('.tab-link').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+
+        // remove active state from all tabs
+        document.querySelectorAll('.tab-link').forEach(l => {
+            l.classList.remove('text-blue-600', 'border-blue-600');
+            l.classList.add('text-gray-500');
+            l.classList.remove('border-b-2');
+        });
+
+        // hide all tab content
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+
+        // activate clicked tab
+        link.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+        link.classList.remove('text-gray-500');
+
+        const target = link.getAttribute('data-tab');
+        document.getElementById('tab-' + target).classList.remove('hidden');
+    });
 });
+
+
+        loadMembers();
+    });
 </script>
