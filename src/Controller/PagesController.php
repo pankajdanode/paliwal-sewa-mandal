@@ -22,6 +22,7 @@ use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
 use Cake\Event\EventInterface;
+use Cake\ORM\TableRegistry;
 
 /**
  * Static content controller
@@ -105,6 +106,24 @@ class PagesController extends AppController
 		$this->set('menu', 'office-bearers');
 		$this->set('submenu', 'head-office');
 
+		$Karyakarini = TableRegistry::getTableLocator()->get('Karyakarini');
+
+		$today = date('Y-m-d');
+
+		$list = $Karyakarini->find()
+			->where([
+				'designation !=' => 'Sadasya' , // exclude साधारण सदस्य
+				'OR' => [
+					'valid_till IS' => null,
+					'valid_till' => '',
+					'valid_till >=' => $today
+				]
+			])
+			->order(['id' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('list'));
+
 	}
 
 	public function advisorycommittee()
@@ -129,6 +148,17 @@ class PagesController extends AppController
 		$this->set('menu', 'varshikahwal');
 		$this->set('submenu', 'varshikahwal');
 
+
+		// ✅ Use TableRegistry since loadModel() is unavailable
+		$AnnualReports = TableRegistry::getTableLocator()->get('AnnualReports');
+
+		$reports = $AnnualReports
+			->find()
+			->order(['fin_year' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('reports'));
+
 	}
 
 	public function sanvidhan()
@@ -136,6 +166,16 @@ class PagesController extends AppController
 		$this->set("pageTitle", "Sanvidhan");
 		$this->set('menu', 'sanvidhan');
 		$this->set('submenu', 'sanvidhan');
+
+		// Load model
+		$Savidhan = TableRegistry::getTableLocator()->get('Savidhan');
+
+		// Fetch all saved records
+		$list = $Savidhan->find()
+			->order(['id' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('list'));
 
 	}
 
@@ -192,6 +232,16 @@ class PagesController extends AppController
 		$this->set("pageTitle", "Media News");
 		$this->set('menu', 'media-news');
 		//$this->set('submenu', 'medianews');	
+
+		// Load News table
+		$News = TableRegistry::getTableLocator()->get('News');
+
+		// Fetch all news ordered by latest
+		$list = $News->find()
+			->order(['id' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('list'));
 
 	}
 
