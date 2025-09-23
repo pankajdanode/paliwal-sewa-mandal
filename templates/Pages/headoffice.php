@@ -57,35 +57,35 @@ $userData = $session->read('User'); //print_r($userData); exit;
         </div>
     </div> -->
     <div class="container" data-aos="fade-up" data-aos-delay="100">
-  <div class="row g-5">
+        <div class="row g-5">
 
-    <?php if (!empty($list)): ?>
-      <?php foreach ($list as $member): ?>
-        <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-          <div class="team-card">
-            <div class="team-image">
-              <?php
-                $img = !empty($member->image_url) ? $member->image_url : '/img/default-member.jpg';
-                echo htmlspecialchars_decode($this->Html->image($img, [
-                    'class' => 'img-fluid',
-                    'alt'   => $member->name,
-                    'title' => $member->name
-                ]));
-              ?>
-            </div>
-            <div class="team-content">
-              <h4><?= h($member->name) ?></h4>
-              <span class="position"><?= h($member->designation) ?></span>
-            </div>
-          </div>
+            <?php if (!empty($list)): ?>
+                <?php foreach ($list as $member): ?>
+                    <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="team-card">
+                            <div class="team-image">
+                                <?php
+                                $img = !empty($member->image_url) ? $member->image_url : '/img/default-member.jpg';
+                                echo htmlspecialchars_decode($this->Html->image($img, [
+                                    'class' => 'img-fluid',
+                                    'alt' => $member->name,
+                                    'title' => $member->name
+                                ]));
+                                ?>
+                            </div>
+                            <div class="team-content">
+                                <h4><?= h($member->name) ?></h4>
+                                <span class="position"><?= h($member->designation) ?></span>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p>अभी कोई पदाधिकारी उपलब्ध नहीं है।</p>
+            <?php endif; ?>
+
         </div>
-      <?php endforeach; ?>
-    <?php else: ?>
-      <p>अभी कोई पदाधिकारी उपलब्ध नहीं है।</p>
-    <?php endif; ?>
-
-  </div>
-</div>
+    </div>
 
 
     <!-- Section Title -->
@@ -125,16 +125,26 @@ $userData = $session->read('User'); //print_r($userData); exit;
     <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="row g-5">
             <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
-                <div class="team-card">
-                    <div class="team-image">
-                        <?php
-                        echo htmlspecialchars_decode($this->Html->image('/img/members/sunita-gopalji-paliwal.jpeg', array('class' => 'img-fluid', 'alt' => 'श्रीमती डॉ. सुनीता  गोपालजी (भायल) पालीवाल', 'title' => 'श्रीमती डॉ. सुनीता  गोपालजी (भायल) पालीवाल', 'height' => "", 'width' => "")));
-                        ?>
+                <!-- Sadasya members -->
+                <?php foreach ($sadasyaList as $member): ?>
+                    <div class="team-card">
+
+                        <div class="team-image">
+                            <?php
+                            $img = !empty($member->image_url) ? $member->image_url : '/img/default-member.jpg';
+                            echo htmlspecialchars_decode($this->Html->image($img, [
+                                'class' => 'img-fluid',
+                                'alt' => $member->name,
+                                'title' => $member->name
+                            ]));
+                            ?>
+                        </div>
+                        <div class="team-content">
+                            <h4><?= h($member->name) ?></h4>
+                            <!-- <p><?= h($member->designation) ?></p> -->
+                        </div>
                     </div>
-                    <div class="team-content">
-                        <h4>डॉ. सुनीता गोपालजी (भायल) पालीवाल </h4>
-                    </div>
-                </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>

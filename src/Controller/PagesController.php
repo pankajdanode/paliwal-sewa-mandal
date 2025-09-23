@@ -112,7 +112,7 @@ class PagesController extends AppController
 
 		$list = $Karyakarini->find()
 			->where([
-				'designation !=' => 'Sadasya' , // exclude साधारण सदस्य
+				'designation !=' => 'Sadasya', // exclude साधारण सदस्य
 				'OR' => [
 					'valid_till IS' => null,
 					'valid_till' => '',
@@ -122,7 +122,20 @@ class PagesController extends AppController
 			->order(['id' => 'DESC'])
 			->toArray();
 
-		$this->set(compact('list'));
+		// 2️⃣ Sadasya list (only साधारण सदस्य with valid date)
+		$sadasyaList = $Karyakarini->find()
+			->where([
+				'designation' => 'Sadasya',
+				'OR' => [
+					'valid_till IS' => null,
+					'valid_till' => '',
+					'valid_till >=' => $today
+				]
+			])
+			->order(['id' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('list', 'sadasyaList'));
 
 	}
 
@@ -132,6 +145,19 @@ class PagesController extends AppController
 		$this->set('menu', 'office-bearers');
 		$this->set('submenu', 'advisory-committee');
 
+		$Karyakarini = $this->fetchTable('Karyakarini');
+		$today = date('Y-m-d');
+
+		$list = $Karyakarini->find()
+			->where([
+				'is_permanent_member' => 1, // आजीवन सदस्य
+
+			])
+			->order(['id' => 'DESC'])
+			->toArray();
+
+		$this->set(compact('list'));
+
 	}
 
 	public function allpresidents()
@@ -139,6 +165,28 @@ class PagesController extends AppController
 		$this->set("pageTitle", "All Presidents");
 		$this->set('menu', 'office-bearers');
 		$this->set('submenu', 'all-presidents');
+
+		$Karyakarini = $this->fetchTable('Karyakarini');
+
+		// सभी कार्यकारिणी groups लाना
+		$query = $Karyakarini->find()
+			->order(['karyakarini' => 'ASC', 'id' => 'ASC'])
+			->toArray();
+
+		// Grouping by karyakarini_id
+		$grouped = [];
+		foreach ($query as $row) {
+			$grouped[$row->karyakarini]['members'][] = $row;
+			// Date range निकालना
+			if (!isset($grouped[$row->karyakarini]['min_date']) || $row->from_date < $grouped[$row->karyakarini]['min_date']) {
+				$grouped[$row->karyakarini]['min_date'] = $row->from_date;
+			}
+			if (!isset($grouped[$row->karyakarini]['max_date']) || $row->to_date > $grouped[$row->karyakarini]['max_date']) {
+				$grouped[$row->karyakarini]['max_date'] = $row->to_date;
+			}
+		}
+
+		$this->set(compact('grouped'));
 
 	}
 
