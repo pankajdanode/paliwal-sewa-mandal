@@ -98,6 +98,7 @@ use Cake\Core\Configure;
                   'inputmode' => 'numeric'
                 ]); ?>
                 <div class="invalid-feedback">Enter phone number</div>
+                <div class="text-danger small"><?= $this->Form->error('phone') ?></div>
               </div>
             </div>
 
@@ -127,6 +128,7 @@ use Cake\Core\Configure;
                   'label' => false,
                   'id' => 'email'
                 ]); ?>
+                <div class="text-danger small"><?= $this->Form->error('email') ?></div>
               </div>
             </div>
 

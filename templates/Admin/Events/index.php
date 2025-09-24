@@ -27,6 +27,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
         <div class="col-md-4 text-end">
           <?= htmlspecialchars_decode(
               $this->Html->link(
+                  '<i class="bi bi-ui-checks"></i> Manage Templates',
+                  ['action' => 'templates'],
+                  ['class' => 'btn btn-lg btn-success me-2']
+              )
+          ); ?>
+          <?= htmlspecialchars_decode(
+              $this->Html->link(
                   '<i class="bi bi-people"></i> Manage Contacts',
                   ['controller' => 'Contacts', 'action' => 'index'],
                   ['class' => 'btn btn-lg btn-secondary me-2']
