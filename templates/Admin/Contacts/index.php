@@ -7,7 +7,7 @@ use Cake\Core\Configure;
   <nav class="breadcrumbs">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-md-8">
+        <div class="col-md-6">
           <ol class="mb-0">
             <li>
               <?= htmlspecialchars_decode(
@@ -21,22 +21,22 @@ use Cake\Core\Configure;
             <li class="current"><b>Contacts</b></li>
           </ol>
         </div>
-        <div class="col-md-4 text-end">
+        <div class="col-md-6 text-end">
           <?= htmlspecialchars_decode(
               $this->Html->link(
                   '<i class="bi bi-plus"></i> Add Contact',
                   ['action' => 'add'],
-                  ['class' => 'btn btn-lg btn-primary']
+                  ['class' => 'btn btn-sm btn-primary']
               )
           ); ?>
           <?= $this->Form->create(null, ['url' => ['action' => 'import'], 'type' => 'file', 'class' => 'd-inline ms-2']) ?>
-            <label class="btn btn-lg btn-warning mb-0">
+            <label class="btn btn-sm btn-warning mb-0">
               <i class="bi bi-file-earmark-arrow-up"></i> Import
               <?= $this->Form->control('file', ['type' => 'file', 'label' => false, 'accept' => '.csv,.xlsx', 'class' => 'd-none', 'onchange' => 'this.form.submit()']) ?>
             </label>
           <?= $this->Form->end() ?>
-          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'csv'], ['class' => 'btn btn-lg btn-success ms-2'])) ?>
-          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Sample CSV', ['action' => 'sample', 'csv'], ['class' => 'btn btn-lg btn-secondary ms-2'])) ?>
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'csv'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Sample CSV', ['action' => 'sample', 'csv'], ['class' => 'btn btn-sm btn-secondary ms-2'])) ?>
         </div>
       </div>
     </div>
@@ -73,10 +73,10 @@ use Cake\Core\Configure;
         <thead class="table-primary">
           <tr>
             <th width="5%">S.N</th>
-            <th width="30%"><?= $this->Paginator->sort('Contacts.name', 'Name') ?></th>
+            <th width="20%"><?= $this->Paginator->sort('Contacts.name', 'Name') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Contacts.phone', 'Phone') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Contacts.phone2', 'Phone 2') ?></th>
-            <th width="25%"><?= $this->Paginator->sort('Contacts.email', 'Email') ?></th>
+            <th width="15%"><?= $this->Paginator->sort('Contacts.email', 'Email') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Contacts.created', 'Created') ?></th>
             <th width="10%">Actions</th>
           </tr>
