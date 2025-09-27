@@ -45,7 +45,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 <section id="contact" class="contact section">
      
 
-  <div class="container" style="" data-aos="fade-up" data-aos-delay="100">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row d-flex justify-content-center text-center">
           <div class="col-lg-6">
@@ -109,7 +109,43 @@ $userData = $session->read('User'); //print_r($userData); exit;
                     </div>
                   </div>
 
-                
+                <div class="card mt-3">
+                  <div class="card-header">WhatsApp Defaults (optional)</div>
+                  <div class="card-body">
+                    <div class="mb-3">
+                      <label class="form-label">Default Text Message</label>
+                      <?= $this->Form->control('wa_text_message', [
+                        'type' => 'textarea',
+                        'templates' => ['inputContainer' => '{{content}}'],
+                        'class' => 'form-control input-sm',
+                        'rows' => 3,
+                        'label' => false,
+                        'placeholder' => 'This text can be used when sending WhatsApp messages for this event'
+                      ]) ?>
+                    </div>
+                    <div class="row g-2">
+                      <div class="col-md-6">
+                        <label class="form-label">Template Name</label>
+                        <?= $this->Form->control('wa_template_name', [
+                          'templates' => ['inputContainer' => '{{content}}'],
+                          'class' => 'form-control input-sm',
+                          'label' => false,
+                          'placeholder' => 'Approved template name in WhatsApp Business Manager'
+                        ]) ?>
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label">Language Code</label>
+                        <?= $this->Form->control('wa_language', [
+                          'templates' => ['inputContainer' => '{{content}}'],
+                          'class' => 'form-control input-sm',
+                          'label' => false,
+                          'placeholder' => 'e.g., en_US, hi'
+                        ]) ?>
+                      </div>
+                    </div>
+                    <div class="form-text">These values are optional and will prefill the WhatsApp bulk send page for this event.</div>
+                  </div>
+                </div>
 
                 <div class="mb-3">
                   

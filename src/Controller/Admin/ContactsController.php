@@ -64,8 +64,14 @@ class ContactsController extends AppController
                 $this->Message('Contact has been created successfully.');
                 return $this->redirect(['action' => 'index']);
             }
-
-            $this->Message('Contact could not be created. Please try again.', 0);
+            // Build a readable error message from validation/rule errors
+            $errs = $contact->getErrors();
+            $flat = [];
+            foreach ($errs as $field => $messages) {
+                foreach ((array)$messages as $msg) { if (is_string($msg)) { $flat[] = $msg; } }
+            }
+            $msg = !empty($flat) ? implode(' ', array_unique($flat)) : 'Contact could not be created. Please try again.';
+            $this->Message($msg, 0);
         }
 
         $this->set(compact('contact'));
@@ -87,8 +93,13 @@ class ContactsController extends AppController
                 $this->Message('Contact has been saved successfully.');
                 return $this->redirect(['action' => 'index']);
             }
-
-            $this->Message('Contact could not be saved. Please try again.', 0);
+            $errs = $contact->getErrors();
+            $flat = [];
+            foreach ($errs as $field => $messages) {
+                foreach ((array)$messages as $msg) { if (is_string($msg)) { $flat[] = $msg; } }
+            }
+            $msg = !empty($flat) ? implode(' ', array_unique($flat)) : 'Contact could not be saved. Please try again.';
+            $this->Message($msg, 0);
         }
 
         $this->set(compact('contact'));
@@ -127,10 +138,8 @@ class ContactsController extends AppController
             $ext = strtolower(pathinfo((string)$filename, PATHINFO_EXTENSION));
             
             $expected = ['name','country_code','phone','phone2','email','contact_information'];
-            $success = 0; $failed = 0;
+            $success = 0; $failed = 0; $dupePhone = 0; $dupeEmail = 0;
             \set_time_limit(0);
-            $batchSize = 200; $processed = 0;
-            $connection = $this->Contacts->getConnection();
 
             if ($ext === 'csv') {
                 $stream = $uploaded->getStream();
@@ -148,7 +157,6 @@ class ContactsController extends AppController
                     $key = str_replace([' ', '-'], '_', $key);
                     $map[$i] = $key;
                 }
-                $connection->begin();
                 foreach ($lines as $line) {
                     if (trim($line) === '') { continue; }
                     $cols = str_getcsv($line, ',', '"', '\\');
@@ -162,11 +170,38 @@ class ContactsController extends AppController
                     if (empty($data['country_code'])) { $data['country_code'] = '+91'; }
                     $entity = $this->Contacts->newEmptyEntity();
                     $entity = $this->Contacts->patchEntity($entity, $data);
-                    if ($this->Contacts->save($entity)) { $success++; } else { $failed++; }
-                    $processed++;
-                    if ($processed % $batchSize === 0) { $connection->commit(); $connection->begin(); }
+                    try {
+                        if ($this->Contacts->save($entity)) { $success++; } else {
+                            $errors = $entity->getErrors();
+                            $isPhoneDup = false; $isEmailDup = false;
+                            if (!empty($errors['phone'])) {
+                                foreach ($errors['phone'] as $k => $m) {
+                                    $msg = is_string($m) ? strtolower($m) : '';
+                                    if ($k === '_isUnique' || $k === 'unique' || $k === 'uniquePhone' || str_contains($msg, 'exist')) { $isPhoneDup = true; break; }
+                                }
+                            }
+                            if (!$isPhoneDup && !empty($errors['email'])) {
+                                foreach ($errors['email'] as $k => $m) {
+                                    $msg = is_string($m) ? strtolower($m) : '';
+                                    if ($k === '_isUnique' || $k === 'unique' || $k === 'uniqueEmail' || str_contains($msg, 'exist')) { $isEmailDup = true; break; }
+                                }
+                            }
+                            if ($isPhoneDup) { $dupePhone++; }
+                            elseif ($isEmailDup) { $dupeEmail++; }
+                            else { $failed++; }
+                        }
+                    } catch (\Throwable $e) {
+                        $emsg = strtolower($e->getMessage());
+                        if (str_contains($emsg, 'unq_contacts_phone') || (str_contains($emsg, 'duplicate') && str_contains($emsg, 'phone')) || str_contains($emsg, 'unique') && str_contains($emsg, 'phone')) {
+                            $dupePhone++;
+                        } elseif (str_contains($emsg, 'unq_contacts_email') || (str_contains($emsg, 'duplicate') && str_contains($emsg, 'email')) || str_contains($emsg, 'unique') && str_contains($emsg, 'email')) {
+                            $dupeEmail++;
+                        } else {
+                            $failed++;
+                        }
+                    }
                 }
-                $connection->commit();
+                
             } elseif ($ext === 'xlsx') {
                 if (!class_exists('PhpOffice\\PhpSpreadsheet\\IOFactory')) {
                     $this->Message('XLSX import requires phpoffice/phpspreadsheet. Run: composer require phpoffice/phpspreadsheet', 0);
@@ -179,7 +214,6 @@ class ContactsController extends AppController
                 $spreadsheet = $reader->load($tmpPath);
                 $sheet = $spreadsheet->getActiveSheet();
                 $header = [];
-                $connection->begin();
                 foreach ($sheet->getRowIterator() as $rowIndex => $rowObj) {
                     $cellIterator = $rowObj->getCellIterator();
                     $cellIterator->setIterateOnlyExistingCells(false);
@@ -206,18 +240,43 @@ class ContactsController extends AppController
                     if (empty($data['country_code'])) { $data['country_code'] = '+91'; }
                     $entity = $this->Contacts->newEmptyEntity();
                     $entity = $this->Contacts->patchEntity($entity, $data);
-                    if ($this->Contacts->save($entity)) { $success++; } else { $failed++; }
-                    $processed++;
-                    if ($processed % $batchSize === 0) { $connection->commit(); $connection->begin(); }
+                    try {
+                        if ($this->Contacts->save($entity)) { $success++; } else {
+                            $errors = $entity->getErrors();
+                            $isPhoneDup = false; $isEmailDup = false;
+                            if (!empty($errors['phone'])) {
+                                foreach ($errors['phone'] as $k => $m) {
+                                    $msg = is_string($m) ? strtolower($m) : '';
+                                    if ($k === '_isUnique' || $k === 'unique' || $k === 'uniquePhone' || str_contains($msg, 'exist')) { $isPhoneDup = true; break; }
+                                }
+                            }
+                            if (!$isPhoneDup && !empty($errors['email'])) {
+                                foreach ($errors['email'] as $k => $m) {
+                                    $msg = is_string($m) ? strtolower($m) : '';
+                                    if ($k === '_isUnique' || $k === 'unique' || $k === 'uniqueEmail' || str_contains($msg, 'exist')) { $isEmailDup = true; break; }
+                                }
+                            }
+                            if ($isPhoneDup) { $dupePhone++; }
+                            elseif ($isEmailDup) { $dupeEmail++; }
+                            else { $failed++; }
+                        }
+                    } catch (\Throwable $e) {
+                        $emsg = strtolower($e->getMessage());
+                        if (str_contains($emsg, 'unq_contacts_phone') || (str_contains($emsg, 'duplicate') && str_contains($emsg, 'phone')) || str_contains($emsg, 'unique') && str_contains($emsg, 'phone')) {
+                            $dupePhone++;
+                        } elseif (str_contains($emsg, 'unq_contacts_email') || (str_contains($emsg, 'duplicate') && str_contains($emsg, 'email')) || str_contains($emsg, 'unique') && str_contains($emsg, 'email')) {
+                            $dupeEmail++;
+                        } else {
+                            $failed++;
+                        }
+                    }
                 }
-                $connection->commit();
                 @unlink($tmpPath);
             } else {
                 $this->Message('Unsupported file type. Please upload CSV or XLSX.', 0);
                 return $this->redirect(['action' => 'index']);
             }
-
-            $this->Message("Import completed. Success: {$success}, Failed: {$failed}.");
+            $this->Message("Import completed. Success: {$success}, Duplicates(phone): {$dupePhone}, Duplicates(email): {$dupeEmail}, Failed: {$failed}.");
             return $this->redirect(['action' => 'index']);
         }
     }
