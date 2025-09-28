@@ -56,21 +56,22 @@
                 <label class="block text-gray-700 font-medium mb-1">Financial Year</label>
                 <input type="text"
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none"
-                    name="fin_year" id="finYear" required>
+                    name="fin_year" id="finYear" required pattern="^(19|20)\d{2}-(19|20)\d{2}$"
+                    title="Format must be YYYY-YYYY (e.g., 2025-2026)">
             </div>
 
             <div class="mb-4">
                 <label class="block text-gray-700 font-medium mb-1">Description</label>
                 <textarea
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none"
-                    name="description" id="reportDesc"></textarea>
+                    name="description" id="reportDesc" required title="Compulsary"></textarea>
             </div>
 
             <div class="mb-4">
                 <label class="block text-gray-700 font-medium mb-1">Upload File</label>
                 <input type="file"
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring focus:ring-blue-300 outline-none"
-                    name="file" id="reportFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.zip">
+                    name="file" id="reportFile"  accept=".pdf" required>
                 <div id="filePreview" class="mt-2 text-sm text-gray-600"></div>
             </div>
 
@@ -141,15 +142,15 @@
                     return `
         <tr class="hover:bg-gray-50">
           <td class="px-4 py-2 border">${sn++}</td>
-          <td class="px-4 py-2 border">${r.fin_year}</td>
+          <td class="px-4 py-2 border text-nowrap">${r.fin_year}</td>
           <td class="px-4 py-2 border">${r.description || ''}</td>
          <td class="px-4 py-2 border">
   ${r.file_url ? `<a download class="text-blue-600 hover:underline" href="${r.file_url}">
-    <i class="fa-solid fa-download"></i> Download</a>` : ''}
+     Download</a>` : ''}
 </td>
 
           <td class="px-4 py-2 border">${created}</td>
-          <td class="px-4 py-2 border space-x-2">
+          <td class="px-4 py-2  space-x-2 flex ">
             <button class="bg-yellow-400 hover:bg-yellow-500 text-white px-2 py-1 rounded" onclick="editReport(${r.id})">
               <i class="fa-solid fa-pen"></i>
             </button>

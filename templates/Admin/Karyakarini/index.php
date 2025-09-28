@@ -45,7 +45,7 @@
 <div id="memberModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
     <div class="bg-white rounded-lg shadow-lg w-full max-w-2xl p-6">
         <h2 id="modalTitle" class="text-xl font-semibold mb-4">Add Member</h2>
-        <form id="memberForm" enctype="multipart/form-data" class="grid grid-cols-2 gap-4">
+        <form id="memberForm" enctype="multipart/form-data" class="grid grid-cols-3 gap-4">
             <input type="hidden" id="memberId" name="id">
 
             <div>
@@ -53,14 +53,32 @@
                 <input type="text" id="memberName" name="name" required class="w-full border rounded px-3 py-2">
             </div>
 
+            <!-- <div>
+                <label class="block font-medium">Designation</label>
+                <input type="text" id="memberDesignation" name="designation" class="w-full border rounded px-3 py-2"
+                    required>
+            </div> -->
             <div>
                 <label class="block font-medium">Designation</label>
-                <input type="text" id="memberDesignation" name="designation" class="w-full border rounded px-3 py-2">
+                <select id="memberDesignation" name="designation" class="w-full border rounded px-3 py-2" required>
+                    <option value="">-- Select Designation --</option>
+                    <option value="अध्यक्ष">अध्यक्ष</option>
+                    <option value="उपाधयक्ष">उपाधयक्ष</option>
+                    <option value="उपाधयक्ष(महिला)">उपाधयक्ष(महिला)</option>
+                    <option value="कोषाध्यक्ष">कोषाध्यक्ष</option>
+                    <option value="मंत्री(सचिव)">मंत्री(सचिव)</option>
+                    <option value="सह-कोषाध्यक्ष">सह-कोषाध्यक्ष</option>
+                    <option value="उपमंत्री">उपमंत्री</option>
+                    <option value="छात्रमंत्री">छात्रमंत्री</option>
+                    <option value="निर्देशक">निर्देशक</option>
+                    <option value="Sadasya">सदस्य</option>
+                </select>
             </div>
+
 
             <div>
                 <label class="block font-medium">City</label>
-                <input type="text" id="memberCity" name="city" class="w-full border rounded px-3 py-2">
+                <input type="text" id="memberCity" name="city" class="w-full border rounded px-3 py-2" required>
             </div>
 
             <div>
@@ -70,7 +88,8 @@
 
             <div>
                 <label class="block font-medium">Permanent</label>
-                <select id="memberPermanent" name="is_permanent_member" class="w-full border rounded px-3 py-2">
+                <select id="memberPermanent" name="is_permanent_member" class="w-full border rounded px-3 py-2"
+                    required>
                     <option value="0">No</option>
                     <option value="1">Yes</option>
                 </select>
@@ -85,10 +104,11 @@
             <div class="col-span-2">
                 <label class="block font-medium">Profile Image</label>
                 <input type="file" id="memberImage" name="image" accept="image/*"
-                    class="w-full border rounded px-3 py-2">
-                <div id="previewBox" class="mt-2 hidden">
-                    <img id="previewImg" class="w-32 rounded shadow">
+                    class="w-full border rounded px-3 py-2" required>
+                <div id="previewBox" class="mt-2 hidden max-h-36 overflow-auto border p-1 rounded">
+                    <img id="previewImg" class="max-w-full h-auto rounded shadow">
                 </div>
+
             </div>
 
             <div class="col-span-2 flex justify-end mt-4">
@@ -239,20 +259,20 @@
         });
 
         // edit
-       window.editMember = (m) => {
-    openModal();
-    document.getElementById('memberId').value = m.id;
-    document.getElementById('memberName').value = m.name;
-    document.getElementById('memberDesignation').value = m.designation || '';
-    document.getElementById('memberCity').value = m.city || '';
-    document.getElementById('memberValidTill').value = m.valid_till ? new Date(m.valid_till).toISOString().split('T')[0] : '';
-    document.getElementById('memberPermanent').value = m.is_permanent_member;
-    document.getElementById('memberKaryakarini').value = m.karyakarini || '';
-    if (m.image_url) {
-        previewImg.src = baseUrl + m.image_url;
-        previewBox.classList.remove('hidden');
-    }
-};
+        window.editMember = (m) => {
+            openModal();
+            document.getElementById('memberId').value = m.id;
+            document.getElementById('memberName').value = m.name;
+            document.getElementById('memberDesignation').value = m.designation || '';
+            document.getElementById('memberCity').value = m.city || '';
+            document.getElementById('memberValidTill').value = m.valid_till ? new Date(m.valid_till).toISOString().split('T')[0] : '';
+            document.getElementById('memberPermanent').value = m.is_permanent_member;
+            document.getElementById('memberKaryakarini').value = m.karyakarini || '';
+            if (m.image_url) {
+                previewImg.src = baseUrl + m.image_url;
+                previewBox.classList.remove('hidden');
+            }
+        };
 
         // delete
         window.deleteMember = id => {
@@ -268,28 +288,28 @@
         };
 
         // tab switching
-document.querySelectorAll('.tab-link').forEach(link => {
-    link.addEventListener('click', e => {
-        e.preventDefault();
+        document.querySelectorAll('.tab-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
 
-        // remove active state from all tabs
-        document.querySelectorAll('.tab-link').forEach(l => {
-            l.classList.remove('text-blue-600', 'border-blue-600');
-            l.classList.add('text-gray-500');
-            l.classList.remove('border-b-2');
+                // remove active state from all tabs
+                document.querySelectorAll('.tab-link').forEach(l => {
+                    l.classList.remove('text-blue-600', 'border-blue-600');
+                    l.classList.add('text-gray-500');
+                    l.classList.remove('border-b-2');
+                });
+
+                // hide all tab content
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+
+                // activate clicked tab
+                link.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+                link.classList.remove('text-gray-500');
+
+                const target = link.getAttribute('data-tab');
+                document.getElementById('tab-' + target).classList.remove('hidden');
+            });
         });
-
-        // hide all tab content
-        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
-
-        // activate clicked tab
-        link.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
-        link.classList.remove('text-gray-500');
-
-        const target = link.getAttribute('data-tab');
-        document.getElementById('tab-' + target).classList.remove('hidden');
-    });
-});
 
 
         loadMembers();

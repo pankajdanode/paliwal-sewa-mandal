@@ -12,7 +12,7 @@
         <div class="flex items-center gap-2 mb-4">
             <input id="searchInput" type="text" placeholder="Search news..." class="border rounded-lg px-3 py-2 w-72" />
             <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg hover:bg-gray-700">
-                index
+                Reset
             </button>
         </div>
         <button id="showFormBtn"
@@ -52,7 +52,7 @@
             <input type="text" id="title" name="title" required class="border w-full p-2 rounded mb-3">
 
             <label class="block mb-2">Upload Image:</label>
-            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4">
+            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4" accept="image/*" required>
 
             <div class="flex justify-end gap-2">
                 <button type="button" id="cancelBtn" class="px-4 py-2 bg-gray-500 text-white rounded">Cancel</button>
