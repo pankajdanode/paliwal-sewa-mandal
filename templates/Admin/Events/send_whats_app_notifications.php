@@ -114,37 +114,16 @@ use Cake\Core\Configure;
                       <div class="form-text text-warning">No templates found or configuration issue. Click "Manage Templates" on Events to create/view templates.</div>
                     <?php endif; ?>
                   </div>
-                  <div>
+                <div>
                     <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-ui-checks"></i>', ['action' => 'templates'], ['class' => 'btn btn-outline-secondary', 'title' => 'Manage Templates'])) ?>
-                  </div>
                 </div>
-                <div class="row g-2">
-                  <div class="col-md-6">
-                    <label for="wa_template_name" class="form-label">Template Name</label>
-                    <?= $this->Form->control('wa_template_name', [
-                      'label' => false,
-                      'class' => 'form-control',
-                      'value' => $event->wa_template_name ?? ''
-                    ]) ?>
-                  </div>
-                  <div class="col-md-6">
-                    <label for="wa_language" class="form-label">Language Code</label>
-                    <?= $this->Form->control('wa_language', [
-                      'label' => false,
-                      'class' => 'form-control',
-                      'value' => $event->wa_language ?? 'en_US',
-                      'placeholder' => 'e.g., en_US, hi'
-                    ]) ?>
-                  </div>
-                </div>
-                <div class="form-text">Template must be pre-approved in WhatsApp Business Manager.</div>
               </div>
+              <div class="form-text">Template must be pre-approved in WhatsApp Business Manager.</div>
+            </div>
 
               <div class="mt-3">
                 <?= $this->Form->button('Send', ['class' => 'btn btn-success']) ?>
               </div>
-
-            <?= $this->Form->end() ?>
           </div>
         </div>
 

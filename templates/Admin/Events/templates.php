@@ -63,9 +63,12 @@ use Cake\Core\Configure;
                 <div class="col-md-4">
                   <label class="form-label">Language</label>
                   <?= $this->Form->control('language', [
+                    'type' => 'select',
+                    'options' => $languageOptions ?? [],
+                    'empty' => 'Select language',
                     'label' => false,
-                    'class' => 'form-control',
-                    'placeholder' => 'e.g., en_US, hi'
+                    'class' => 'form-select',
+                    'value' => 'en_US'
                   ]) ?>
                 </div>
                 <div class="col-md-4">
