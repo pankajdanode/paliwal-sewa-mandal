@@ -243,7 +243,11 @@ class EventsController extends AppController
         if ($this->request->is('post')) {
             $data = $this->request->getData();
             $messageType = $data['message_type'] ?? 'text';
-            $waText = trim((string)($data['wa_text_message'] ?? $event->wa_text_message ?? ''));
+            $waText = trim((string)($data['wa_text_message'] ?? ''));
+            if ($waText === '') {
+                // Fallback to event description if text is not provided
+                $waText = trim((string)($event->description ?? ''));
+            }
             $waTemplateName = trim((string)($data['wa_template_name'] ?? $event->wa_template_name ?? ''));
             $waLanguage = trim((string)($data['wa_language'] ?? $event->wa_language ?? 'en_US'));
 

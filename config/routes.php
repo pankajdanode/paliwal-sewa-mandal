@@ -119,6 +119,11 @@ return function (RouteBuilder $routes): void {
         $builder->setRouteClass(DashedRoute::class);
 
         $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
+        // Explicit route for scholarship document viewing
+        $builder->connect('/scholarships/view-document/:id', [
+            'controller' => 'Scholarships',
+            'action' => 'viewDocument'
+        ])->setPass(['id'])->setPatterns(['id' => '\\d+']);
         $builder->fallbacks(DashedRoute::class);
     });
 

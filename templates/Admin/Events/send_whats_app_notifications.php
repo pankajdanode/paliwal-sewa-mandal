@@ -86,7 +86,7 @@ use Cake\Core\Configure;
                     'label' => false,
                     'rows' => 4,
                     'class' => 'form-control',
-                    'value' => $event->wa_text_message ?? ''
+                    'value' => $event->description ?? ''
                   ]) ?>
                   <div class="form-text">This plain text will be sent to all active contacts.</div>
                 </div>
