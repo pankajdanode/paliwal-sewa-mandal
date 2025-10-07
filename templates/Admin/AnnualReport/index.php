@@ -11,7 +11,7 @@
     <div class="flex justify-end mb-4">
         <button id="showFormBtn"
             class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg shadow flex items-center gap-2">
-            <i class="fa-solid fa-plus"></i> Add Report
+            <i class="fa-solid fa-plus"></i> अहवाल जोड़ें
         </button>
     </div>
 
@@ -43,7 +43,7 @@
 </div>
 
 <!-- Modal -->
-<div id="reportModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+<!-- <div id="reportModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
     <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
         <h2 id="modalTitle" class="text-lg font-semibold text-gray-800 mb-4">
             <i class="fa-solid fa-file-circle-plus text-blue-600"></i> Add Report
@@ -86,7 +86,86 @@
             </div>
         </form>
     </div>
+</div> -->
+<!-- Modal -->
+<div id="reportModal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-lg w-full max-w-lg p-6 relative">
+    <h2 id="modalTitle" class="text-lg font-semibold text-gray-800 mb-6 flex items-center gap-2">
+      <i class="fa-solid fa-file-circle-plus text-blue-600 text-xl"></i> अहवाल जोड़ें
+    </h2>
+
+    <form id="reportForm" enctype="multipart/form-data" class="space-y-4">
+      <input type="hidden" name="id" id="reportId">
+
+      <!-- Financial Year -->
+      <div class="relative ">
+        <div class="bg-gray-100 absolute inset-y-0 left-0 rounded-lg border flex items-center p-3 pointer-events-none text-indigo-500">
+          <i class="fa-solid fa-calendar"></i>
+        </div>
+        <input
+          type="text"
+          name="fin_year"
+          id="finYear"
+          required
+          pattern="^(19|20)\d{2}-(19|20)\d{2}$"
+          title="Format must be YYYY-YYYY (e.g., 2025-2026)"
+          placeholder="वित्तीय वर्ष (YYYY-YYYY)*"
+          class="w-full pl-16 pr-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none"
+        />
+      </div>
+
+      <!-- Description -->
+      <div class="relative">
+        <div class="absolute top-0 left-0 min-h-[100px] flex items-start p-3 pointer-events-none text-indigo-500 rounded-lg border bg-gray-100">
+          <i class="fa-solid fa-align-left mt-1"></i>
+        </div>
+        <textarea
+          name="description"
+          id="reportDesc"
+          required
+          placeholder="विवरण *"
+          class="w-full pl-16 pr-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none min-h-[100px]"
+        ></textarea>
+      </div>
+
+      <!-- Upload File -->
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 flex items-center p-3 pointer-events-none text-indigo-500 rounded-lg border bg-gray-100">
+          <i class="fa-solid fa-file-pdf"></i>
+        </div>
+        <input
+          type="file"
+          name="file"
+          id="reportFile"
+          accept=".pdf"
+          required
+          class="w-full pl-16 pr-3 py-2 border border-gray-300 rounded-lg bg-white text-gray-700 placeholder-gray-400 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none file:mr-3 file:py-1 file:px-3 file:rounded-md file:border-0 file:bg-blue-50 file:text-blue-700 file:text-sm hover:file:bg-blue-100"
+        />
+        <div id="filePreview" class="mt-1 text-sm text-gray-600"></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="flex justify-end gap-3 pt-2">
+        <button
+          type="button"
+          id="cancelBtn"
+          class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg shadow flex items-center gap-1"
+        >
+          <i class="fa-solid fa-xmark"></i> रद्द करे
+        </button>
+        <button
+          type="submit"
+          class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow flex items-center gap-1"
+        >
+          <i class="fa-solid fa-floppy-disk"></i> जतन करे
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
+
+
+
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -243,7 +322,7 @@
 
         // Init
         showFormBtn.addEventListener('click', () => {
-            openModal('<i class="fa-solid fa-file-circle-plus text-blue-600"></i> Add Report');
+            openModal('<i class="fa-solid fa-file-circle-plus text-blue-600"></i> अहवाल जोड़ें');
         });
         cancelBtn.addEventListener('click', closeModal);
 
