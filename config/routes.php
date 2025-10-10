@@ -148,6 +148,8 @@ return function (RouteBuilder $routes): void {
         $builder->resources('Karyakarini');
 
         $builder->resources('Savidhan');
+        $builder->connect('/users/savidhan/add', ['controller' => 'Users', 'action' => 'savidhanadd']);
+        $builder->connect('/users/savidhan/edit', ['controller' => 'Users', 'action' => 'savidhanedit']);
 
         $builder->resources('News');
 

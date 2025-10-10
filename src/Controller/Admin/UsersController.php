@@ -208,6 +208,23 @@ class UsersController extends AppController
 		$this->render('edit');
 	}
 
+	public function savidhanadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+		$this->render('add');
+	}
+
+	public function savidhanedit()
+	{
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+		$this->render('edit');
+	}
+
+		
+
 }
 
 

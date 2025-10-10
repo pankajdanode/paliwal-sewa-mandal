@@ -6,71 +6,43 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <div class="max-w-6xl mx-auto p-6 h-[80vh] mt-[100px]">
-    <!-- Header -->
+    <!-- हेडर -->
     <div class="flex justify-between items-center mb-6">
-
-
-        <!-- Search -->
+        <!-- खोज -->
         <div class="flex items-center mb-4 gap-2">
-            <input id="searchInput" type="text" placeholder="Search users..."
+            <input id="searchInput" type="text" placeholder="उपयोगकर्ता खोजें..."
                 class="border rounded-lg px-3 py-2 w-72" />
-            <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg">Reset</button>
+            <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg">रीसेट</button>
         </div>
 
-        <button id="showFormBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">+ Add</button>
+        <button id="showFormBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+            + जोड़ें
+        </button>
     </div>
 
-
-    <!-- Table -->
+    <!-- तालिका -->
     <div class="overflow-x-auto">
         <table id="savidhanTable" class="min-w-full border border-gray-200 shadow-md rounded-lg">
             <thead class="bg-blue-100">
                 <tr>
-                    <th class="px-4 py-2 text-left">Sr. No</th>
-                    <th class="px-4 py-2 text-left">Title</th>
-                    <th class="px-4 py-2 text-left">Subtitle</th>
-                    <th class="px-4 py-2 text-left">File</th>
-                    <th class="px-4 py-2 text-left">Created</th>
-                    <th class="px-4 py-2 text-center">Actions</th>
+                    <th class="px-4 py-2 text-left">क्रमांक</th>
+                    <th class="px-4 py-2 text-left">शीर्षक</th>
+                    <th class="px-4 py-2 text-left">उपशीर्षक</th>
+                    <th class="px-4 py-2 text-left">फ़ाइल</th>
+                    <th class="px-4 py-2 text-left">सिर्जित दिनांक</th>
+                    <th class="px-4 py-2 text-center">क्रियाएँ</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 text-left"></tbody>
         </table>
-        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">No records available</p>
-    </div>
-</div>
-
-<!-- Modal -->
-<div id="formModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-    <div class="bg-white p-6 rounded-xl w-96 shadow-lg">
-        <h2 class="text-xl font-bold mb-4" id="modalTitle">Add Record</h2>
-        <form id="savidhanForm" enctype="multipart/form-data">
-            <input type="hidden" id="recordId" name="id" />
-
-            <label class="block mb-2">Title:</label>
-            <input type="text" id="title" name="title" required class="border w-full p-2 rounded mb-3"
-                title="Compulsary Fields">
-
-            <label class="block mb-2">Subtitle:</label>
-            <input type="text" id="subtitle" name="subtitle" class="border w-full p-2 rounded mb-3" required
-                title="Compulsary Fields">
-
-            <label class="block mb-2">Upload File:</label>
-            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4" required accept=".pdf"
-                title="Accept Only pdf file">
-
-            <div class="flex justify-end gap-2">
-                <button type="button" id="cancelBtn" class="px-4 py-2 bg-gray-500 text-white rounded">Cancel</button>
-                <button type="submit" id="saveBtn" class="px-4 py-2 bg-blue-600 text-white rounded">Save</button>
-            </div>
-        </form>
+        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">कोई रिकॉर्ड उपलब्ध नहीं है</p>
     </div>
 </div>
 
 <script>
     const apiUrl = "/admin/savidhan.json";
 
-    // Load all records
+    // सभी रिकॉर्ड लोड करें
     function loadSavidhan() {
         fetch(apiUrl)
             .then(res => res.json())
@@ -90,100 +62,62 @@
                     let tr = document.createElement("tr");
                     tr.className = "border-b hover:bg-blue-50 cursor-pointer transition";
 
-                    // format created date
                     let createdDate = row.created_at ? new Date(row.created_at).toLocaleDateString("en-GB") : "";
 
                     tr.innerHTML = `
-          <td class="px-4 py-2 border">${index + 1}</td>
-          <td class="px-4 py-2 border">${row.title}</td>
-          <td class="px-4 py-2 border">${row.subtitle ?? ''}</td>
-          <td class="px-4 py-2 border">${row.file_url ? `<a href="${row.file_url}" class="text-blue-600 underline" target="_blank">View</a>` : ''}</td>
-          <td class="px-4 py-2 border">${createdDate}</td>
-          <td class="px-4 py-2 text-center flex gap-2">
-            <button onclick="editRecord(${row.id}, '${row.title}', '${row.subtitle}', '${row.file_url ?? ''}')" 
-              class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
-              <i class="fa fa-edit"></i>
-            </button>
-            <button onclick="deleteRecord(${row.id})" 
-              class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
-              <i class="fa fa-trash"></i>
-            </button>
-          </td>
-        `;
+                        <td class="px-4 py-2 border">${index + 1}</td>
+                        <td class="px-4 py-2 border">${row.title}</td>
+                        <td class="px-4 py-2 border">${row.subtitle ?? ''}</td>
+                        <td class="px-4 py-2 border">${row.file_url ? `<a href="${row.file_url}" class="text-blue-600 underline" target="_blank">देखें</a>` : ''}</td>
+                        <td class="px-4 py-2 border">${createdDate}</td>
+                        <td class="px-4 py-2 text-center flex gap-2">
+                            <button onclick="editRecord(${row.id})" class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button onclick="deleteRecord(${row.id})" class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
                     tbody.appendChild(tr);
                 });
             });
     }
 
-    // Modal Show/Hide
-    const modal = document.getElementById("formModal");
+    // Add button
     document.getElementById("showFormBtn").addEventListener("click", () => {
-        modal.classList.remove("hidden");
-        document.getElementById("modalTitle").innerText = "Add Record";
-    });
-    document.getElementById("cancelBtn").addEventListener("click", () => {
-        modal.classList.add("hidden");
-        document.getElementById("savidhanForm").reset();
-        document.getElementById("recordId").value = "";
+        window.location.href = "/admin/users/savidhan/add"; // अलग पेज पर नेविगेट करें
     });
 
-    // Add/Edit
-    document.getElementById("savidhanForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        const id = document.getElementById("recordId").value;
-        let formData = new FormData(this);
-        let url = id ? `/admin/savidhan/edit/${id}.json` : `/admin/savidhan/add.json`;
-
-        const saveBtn = document.getElementById("saveBtn");
-        saveBtn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Saving...`;
-        saveBtn.disabled = true;
-
-        fetch(url, { method: "POST", body: formData })
-            .then(res => res.json())
-            .then(res => {
-                Swal.fire("Success", res.message, "success");
-                loadSavidhan();
-                modal.classList.add("hidden");
-                this.reset();
-            })
-            .finally(() => {
-                saveBtn.innerHTML = "Save";
-                saveBtn.disabled = false;
-            });
-    });
-
-    // Edit
-    function editRecord(id, title, subtitle, file_url) {
-        modal.classList.remove("hidden");
-        document.getElementById("modalTitle").innerText = "Edit Record";
-        document.getElementById("recordId").value = id;
-        document.getElementById("title").value = title;
-        document.getElementById("subtitle").value = subtitle;
-    }
+    // Edit button
+    window.editRecord = function (id) {
+        localStorage.setItem('id', id);
+        window.location.href = '/admin/users/savidhan/edit'; // अलग पेज पर नेविगेट करें
+    };
 
     // Delete
     function deleteRecord(id) {
         Swal.fire({
-            title: "Are you sure?",
-            text: "This will be deleted permanently!",
+            title: "क्या आप सुनिश्चित हैं?",
+            text: "यह स्थायी रूप से हट जाएगा!",
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#d33",
             cancelButtonColor: "#3085d6",
-            confirmButtonText: "Yes, delete it!"
+            confirmButtonText: "हाँ, हटाएँ!"
         }).then((result) => {
             if (result.isConfirmed) {
                 fetch(`/admin/savidhan/${id}.json`, { method: "DELETE" })
                     .then(res => res.json())
                     .then(res => {
-                        Swal.fire("Deleted!", res.message, "success");
+                        Swal.fire("हटाया गया!", res.message, "success");
                         loadSavidhan();
                     });
             }
         });
     }
 
-    // Search filter
+    // खोज फ़िल्टर
     document.getElementById("searchInput").addEventListener("keyup", function () {
         let filter = this.value.toLowerCase();
         let rows = document.querySelectorAll("#savidhanTable tbody tr");
@@ -199,12 +133,13 @@
         });
         document.getElementById("noDataMsg").classList.toggle("hidden", visible !== 0);
     });
+
     document.getElementById("resetSearch").addEventListener("click", () => {
         document.getElementById("searchInput").value = "";
         document.querySelectorAll("#savidhanTable tbody tr").forEach(r => r.style.display = "");
         document.getElementById("noDataMsg").classList.add("hidden");
     });
 
-    // Initial Load
+    // प्रारंभिक लोड
     loadSavidhan();
 </script>
