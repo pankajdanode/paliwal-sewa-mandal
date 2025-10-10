@@ -152,6 +152,8 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/users/savidhan/edit', ['controller' => 'Users', 'action' => 'savidhanedit']);
 
         $builder->resources('News');
+        $builder->connect('/users/news/add', ['controller' => 'Users', 'action' => 'newsadd']);
+        $builder->connect('/users/news/edit', ['controller' => 'Users', 'action' => 'newsedit']);
 
         $builder->fallbacks(DashedRoute::class);
     });

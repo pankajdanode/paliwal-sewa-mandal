@@ -223,7 +223,21 @@ class UsersController extends AppController
 		$this->render('edit');
 	}
 
-		
+	public function newsadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('add');
+	}
+
+	public function newsedit()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('edit');
+	}
 
 }
 

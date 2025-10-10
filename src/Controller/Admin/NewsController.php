@@ -108,4 +108,19 @@ class NewsController extends AppController
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
+    // GET /admin/news/view/1.json
+    public function view($id = null)
+    {
+        if (!$id) {
+            throw new NotFoundException('Invalid News ID');
+        }
+
+        $news = $this->News->get($id);
+
+        $this->set(compact('news'));
+        $this->viewBuilder()->setOption('serialize', ['news']);
+    }
+
 }
+

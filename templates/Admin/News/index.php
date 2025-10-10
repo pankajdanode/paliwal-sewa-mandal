@@ -10,55 +10,33 @@
     <div class="flex justify-between items-center mb-2">
         <!-- Search -->
         <div class="flex items-center gap-2 mb-4">
-            <input id="searchInput" type="text" placeholder="Search news..." class="border rounded-lg px-3 py-2 w-72" />
+            <input id="searchInput" type="text" placeholder="समाचार खोजें..."
+                class="border rounded-lg px-3 py-2 w-72" />
             <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg hover:bg-gray-700">
-                Reset
+                रीसेट
             </button>
         </div>
         <button id="showFormBtn"
             class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
-            <i class="fa fa-plus"></i> Add News
+            <i class="fa fa-plus"></i> नया समाचार जोड़ें
         </button>
     </div>
-
-
 
     <!-- Data Table -->
     <div class="overflow-x-auto border">
         <table id="newsTable" class="min-w-full border-collapse">
             <thead class="bg-blue-100">
                 <tr>
-                    <th class="px-4 py-2 text-left">Sr. No</th>
-                    <th class="px-4 py-2 text-left">Title</th>
-                    <th class="px-4 py-2 text-left">Image</th>
-                    <th class="px-4 py-2 text-left">Created</th>
-                    <th class="px-4 py-2 text-center">Actions</th>
+                    <th class="px-4 py-2 text-left">क्रम संख्या</th>
+                    <th class="px-4 py-2 text-left">शीर्षक</th>
+                    <th class="px-4 py-2 text-left">इमेज</th>
+                    <th class="px-4 py-2 text-left">सृजन तिथि</th>
+                    <th class="px-4 py-2 text-center">क्रियाएँ</th>
                 </tr>
             </thead>
             <tbody class="divide-y"></tbody>
         </table>
-        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">No records found</p>
-    </div>
-</div>
-
-<!-- Modal -->
-<div id="formModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-white p-6 rounded-xl w-96 shadow-lg">
-        <h2 class="text-xl font-bold mb-4" id="modalTitle">Add News</h2>
-        <form id="newsForm" enctype="multipart/form-data">
-            <input type="hidden" id="recordId" name="id" />
-
-            <label class="block mb-2">Title:</label>
-            <input type="text" id="title" name="title" required class="border w-full p-2 rounded mb-3">
-
-            <label class="block mb-2">Upload Image:</label>
-            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4" accept="image/*" required>
-
-            <div class="flex justify-end gap-2">
-                <button type="button" id="cancelBtn" class="px-4 py-2 bg-gray-500 text-white rounded">Cancel</button>
-                <button type="submit" id="saveBtn" class="px-4 py-2 bg-blue-600 text-white rounded">Save</button>
-            </div>
-        </form>
+        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">कोई रिकॉर्ड नहीं मिला</p>
     </div>
 </div>
 
@@ -88,90 +66,50 @@
                     let createdDate = row.created ? new Date(row.created).toLocaleDateString("en-GB") : "";
 
                     tr.innerHTML = `
-          <td class="px-4 py-2 border">${index + 1}</td>
-          <td class="px-4 py-2 border">${row.title}</td>
-          <td class="px-4 py-2 border">${row.image_url ? `<img src="${row.image_url}" class="h-12 rounded shadow">` : ''}</td>
-          <td class="px-4 py-2 border">${createdDate}</td>
-          <td class="px-4 py-2 border text-center space-x-2">
-            <button onclick="editRecord(${row.id}, '${row.title}')" class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
-              <i class="fa fa-edit"></i>
-            </button>
-            <button onclick="deleteRecord(${row.id})" class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
-              <i class="fa fa-trash"></i>
-            </button>
-          </td>
-        `;
+                        <td class="px-4 py-2 border">${index + 1}</td>
+                        <td class="px-4 py-2 border">${row.title}</td>
+                        <td class="px-4 py-2 border">${row.image_url ? `<img src="${row.image_url}" class="h-12 rounded shadow">` : ''}</td>
+                        <td class="px-4 py-2 border">${createdDate}</td>
+                        <td class="px-4 py-2 border text-center space-x-2">
+                            <button onclick="editReport(${row.id})" class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                            <button onclick="deleteRecord(${row.id})" class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
                     tbody.appendChild(tr);
                 });
             });
     }
 
-    // Modal Show/Hide
-    const modal = document.getElementById("formModal");
+    // Redirect to add page
     document.getElementById("showFormBtn").addEventListener("click", () => {
-        modal.classList.remove("hidden");
-        document.getElementById("modalTitle").innerText = "Add News";
-        document.getElementById("newsForm").reset();
-        document.getElementById("recordId").value = "";
+        window.location.href = '/admin/users/news/add';
     });
-    document.getElementById("cancelBtn").addEventListener("click", () => {
-        modal.classList.add("hidden");
-    });
-
-    // Add/Edit submit
-    document.getElementById("newsForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        const id = document.getElementById("recordId").value;
-        let formData = new FormData(this);
-        let url = id ? `/admin/news/edit/${id}.json` : `/admin/news/add.json`;
-
-        const saveBtn = document.getElementById("saveBtn");
-        saveBtn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Saving...`;
-        saveBtn.disabled = true;
-
-        fetch(url, { method: "POST", body: formData })
-            .then(res => res.json())
-            .then(res => {
-                Swal.fire("Success", res.message, "success");
-                loadNews();
-                modal.classList.add("hidden");
-                this.reset();
-            })
-            .catch(() => Swal.fire("Error", "Something went wrong", "error"))
-            .finally(() => {
-                saveBtn.innerHTML = "Save";
-                saveBtn.disabled = false;
-            });
-    });
-
-    // Edit
-    function editRecord(id, title) {
-        modal.classList.remove("hidden");
-        document.getElementById("modalTitle").innerText = "Edit News";
-        document.getElementById("recordId").value = id;
-        document.getElementById("title").value = title;
-    }
 
     // Delete with SweetAlert
     function deleteRecord(id) {
         Swal.fire({
-            title: "Are you sure?",
-            text: "This record will be permanently deleted!",
+            title: "क्या आप सुनिश्चित हैं?",
+            text: "यह रिकॉर्ड स्थायी रूप से हटा दिया जाएगा!",
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#d33",
             cancelButtonColor: "#3085d6",
-            confirmButtonText: "Yes, delete it!"
+            confirmButtonText: "हाँ, हटाएँ",
+            cancelButtonText: "रद्द करें"
         }).then(result => {
             if (result.isConfirmed) {
                 Swal.showLoading();
                 fetch(`/admin/news/${id}.json`, { method: "DELETE" })
                     .then(res => res.json())
                     .then(res => {
-                        Swal.fire("Deleted!", res.message, "success");
+                        Swal.fire("हटाया गया!", res.message, "success");
                         loadNews();
                     })
-                    .catch(() => Swal.fire("Error", "Delete failed", "error"));
+                    .catch(() => Swal.fire("त्रुटि", "हटाने में विफल", "error"));
             }
         });
     }
@@ -200,4 +138,10 @@
 
     // Initial load
     loadNews();
+
+    // Redirect to edit page
+    window.editReport = function (id) {
+        localStorage.setItem('id', id);
+        window.location.href = '/admin/users/news/edit';
+    };
 </script>
