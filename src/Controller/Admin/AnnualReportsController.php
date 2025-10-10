@@ -148,4 +148,18 @@ class AnnualReportsController extends AppController
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
+    // Show Add Report Page
+    // src/Controller/Admin/AnnualReportsController.php
+
+    public function addPage()
+    {
+        
+        // Use View for HTML page rendering
+        $this->viewBuilder()->setClassName('View');
+
+        // Render the template at: templates/Admin/AnnualReport/add.php
+        return $this->render('/Admin/AnnualReport/add');
+    }
+
 }

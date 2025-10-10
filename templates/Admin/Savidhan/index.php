@@ -48,13 +48,16 @@
             <input type="hidden" id="recordId" name="id" />
 
             <label class="block mb-2">Title:</label>
-            <input type="text" id="title" name="title" required class="border w-full p-2 rounded mb-3" title="Compulsary Fields">
+            <input type="text" id="title" name="title" required class="border w-full p-2 rounded mb-3"
+                title="Compulsary Fields">
 
             <label class="block mb-2">Subtitle:</label>
-            <input type="text" id="subtitle" name="subtitle" class="border w-full p-2 rounded mb-3" required title="Compulsary Fields">
+            <input type="text" id="subtitle" name="subtitle" class="border w-full p-2 rounded mb-3" required
+                title="Compulsary Fields">
 
             <label class="block mb-2">Upload File:</label>
-            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4" required  accept=".pdf" title="Accept Only pdf file">
+            <input type="file" id="file" name="file" class="border w-full p-2 rounded mb-4" required accept=".pdf"
+                title="Accept Only pdf file">
 
             <div class="flex justify-end gap-2">
                 <button type="button" id="cancelBtn" class="px-4 py-2 bg-gray-500 text-white rounded">Cancel</button>

@@ -129,12 +129,21 @@ return function (RouteBuilder $routes): void {
         $builder->setRouteClass(DashedRoute::class);
         $builder->setExtensions(['json']);
 
+        // Add this line:
+        $builder->resources('AnnualReports');
+
         $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
 
         // Add karyakarini route
         // $builder->connect('/users/karyakarini', ['controller' => 'Users', 'action' => 'karyakarini']);
 
-        $builder->resources('AnnualReports');
+        // $builder->resources('AnnualReports');
+        $builder->connect('/annual-report', ['controller' => 'AnnualReports', 'action' => 'index']);
+        $builder->connect('/users/annual-report/add', ['controller' => 'Users', 'action' => 'annualReportAdd']);
+        $builder->connect('/users/annual-report/edit', ['controller' => 'Users', 'action' => 'annualReportEdit']);
+        
+        
+
 
         $builder->resources('Karyakarini');
 

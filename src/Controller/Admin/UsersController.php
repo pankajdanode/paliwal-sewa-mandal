@@ -155,13 +155,13 @@ class UsersController extends AppController
 	// }
 
 	public function karyakarini()
-{
-    $this->set('menu', 'karyakarini');
+	{
+		$this->set('menu', 'karyakarini');
 
-    $this->viewBuilder()
-        ->setTemplatePath('Admin/Karyakarini')
-        ->setTemplate('index');
-}
+		$this->viewBuilder()
+			->setTemplatePath('Admin/Karyakarini')
+			->setTemplate('index');
+	}
 
 
 
@@ -196,6 +196,17 @@ class UsersController extends AppController
 			->setTemplate('index');
 	}
 
+	public function annualReportAdd()
+	{
+		$this->viewBuilder()->setTemplatePath('Admin/AnnualReport');
+		$this->render('add');
+	}
+
+	public function annualReportEdit()
+	{
+		$this->viewBuilder()->setTemplatePath('Admin/AnnualReport');
+		$this->render('edit');
+	}
 
 }
 
