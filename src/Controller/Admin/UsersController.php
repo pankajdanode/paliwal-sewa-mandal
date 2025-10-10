@@ -239,6 +239,22 @@ class UsersController extends AppController
 		$this->render('edit');
 	}
 
+	public function karyakariniadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Karyakarini');
+		$this->render('add');
+	}
+
+	public function karyakariniedit()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Karyakarini');
+		$this->render('edit');
+	}
+
 }
 
 

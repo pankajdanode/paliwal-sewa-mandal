@@ -101,24 +101,26 @@ class KaryakariniController extends AppController
     //     }
 
     // }
-      public function edit($id = null)
+    public function edit($id = null)
     {
         $entity = $this->Karyakarini->get($id);
         $data = $this->request->getData();
 
-        // Handle file upload
-        if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
-            $uploadPath = WWW_ROOT . 'uploads' . DS . 'savidhan' . DS;
+        if (!empty($data['image']) && $data['image']->getError() === UPLOAD_ERR_OK) {
+            $uploadPath = WWW_ROOT . 'uploads' . DS . 'karyakarini' . DS;
 
             if (!is_dir($uploadPath)) {
                 mkdir($uploadPath, 0755, true);
             }
 
-            $filename = time() . "_" . $data['file']->getClientFilename();
-            $data['file']->moveTo($uploadPath . $filename);
+            $filename = time() . "_" . $data['image']->getClientFilename();
+            $data['image']->moveTo($uploadPath . $filename);
 
-            $data['file_url'] = '/uploads/savidhan/' . $filename;
+            $data['image_url'] = '/uploads/karyakarini/' . $filename;
+        } else {
+            unset($data['image']);
         }
+
 
         $entity = $this->Karyakarini->patchEntity($entity, $data);
 
