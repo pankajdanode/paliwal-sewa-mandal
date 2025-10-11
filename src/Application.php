@@ -74,45 +74,81 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
      * @param \Cake\Http\MiddlewareQueue $middlewareQueue The middleware queue to setup.
      * @return \Cake\Http\MiddlewareQueue The updated middleware queue.
      */
-    public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
-    {
-        
-    
-        $middlewareQueue
-            // Catch any exceptions in the lower layers,
-            // and make an error page/response
-            ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
+    // public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+    // {
 
-            // Handle plugin/theme assets like CakePHP normally does.
-            ->add(new AssetMiddleware([
-                'cacheTime' => Configure::read('Asset.cacheTime'),
-            ]))
 
-            // Add routing middleware.
-            // If you have a large number of routes connected, turning on routes
-            // caching in production could improve performance.
-            // See https://github.com/CakeDC/cakephp-cached-routing
-            ->add(new RoutingMiddleware($this))
+    //     $middlewareQueue
+    //         // Catch any exceptions in the lower layers,
+    //         // and make an error page/response
+    //         ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
 
-            // Parse various types of encoded request bodies so that they are
-            // available as array through $request->getData()
-            // https://book.cakephp.org/5/en/controllers/middleware.html#body-parser-middleware
-            ->add(new BodyParserMiddleware())
+    //         // Handle plugin/theme assets like CakePHP normally does.
+    //         ->add(new AssetMiddleware([
+    //             'cacheTime' => Configure::read('Asset.cacheTime'),
+    //         ]))
 
-            // add Authentication Middleware
-            //->add(new AuthenticationMiddleware($this))
-            //->add(new AuthenticationMiddleware($authentication))
+    //         // Add routing middleware.
+    //         // If you have a large number of routes connected, turning on routes
+    //         // caching in production could improve performance.
+    //         // See https://github.com/CakeDC/cakephp-cached-routing
+    //         ->add(new RoutingMiddleware($this))
 
-            // Cross Site Request Forgery (CSRF) Protection Middleware
-            // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
-            ->add(new CsrfProtectionMiddleware([
-                'httponly' => true,
-            ]));
+    //         // Parse various types of encoded request bodies so that they are
+    //         // available as array through $request->getData()
+    //         // https://book.cakephp.org/5/en/controllers/middleware.html#body-parser-middleware
+    //         ->add(new BodyParserMiddleware())
 
-        $middlewareQueue->add(new AuthenticationMiddleware($this));
+    //         // add Authentication Middleware
+    //         //->add(new AuthenticationMiddleware($this))
+    //         //->add(new AuthenticationMiddleware($authentication))
 
-        return $middlewareQueue;
-    }
+    //         // Cross Site Request Forgery (CSRF) Protection Middleware
+    //         // https://book.cakephp.org/5/en/security/csrf.html#cross-site-request-forgery-csrf-middleware
+    //         ->add(new CsrfProtectionMiddleware([
+    //             'httponly' => true,
+    //         ]));
+
+    //     $middlewareQueue->add(new AuthenticationMiddleware($this));
+
+    //     return $middlewareQueue;
+    // }
+
+   public function middleware(MiddlewareQueue $middlewareQueue): MiddlewareQueue
+{
+    $csrf = new CsrfProtectionMiddleware([
+        'httponly' => true,
+    ]);
+
+    // Skip CSRF check for all API routes (e.g. /paliwal/...)
+    $csrf->skipCheckCallback(function ($request) {
+        $path = $request->getPath();
+        return str_starts_with($path, '/paliwal');
+    });
+
+    $middlewareQueue
+        ->add(new ErrorHandlerMiddleware(Configure::read('Error'), $this))
+        ->add(new AssetMiddleware([
+            'cacheTime' => Configure::read('Asset.cacheTime'),
+        ]))
+        ->add(new RoutingMiddleware($this))
+        ->add(new BodyParserMiddleware())   // important: before CSRF
+        // ->add($csrf)
+         ->add(function ($request, $handler) {
+            // Handle the request
+            $response = $handler->handle($request);
+
+            // Add CORS headers
+            return $response
+                ->withHeader('Access-Control-Allow-Origin', '*')
+                ->withHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+                ->withHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+        })
+        ->add(new AuthenticationMiddleware($this));
+
+    return $middlewareQueue;
+}
+
 
     /**
      * Register application container services.
@@ -138,10 +174,10 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         // Define where users should be redirected to when they are not authenticated
         $service->setConfig([
             'unauthenticatedRedirect' => [
-                    'prefix' => false,
-                    'plugin' => false,
-                    'controller' => 'Users',
-                    'action' => 'login',
+                'prefix' => false,
+                'plugin' => false,
+                'controller' => 'Users',
+                'action' => 'login',
             ],
             'queryParam' => 'redirect',
         ]);

@@ -23,7 +23,7 @@ $session = $this->getRequest()->getSession();
   </nav>
 </div>
 
-<section class="section">
+<section id="contact" class="contact section">
   <div class="container" data-aos="fade-up" data-aos-delay="100">
 
     <div class="row d-flex justify-content-center text-center">
@@ -39,151 +39,371 @@ $session = $this->getRequest()->getSession();
     <div class="row d-flex justify-content-center">
       <div class="col-lg-10">
 
-        <div class="card shadow-sm">
-          <div class="card-header">Scholarship Details</div>
-          <div class="card-body">
-            <?= $this->Form->create($scholarship, ['type' => 'file', 'id' => 'schForm', 'novalidate' => 'novalidate']) ?>
-              <div class="row g-3">
-                <div class="col-md-4">
-                  <?= $this->Form->control('unique_id', ['label' => 'Unique ID', 'class' => 'form-control', 'readonly' => true]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('email', ['label' => 'Email', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('mobile', ['label' => 'Mobile', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-6">
-                  <?= $this->Form->control('student_name', ['label' => 'Student Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-6">
-                  <?= $this->Form->control('student_address', ['label' => 'Student Address', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('city', ['label' => 'City', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('date_of_birth', ['label' => 'Date of Birth', 'type' => 'date', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('age', ['label' => 'Age', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('gender', ['label' => 'Gender', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('blood_group', ['label' => 'Blood Group', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('parents_name', ['label' => "Parent's Name", 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-6">
-                  <?= $this->Form->control('parents_address', ['label' => "Parent's Address", 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-3">
-                  <?= $this->Form->control('upjati', ['label' => 'Upjati', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-3">
-                  <?= $this->Form->control('gotra', ['label' => 'Gotra', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('marwad_gaon', ['label' => 'Native Place (Rajasthan)', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('annual_income', ['label' => 'Annual Income', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('income_source', ['label' => 'Occupation (Parent)', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('other_family_members_income', ['label' => 'Other Family Members Income', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('last_exam_details', ['label' => 'Last Exam Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('last_exam_marks_percentage', ['label' => 'Last Exam Marks (%/CGPA)', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('present_school_standard', ['label' => 'Current Class/Course', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('present_school_college_name', ['label' => 'Current School/College Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('preset_board_university_name', ['label' => 'Board / University Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-12">
-                  <?= $this->Form->control('preset_school_college_address', ['label' => 'School/College Address', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('bank_account_name', ['label' => 'Bank Account Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('bank_name', ['label' => 'Bank Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('bank_branch_address', ['label' => 'Branch Name & Address', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-4">
-                  <?= $this->Form->control('bank_account_number', ['label' => 'Account Number', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('bank_ifsc_code', ['label' => 'IFSC Code', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-4">
-                  <?= $this->Form->control('school_college_principle_name', ['label' => 'Principal Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-6">
-                  <?= $this->Form->control('recommend_1_name', ['label' => 'Recommender 1 Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-6">
-                  <?= $this->Form->control('recommend_1_address', ['label' => 'Recommender 1 Address', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-6">
-                  <?= $this->Form->control('recommend_2_name', ['label' => 'Recommender 2 Name', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-                <div class="col-md-6">
-                  <?= $this->Form->control('recommend_2_address', ['label' => 'Recommender 2 Address', 'class' => 'form-control', 'disabled' => empty($canEdit)]) ?>
-                </div>
-
-                <div class="col-md-3">
-                  <?= $this->Form->control('status', ['label' => 'Status', 'type' => 'select', 'options' => $statusOptions ?? [], 'empty' => false, 'class' => 'form-select', 'disabled' => empty($canEdit)]) ?>
+        <div class="form-wrapper bg-white p-4 shadow rounded" data-aos="fade-up" data-aos-delay="400">
+          <h5 class="mb-4 text-center">Scholarship Details</h5>
+          
+          <?= $this->Form->create($scholarship, ['type' => 'file', 'id' => 'schForm', 'class' => 'needs-validation', 'novalidate' => 'novalidate']) ?>
+            <!-- Row 1: Unique ID, Email, Mobile -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                    <?= $this->Form->input('unique_id', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Unique ID', 'readonly' => true, 'data-bs-toggle' => 'tooltip', 'title' => 'Unique ID']) ?>
+                  </div>
                 </div>
               </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                    <?= $this->Form->input('email', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Email', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Email']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                    <?= $this->Form->input('mobile', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Mobile', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Mobile']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-              <div class="mt-3">
-                <label class="form-label">Upload New Documents</label>
+            <!-- Row 2: Student Name, Address -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <?= $this->Form->input('student_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Student Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Student Name']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-house"></i></span>
+                    <?= $this->Form->input('student_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Student Address', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Student Address']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: City, DOB, Age -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <?= $this->Form->input('city', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'City', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'City']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    <?= $this->Form->input('date_of_birth', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'type' => 'text', 'class' => 'form-control', 'placeholder' => 'Date of Birth', 'id' => 'dob_date', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Date of Birth']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-123"></i></span>
+                    <?= $this->Form->input('age', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Age', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Age']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4: Gender, Blood Group, Parents Name -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-gender-ambiguous"></i></span>
+                    <?= $this->Form->input('gender', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Gender', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Gender']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-droplet"></i></span>
+                    <?= $this->Form->input('blood_group', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Blood Group', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Blood Group']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-people"></i></span>
+                    <?= $this->Form->input('parents_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => "Parent's Name", 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => "Parent's Name"]) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5: Parents Address, Upjati, Gotra -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-house"></i></span>
+                    <?= $this->Form->input('parents_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => "Parent's Address", 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => "Parent's Address"]) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                    <?= $this->Form->input('upjati', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Upjati', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Upjati']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                    <?= $this->Form->input('gotra', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Gotra', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Gotra']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 6: Marwad Gaon, Annual Income, Income Source -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo"></i></span>
+                    <?= $this->Form->input('marwad_gaon', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Native Place (Rajasthan)', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Native Place']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <?= $this->Form->input('annual_income', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Annual Income', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Annual Income']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-briefcase"></i></span>
+                    <?= $this->Form->input('income_source', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Occupation (Parent)', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Occupation']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 7: Other Income, Last Exam, Marks -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                    <?= $this->Form->input('other_family_members_income', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Other Family Members Income', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Other Income']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-book"></i></span>
+                    <?= $this->Form->input('last_exam_details', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Last Exam Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Last Exam']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-percent"></i></span>
+                    <?= $this->Form->input('last_exam_marks_percentage', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Marks (%/CGPA)', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Marks']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 8: Class/Course, College Name, Board -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-bookmark"></i></span>
+                    <?= $this->Form->input('present_school_standard', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Current Class/Course', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Current Class']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-building"></i></span>
+                    <?= $this->Form->input('present_school_college_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'School/College Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'School/College']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-mortarboard"></i></span>
+                    <?= $this->Form->input('preset_board_university_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Board/University', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Board/University']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 9: School/College Address -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt-fill"></i></span>
+                    <?= $this->Form->input('preset_school_college_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'School/College Address', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'School Address']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 10: Bank Details -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                    <?= $this->Form->input('bank_account_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Bank Account Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Account Name']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-bank"></i></span>
+                    <?= $this->Form->input('bank_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Bank Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Bank Name']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <?= $this->Form->input('bank_branch_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Branch Name & Address', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Branch']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 11: Account Number, IFSC, Principal -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                    <?= $this->Form->input('bank_account_number', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Account Number', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Account Number']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-bank2"></i></span>
+                    <?= $this->Form->input('bank_ifsc_code', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'IFSC Code', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'IFSC Code']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+                    <?= $this->Form->input('school_college_principle_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Principal Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Principal Name']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 12: Recommender 1 -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-check"></i></span>
+                    <?= $this->Form->input('recommend_1_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Recommender 1 Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Recommender 1']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <?= $this->Form->input('recommend_1_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Recommender 1 Address', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Recommender 1 Address']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 13: Recommender 2 -->
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-check"></i></span>
+                    <?= $this->Form->input('recommend_2_name', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Recommender 2 Name', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Recommender 2']) ?>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                    <?= $this->Form->input('recommend_2_address', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'class' => 'form-control', 'placeholder' => 'Recommender 2 Address', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Recommender 2 Address']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 14: Status -->
+            <div class="row">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+                    <?= $this->Form->input('status', ['templates' => ['inputContainer' => '{{content}}'], 'label' => false, 'type' => 'select', 'options' => $statusOptions ?? [], 'empty' => false, 'class' => 'form-select', 'disabled' => empty($canEdit), 'data-bs-toggle' => 'tooltip', 'title' => 'Status']) ?>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Documents -->
+            <div class="mb-3">
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-file-earmark-arrow-up"></i></span>
                 <?php if (!empty($canEdit)): ?>
                   <input type="file" name="new_documents[]" class="form-control" multiple>
-                  <div class="form-text">You can select multiple files.</div>
                 <?php else: ?>
                   <input type="file" class="form-control" disabled>
                 <?php endif; ?>
               </div>
+              <div class="form-text">You can select multiple files to upload.</div>
+            </div>
 
-              <div class="mt-3">
+            <!-- Submit Button -->
+            <div class="mb-3">
+              <div class="text-center">
                 <?php if (!empty($canEdit)): ?>
-                  <?= $this->Form->button('Save', ['class' => 'btn btn-success']) ?>
+                  <?= $this->Form->button(__('Submit'), ['class' => 'btn btn-login btn-danger btn-float']) ?>
                 <?php else: ?>
-                  <button class="btn btn-success" disabled>Save</button>
+                  <button class="btn btn-danger btn-float" disabled>Submit</button>
                 <?php endif; ?>
               </div>
+            </div>
 
-            <?= $this->Form->end() ?>
-          </div>
+          <?= $this->Form->end() ?>
         </div>
 
         <div class="card shadow-sm mt-4">
@@ -281,3 +501,82 @@ $session = $this->getRequest()->getSession();
     </div>
   </div>
 </section>
+
+<!-- SweetAlert2 START -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- SweetAlert2 END -->
+<!-- Datepicker START -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<!-- Datepicker END -->
+
+<script type="text/javascript">
+
+  flatpickr("#dob_date", {
+    dateFormat: "d-m-Y", // Example format: 20-05-2025
+  }); 
+   
+  (() => {
+    'use strict';    
+
+    const schForm = document.querySelectorAll('#schForm');
+    Array.from(schForm).forEach(form => {
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          // Bootstrap validation class
+          form.classList.add('was-validated');
+
+          // Find the first invalid field
+          const firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) {
+            // Scroll to the first invalid element smoothly
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Optional: highlight the field (visually if needed)
+            firstInvalid.focus({ preventScroll: true }); // focus but don't scroll again
+          }
+
+          // Show SweetAlert
+          Swal.fire({
+            icon: 'error',
+            title: 'Enter all required fields.',
+            text: 'To submit a form make sure all necessary fields are filled.',
+            confirmButtonText: 'OK',
+            customClass: {
+              confirmButton: 'btn btn-primary'
+            },
+            buttonsStyling: false
+          });
+          
+        }else{          
+
+          Swal.fire({
+            title: 'Are you Sure ?',
+            text: 'You want to submit this form details?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes!',
+            cancelButtonText: 'Cancel',
+            customClass: {
+              confirmButton: 'btn btn-success me-2',
+              cancelButton: 'btn btn-secondary'
+            },
+            buttonsStyling: false
+          }).then((result) => {
+            if (result.isConfirmed) {              
+              form.submit();
+            }
+          });
+        }
+
+        form.classList.add('was-validated');
+      }, false);
+    });
+
+  })();
+
+</script>
