@@ -177,14 +177,18 @@ class PagesController extends AppController
 		$grouped = [];
 		foreach ($query as $row) {
 			$grouped[$row->karyakarini]['members'][] = $row;
-			// Date range निकालना
-			if (!isset($grouped[$row->karyakarini]['min_date']) || $row->from_date < $grouped[$row->karyakarini]['min_date']) {
-				$grouped[$row->karyakarini]['min_date'] = $row->from_date;
+
+			$fromDate = $row->created_at; // Already Cake\I18n\FrozenTime
+			$toDate = $row->valid_till; // Already Cake\I18n\FrozenTime or Date
+
+			if (!isset($grouped[$row->karyakarini]['min_date']) || ($fromDate && $fromDate < $grouped[$row->karyakarini]['min_date'])) {
+				$grouped[$row->karyakarini]['min_date'] = $fromDate;
 			}
-			if (!isset($grouped[$row->karyakarini]['max_date']) || $row->to_date > $grouped[$row->karyakarini]['max_date']) {
-				$grouped[$row->karyakarini]['max_date'] = $row->to_date;
+			if (!isset($grouped[$row->karyakarini]['max_date']) || ($toDate && $toDate > $grouped[$row->karyakarini]['max_date'])) {
+				$grouped[$row->karyakarini]['max_date'] = $toDate;
 			}
 		}
+
 
 		$this->set(compact('grouped'));
 

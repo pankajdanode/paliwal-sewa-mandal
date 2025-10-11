@@ -48,28 +48,52 @@
         </div>
 
         <!-- Buttons -->
+        <!-- Buttons -->
         <div class="flex justify-end gap-2">
             <a href="/admin/users/savidhan" class="px-4 py-2 bg-gray-500 text-white rounded">रद्द करें</a>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">सहेजें</button>
+            <button type="submit" id="saveBtn"
+                style="position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: #2563eb; color: white; border-radius: 6px; cursor: pointer;">
+                <span id="btnText">सहेजें</span>
+                <i class="fa-solid fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
+            </button>
         </div>
+
     </form>
 </div>
 
 <script>
     document.getElementById("addForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        const saveBtn = document.getElementById('saveBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+
+        // Show loader, hide text, disable button
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline-block';
+        saveBtn.style.pointerEvents = 'none';
+        saveBtn.style.opacity = '0.7';
+
         let formData = new FormData(this);
 
         fetch("/admin/savidhan/add.json", { method: "POST", body: formData })
             .then(res => res.json())
             .then(res => {
-                Swal.fire("सफलता", res.message, "success").then(() => {
+                Swal.fire("सफलता",'सफलतापूर्वक बचाया', "success").then(() => {
                     window.location.href = "/admin/users/savidhan";
                 });
             })
             .catch(err => {
                 Swal.fire("त्रुटि", "कुछ गलत हो गया!", "error");
                 console.error(err);
+            })
+            .finally(() => {
+                // Hide loader, show text, enable button
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                saveBtn.style.pointerEvents = 'auto';
+                saveBtn.style.opacity = '1';
             });
     });
+
 </script>

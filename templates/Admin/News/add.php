@@ -11,7 +11,8 @@
 
     <form id="addForm" enctype="multipart/form-data">
         <label class="block text-gray-700 font-medium mb-2">शीर्षक*</label>
-        <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-300 mb-4">
+        <div
+            class="flex items-center border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-300 mb-4">
             <span class="px-3 py-2 text-blue-500 border-r border-gray-300 bg-gray-50">
                 <i class="fa-solid fa-heading"></i>
             </span>
@@ -24,41 +25,50 @@
 
         <div class="flex justify-end gap-2">
             <a href="/admin/users/news" class="px-4 py-2 bg-gray-500 text-white rounded">रद्द करें</a>
-            <button type="submit" id="saveBtn" class="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2">
-                <span>सहेजें</span>
-                <!-- <i class="fa fa-spinner fa-spin hidden" id="loadingIcon"></i> -->
+            <button type="submit" id="saveBtn"
+                style="display: flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: #2563eb; color: white; border-radius: 6px; cursor: pointer;">
+                <span id="btnText">सहेजें</span>
+                <i class="fa-solid fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
             </button>
+
         </div>
     </form>
 </div>
 
 <script>
-document.getElementById("addForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    const saveBtn = document.getElementById("saveBtn");
-    // const loadingIcon = document.getElementById("loadingIcon");
+    document.getElementById("addForm").addEventListener("submit", function (e) {
+        e.preventDefault();
 
-    // Show loading spinner
-    // loadingIcon.classList.remove("hidden");
-    // saveBtn.disabled = true;
+        const saveBtn = document.getElementById("saveBtn");
+        const btnText = document.getElementById("btnText");
+        const btnLoader = document.getElementById("btnLoader");
 
-    let formData = new FormData(this);
+        // Show loader, hide text, disable button
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline-block';
+        saveBtn.style.pointerEvents = 'none';
+        saveBtn.style.opacity = '0.7';
 
-    fetch("/admin/news/add.json", { method: "POST", body: formData })
-        .then(res => res.json())
-        .then(res => {
-            Swal.fire("सफलता", res.message, "success").then(() => {
-                window.location.href = "/admin/users/news";
+        const formData = new FormData(this);
+
+        fetch("/admin/news/add.json", { method: "POST", body: formData })
+            .then(res => res.json())
+            .then(res => {
+                Swal.fire("सफलता", res.message, "success").then(() => {
+                    window.location.href = "/admin/users/news";
+                });
+            })
+            .catch(err => {
+                Swal.fire("त्रुटि", "कुछ गलत हो गया!", "error");
+                console.error(err);
+            })
+            .finally(() => {
+                // Hide loader, show text, enable button
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                saveBtn.style.pointerEvents = 'auto';
+                saveBtn.style.opacity = '1';
             });
-        })
-        .catch(err => {
-            Swal.fire("त्रुटि", "कुछ गलत हो गया!", "error");
-            console.error(err);
-        })
-        .finally(() => {
-            // Hide spinner and enable button
-            // loadingIcon.classList.add("hidden");
-            // saveBtn.disabled = false;
-        });
-});
+    });
+
 </script>

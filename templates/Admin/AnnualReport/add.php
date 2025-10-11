@@ -65,10 +65,12 @@
       <a href="/admin/users/annual_report" class="text-blue-600 hover:underline">
         <i class="fa-solid fa-arrow-left"></i> वापस जाएं
       </a>
-      <button type="submit"
-        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow flex items-center gap-1">
-        <i class="fa-solid fa-floppy-disk"></i> जतन करे
+      <button type="submit" id="saveBtn"
+        style="position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: #16a34a; color: white; border-radius: 8px; cursor: pointer;">
+        <span id="btnText"><i class="fa-solid fa-floppy-disk"></i> जतन करे</span>
+        <i class="fa-solid fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
       </button>
+
     </div>
   </form>
 </div>
@@ -81,19 +83,39 @@
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+
+      const btnText = document.getElementById('btnText');
+      const btnLoader = document.getElementById('btnLoader');
+      const saveBtn = document.getElementById('saveBtn');
+
+      // Show loader, hide text
+      btnText.style.display = 'none';
+      btnLoader.style.display = 'inline-block';
+      saveBtn.style.pointerEvents = 'none'; // disable button while saving
+
       const fd = new FormData(form);
 
-      const res = await fetch(apiUrl, { method: 'POST', body: fd });
-      const json = await res.json();
+      try {
+        const res = await fetch(apiUrl, { method: 'POST', body: fd });
+        const json = await res.json();
 
-      if (json.message === 'Saved') {
-        Swal.fire('✅ सफल!', 'अहवाल जोड़ा गया।', 'success').then(() => {
-          window.location.href = '/admin/users/annual_report';
-        });
-      } else {
-        Swal.fire('❌ Error', 'Failed to save.', 'error');
+        if (json.message === 'Saved') {
+          Swal.fire('✅ सफल!', 'अहवाल जोड़ा गया।', 'success').then(() => {
+            window.location.href = '/admin/users/annual_report';
+          });
+        } else {
+          Swal.fire('❌ Error', 'Failed to save.', 'error');
+        }
+      } catch (err) {
+        Swal.fire('❌ Error', 'Something went wrong!', 'error');
+      } finally {
+        // Hide loader, show text
+        btnText.style.display = 'inline';
+        btnLoader.style.display = 'none';
+        saveBtn.style.pointerEvents = 'auto';
       }
     });
+
 
     document.getElementById('reportFile').addEventListener('change', function () {
       const f = this.files[0];

@@ -67,10 +67,12 @@ $this->assign('title', 'Edit Annual Report');
         <!-- Submit Button -->
         <div class="flex justify-end pt-2">
             <button type="submit" id="updateBtn"
-                class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow flex items-center gap-2">
-                <i class="fa-solid fa-floppy-disk"></i> बदलाव करें
+                style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background-color: #16a34a; color: white; border-radius: 8px; cursor: pointer;">
+                <span id="btnText"><i class="fa-solid fa-floppy-disk"></i> बदलाव करें</span>
+                <i class="fa-solid fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
             </button>
         </div>
+
     </form>
 </div>
 
@@ -109,29 +111,42 @@ $this->assign('title', 'Edit Annual Report');
         // Submit update
         form.addEventListener('submit', async e => {
             e.preventDefault();
+
             const fd = new FormData(form);
             fd.append('_method', 'PUT');
 
-            updateBtn.disabled = true;
-            updateBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Updating...`;
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            const updateBtn = document.getElementById('updateBtn');
+
+            // Show loader, hide text, disable button
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline-block';
+            updateBtn.style.pointerEvents = 'none';
+            updateBtn.style.opacity = '0.7';
 
             try {
                 const res = await fetch(`/admin/annual-reports/${reportId}.json`, { method: 'POST', body: fd });
                 const json = await res.json();
-                updateBtn.disabled = false;
-                updateBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Update`;
+
                 if (json.message === 'Updated') {
-                    Swal.fire('✅ Success', 'Report updated successfully', 'success');
-                    localStorage.removeItem('id');
-                    window.location.href = 'admin/users/annual_report'; // redirect to list page
+                    Swal.fire('✅ सफलता', 'रिपोर्ट सफलतापूर्वक अपडेट की गई', 'success').then(() => {
+                        localStorage.removeItem('id');
+                        window.location.href = '/admin/users/annual_report';
+                    });
                 } else {
-                    Swal.fire('❌ Error', 'Failed to update report', 'error');
+                    Swal.fire('❌ Error', 'रिपोर्ट अपडेट करने में विफल', 'error');
                 }
             } catch (err) {
-                updateBtn.disabled = false;
-                updateBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Update`;
                 Swal.fire('❌ Error', 'Network error', 'error');
+            } finally {
+                // Hide loader, show text, enable button
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                updateBtn.style.pointerEvents = 'auto';
+                updateBtn.style.opacity = '1';
             }
         });
+
     });
 </script>

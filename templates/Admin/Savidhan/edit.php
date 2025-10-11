@@ -50,10 +50,12 @@
         </div>
 
         <!-- Buttons -->
-        <div class="flex justify-end gap-2">
-            <a href="/admin/users/savidhan" class="px-4 py-2 bg-gray-500 text-white rounded">रद्द करें</a>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">सहेजें</button>
-        </div>
+        <button type="submit" id="saveBtn"
+            style="position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: #2563eb; color: white; border-radius: 6px; cursor: pointer;">
+            <span id="btnText">सहेजें</span>
+            <i class="fa-solid fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
+        </button>
+
     </form>
 </div>
 
@@ -90,14 +92,20 @@
             e.preventDefault();
             const formData = new FormData(this);
 
-            const saveBtn = this.querySelector("button[type=submit]");
-            saveBtn.innerHTML = `<i class="fa fa-spinner fa-spin"></i> Saving...`;
-            saveBtn.disabled = true;
+            const saveBtn = document.getElementById('saveBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+
+            // Show loader, hide text, disable button
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline-block';
+            saveBtn.style.pointerEvents = 'none';
+            saveBtn.style.opacity = '0.7';
 
             fetch(`/admin/savidhan/edit/${id}.json`, { method: "POST", body: formData })
                 .then(res => res.json())
                 .then(res => {
-                    Swal.fire("सफलता", res.message, "success").then(() => {
+                    Swal.fire("सफलता", 'सफलतापूर्वक अपडेट किया गया', "success").then(() => {
                         localStorage.removeItem("id");
                         window.location.href = "/admin/users/savidhan";
                     });
@@ -107,9 +115,13 @@
                     console.error(err);
                 })
                 .finally(() => {
-                    saveBtn.innerHTML = "सहेजें";
-                    saveBtn.disabled = false;
+                    // Hide loader, show text, enable button
+                    btnText.style.display = 'inline';
+                    btnLoader.style.display = 'none';
+                    saveBtn.style.pointerEvents = 'auto';
+                    saveBtn.style.opacity = '1';
                 });
         });
+
     });
 </script>

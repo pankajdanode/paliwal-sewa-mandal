@@ -29,9 +29,10 @@
             <a href="/admin/users/news" class="px-4 py-2 bg-gray-500 text-white rounded">रद्द करें</a>
             <button type="submit" id="updateBtn"
                 class="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2">
-                <span>अपडेट करें</span>
-                <i class="fa fa-spinner fa-spin hidden" id="loadingIcon"></i>
+                <span id="btnText">अपडेट करें</span>
+                <i class="fa fa-spinner fa-spin" id="btnLoader" style="display: none;"></i>
             </button>
+
         </div>
     </form>
 </div>
@@ -51,12 +52,16 @@
     // Submit updated data
     document.getElementById('editForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const updateBtn = document.getElementById("updateBtn");
-        const loadingIcon = document.getElementById("loadingIcon");
 
-        // Show loader and disable button
-        loadingIcon.classList.remove("hidden");
-        updateBtn.disabled = true;
+        const updateBtn = document.getElementById("updateBtn");
+        const btnText = document.getElementById("btnText");
+        const btnLoader = document.getElementById("btnLoader");
+
+        // Show spinner, hide text, disable button
+        btnText.style.display = 'none';
+        btnLoader.style.display = 'inline-block';
+        updateBtn.style.pointerEvents = 'none';
+        updateBtn.style.opacity = '0.7';
 
         const formData = new FormData(this);
 
@@ -72,8 +77,12 @@
                 console.error(err);
             })
             .finally(() => {
-                loadingIcon.classList.add("hidden");
-                updateBtn.disabled = false;
+                // Hide spinner, show text, enable button
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                updateBtn.style.pointerEvents = 'auto';
+                updateBtn.style.opacity = '1';
             });
     });
+
 </script>

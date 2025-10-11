@@ -106,7 +106,7 @@
                 fetch(`/admin/news/${id}.json`, { method: "DELETE" })
                     .then(res => res.json())
                     .then(res => {
-                        Swal.fire("हटाया गया!", res.message, "success");
+                        Swal.fire("हटाया गया!", "सफलतापूर्वक मिटाया गया", "success");
                         loadNews();
                     })
                     .catch(() => Swal.fire("त्रुटि", "हटाने में विफल", "error"));

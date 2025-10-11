@@ -60,11 +60,32 @@ class KaryakariniController extends AppController
 
 
     // GET /admin/karyakarini/{id}.json
+    // public function view($id = null)
+    // {
+    //     $member = $this->Karyakarini->get($id);
+    //     $this->set(['member' => $member, '_serialize' => ['member']]);
+    // }
     public function view($id = null)
     {
-        $member = $this->Karyakarini->get($id);
-        $this->set(['member' => $member, '_serialize' => ['member']]);
+        $this->viewBuilder()->setOption('serialize', ['success', 'data', 'error', 'message']);
+
+        try {
+            $member = $this->Karyakarini->get($id);
+            $this->set([
+                'success' => true,
+                'data' => $member
+            ]);
+        } catch (\Exception $e) {
+            $this->response = $this->response->withStatus(404);
+            $this->set([
+                'success' => false,
+                'error' => 'Member not found or error fetching data',
+                'message' => $e->getMessage()
+            ]);
+        }
     }
+
+
 
     // PUT /admin/karyakarini/{id}.json
     // PUT /admin/karyakarini/{id}.json

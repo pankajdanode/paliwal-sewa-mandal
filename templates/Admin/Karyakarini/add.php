@@ -113,10 +113,12 @@
         <!-- Buttons -->
         <div class="flex justify-end gap-2 mt-4">
             <a href="/admin/users/karyakarini" class="px-4 py-2 bg-gray-500 text-white rounded">रद्द करें</a>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded flex items-center gap-2">
-                <span>सहेजें</span>
-                <i class="fa fa-spinner fa-spin hidden" id="loadingIcon"></i>
+            <button type="submit"
+                style="position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 16px; background-color: #2563eb; color: white; border-radius: 6px;">
+                <span id="btnText">सहेजें</span>
+                <i class="fa fa-spinner fa-spin" id="loadingIcon" style="display: none;"></i>
             </button>
+
         </div>
     </form>
 </div>
@@ -137,7 +139,11 @@
 
     form.addEventListener('submit', e => {
         e.preventDefault();
-        loadingIcon.classList.remove('hidden');
+
+        const btnText = document.getElementById('btnText');
+        loadingIcon.style.display = 'inline-block'; // Show spinner
+        btnText.style.display = 'none';             // Hide button text
+
         const formData = new FormData(form);
         fetch('/admin/karyakarini.json', { method: 'POST', body: formData })
             .then(res => res.json())
@@ -150,6 +156,10 @@
                 }
             })
             .catch(() => Swal.fire('त्रुटि', 'कुछ गलत हो गया!', 'error'))
-            .finally(() => loadingIcon.classList.add('hidden'));
+            .finally(() => {
+                loadingIcon.style.display = 'none';   // Hide spinner
+                btnText.style.display = 'inline';     // Show button text again
+            });
     });
+
 </script>
