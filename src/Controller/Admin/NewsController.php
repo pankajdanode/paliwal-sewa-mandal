@@ -96,18 +96,30 @@ class NewsController extends AppController
     }
 
     // DELETE /admin/news/1.json
+    // DELETE /admin/news/1.json
     public function delete($id = null)
     {
-        $entity = $this->News->get($id);
-        $message = "Deleted";
+        $this->request->allowMethod(['delete']);
 
-        if (!$this->News->delete($entity)) {
-            $message = "Error deleting";
+        $entity = $this->News->get($id);
+
+        // ✅ Delete associated image file if exists
+        if (!empty($entity->image_url)) {
+            $filePath = WWW_ROOT . ltrim($entity->image_url, '/');
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
         }
+
+        // ✅ Delete the record from database
+        $message = $this->News->delete($entity)
+            ? "Deleted successfully"
+            : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
 
     // GET /admin/news/view/1.json
     public function view($id = null)

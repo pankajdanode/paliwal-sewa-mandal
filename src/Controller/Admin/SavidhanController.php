@@ -95,24 +95,36 @@ class SavidhanController extends AppController
     }
 
     // DELETE /admin/savidhan/delete/1.json
+    // DELETE /admin/savidhan/delete/1.json
     public function delete($id = null)
     {
         $this->request->allowMethod(['delete']);
         $entity = $this->Savidhan->get($id);
 
-        $message = $this->Savidhan->delete($entity) ? "Deleted successfully" : "Error deleting";
+        // ✅ Delete associated file if exists
+        if (!empty($entity->file_url)) {
+            $filePath = WWW_ROOT . ltrim($entity->file_url, '/');
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        // ✅ Delete record from database
+        $message = $this->Savidhan->delete($entity)
+            ? "Deleted successfully"
+            : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
 
- public function savidhanadd()
-{
-    // disable JSON view for this action
-    $this->viewBuilder()->setClassName('View');
-    $this->viewBuilder()->setTemplatePath('Admin/Savidhan');
-    $this->render('add');
-}
+    public function savidhanadd()
+    {
+        // disable JSON view for this action
+        $this->viewBuilder()->setClassName('View');
+        $this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+        $this->render('add');
+    }
 
 
 }

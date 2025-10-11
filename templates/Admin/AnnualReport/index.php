@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     });
                     const json = await res.json();
                     hideLoader();
-                    if (json.message === 'Deleted') {
+                    if (json.message === 'Deleted Successfully') {
                         Swal.fire('हटा दिया गया!', 'रिपोर्ट हटा दी गई है।', 'success');
                         loadReports();
                     } else {

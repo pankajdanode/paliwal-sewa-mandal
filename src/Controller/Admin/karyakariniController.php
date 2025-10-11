@@ -136,11 +136,24 @@ class KaryakariniController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['delete']);
+
         $entity = $this->Karyakarini->get($id);
 
-        $message = $this->Karyakarini->delete($entity) ? "Deleted successfully" : "Error deleting";
+        // ✅ Delete associated image file if exists
+        if (!empty($entity->image_url)) {
+            $filePath = WWW_ROOT . ltrim($entity->image_url, '/');
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        // ✅ Delete record from database
+        $message = $this->Karyakarini->delete($entity)
+            ? "Deleted successfully"
+            : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
 }
