@@ -12,11 +12,11 @@ class SavidhanController extends AppController
     }
 
     public function manage()
-{
-    $data = $this->Savidhan->find()->order(['id' => 'DESC'])->toArray();
-    $this->set(compact('data'));
-    $this->viewBuilder()->setOption('serialize', ['data']);
-}
+    {
+        $data = $this->Savidhan->find()->order(['id' => 'DESC'])->toArray();
+        $this->set(compact('data'));
+        $this->viewBuilder()->setOption('serialize', ['data']);
+    }
 
 
     // GET /admin/savidhan.json
@@ -27,13 +27,13 @@ class SavidhanController extends AppController
         $this->viewBuilder()->setOption('serialize', ['data']);
     }
 
-   // GET /admin/savidhan/view/13.json
-public function view($id = null)
-{
-    $savidhan = $this->Savidhan->get($id); // fetch by primary key
-    $this->set(compact('savidhan'));
-    $this->viewBuilder()->setOption('serialize', ['savidhan']);
-}
+    // GET /admin/savidhan/view/13.json
+    public function view($id = null)
+    {
+        $savidhan = $this->Savidhan->get($id); // fetch by primary key
+        $this->set(compact('savidhan'));
+        $this->viewBuilder()->setOption('serialize', ['savidhan']);
+    }
 
 
     // POST /admin/savidhan/add.json
@@ -95,14 +95,36 @@ public function view($id = null)
     }
 
     // DELETE /admin/savidhan/delete/1.json
+    // DELETE /admin/savidhan/delete/1.json
     public function delete($id = null)
     {
         $this->request->allowMethod(['delete']);
         $entity = $this->Savidhan->get($id);
 
-        $message = $this->Savidhan->delete($entity) ? "Deleted successfully" : "Error deleting";
+        // ✅ Delete associated file if exists
+        if (!empty($entity->file_url)) {
+            $filePath = WWW_ROOT . ltrim($entity->file_url, '/');
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        // ✅ Delete record from database
+        $message = $this->Savidhan->delete($entity)
+            ? "Deleted successfully"
+            : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
+    public function savidhanadd()
+    {
+        // disable JSON view for this action
+        $this->viewBuilder()->setClassName('View');
+        $this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+        $this->render('add');
+    }
+
+
 }

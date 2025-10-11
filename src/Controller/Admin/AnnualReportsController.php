@@ -139,13 +139,42 @@ class AnnualReportsController extends AppController
     }
 
     // DELETE /admin/annual-reports/{id}.json
+    // DELETE /admin/annual-reports/{id}.json
     public function delete($id = null)
     {
         $this->request->allowMethod(['delete', 'post']);
+
         $report = $this->AnnualReports->get($id);
+
+        // Get file path before deleting the record
+        if (!empty($report->file_url)) {
+            $filePath = WWW_ROOT . ltrim($report->file_url, '/');
+
+            // Delete file if exists
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        // Delete the record from database
         $success = (bool) $this->AnnualReports->delete($report);
-        $message = $success ? 'Deleted' : 'Error';
+        $message = $success ? 'Deleted Successfully' : 'Error deleting record';
+
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
+    // Show Add Report Page
+// src/Controller/Admin/AnnualReportsController.php
+
+    public function addPage()
+    {
+
+        // Use View for HTML page rendering
+        $this->viewBuilder()->setClassName('View');
+
+        // Render the template at: templates/Admin/AnnualReport/add.php
+        return $this->render('/Admin/AnnualReport/add');
+    }
+
 }

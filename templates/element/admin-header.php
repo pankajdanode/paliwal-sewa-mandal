@@ -1,16 +1,19 @@
 <?php 
 use Cake\Core\Configure;
+
+$menu = $menu ?? '';       // ✅ Prevent undefined variable warning
+$submenu = $submenu ?? ''; // ✅ Prevent undefined variable warning
+
 $session = $this->getRequest()->getSession();
 $this->Identity->isLoggedIn();
-$userID = $this->Identity->get('id'); //echo $userID;
-$isAdmin = $this->Identity->get('is_admin'); //echo $isAdmin;
+$userID = $this->Identity->get('id');
+$isAdmin = $this->Identity->get('is_admin');
 
-$submenu = '';
 if($this->getRequest()->getParam('submenu')){
     $submenu = $this->getRequest()->getParam('submenu');
 }
-
 ?>
+
 
 <style type="text/css">
  

@@ -60,11 +60,32 @@ class KaryakariniController extends AppController
 
 
     // GET /admin/karyakarini/{id}.json
+    // public function view($id = null)
+    // {
+    //     $member = $this->Karyakarini->get($id);
+    //     $this->set(['member' => $member, '_serialize' => ['member']]);
+    // }
     public function view($id = null)
     {
-        $member = $this->Karyakarini->get($id);
-        $this->set(['member' => $member, '_serialize' => ['member']]);
+        $this->viewBuilder()->setOption('serialize', ['success', 'data', 'error', 'message']);
+
+        try {
+            $member = $this->Karyakarini->get($id);
+            $this->set([
+                'success' => true,
+                'data' => $member
+            ]);
+        } catch (\Exception $e) {
+            $this->response = $this->response->withStatus(404);
+            $this->set([
+                'success' => false,
+                'error' => 'Member not found or error fetching data',
+                'message' => $e->getMessage()
+            ]);
+        }
     }
+
+
 
     // PUT /admin/karyakarini/{id}.json
     // PUT /admin/karyakarini/{id}.json
@@ -101,24 +122,26 @@ class KaryakariniController extends AppController
     //     }
 
     // }
-      public function edit($id = null)
+    public function edit($id = null)
     {
         $entity = $this->Karyakarini->get($id);
         $data = $this->request->getData();
 
-        // Handle file upload
-        if (!empty($data['file']) && $data['file']->getError() === UPLOAD_ERR_OK) {
-            $uploadPath = WWW_ROOT . 'uploads' . DS . 'savidhan' . DS;
+        if (!empty($data['image']) && $data['image']->getError() === UPLOAD_ERR_OK) {
+            $uploadPath = WWW_ROOT . 'uploads' . DS . 'karyakarini' . DS;
 
             if (!is_dir($uploadPath)) {
                 mkdir($uploadPath, 0755, true);
             }
 
-            $filename = time() . "_" . $data['file']->getClientFilename();
-            $data['file']->moveTo($uploadPath . $filename);
+            $filename = time() . "_" . $data['image']->getClientFilename();
+            $data['image']->moveTo($uploadPath . $filename);
 
-            $data['file_url'] = '/uploads/savidhan/' . $filename;
+            $data['image_url'] = '/uploads/karyakarini/' . $filename;
+        } else {
+            unset($data['image']);
         }
+
 
         $entity = $this->Karyakarini->patchEntity($entity, $data);
 
@@ -134,11 +157,24 @@ class KaryakariniController extends AppController
     public function delete($id = null)
     {
         $this->request->allowMethod(['delete']);
+
         $entity = $this->Karyakarini->get($id);
 
-        $message = $this->Karyakarini->delete($entity) ? "Deleted successfully" : "Error deleting";
+        // ✅ Delete associated image file if exists
+        if (!empty($entity->image_url)) {
+            $filePath = WWW_ROOT . ltrim($entity->image_url, '/');
+            if (file_exists($filePath)) {
+                @unlink($filePath);
+            }
+        }
+
+        // ✅ Delete record from database
+        $message = $this->Karyakarini->delete($entity)
+            ? "Deleted successfully"
+            : "Error deleting";
 
         $this->set(compact('message'));
         $this->viewBuilder()->setOption('serialize', ['message']);
     }
+
 }

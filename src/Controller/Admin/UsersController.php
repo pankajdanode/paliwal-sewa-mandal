@@ -154,13 +154,13 @@ class UsersController extends AppController
 	// }
 
 	public function karyakarini()
-{
-    $this->set('menu', 'karyakarini');
+	{
+		$this->set('menu', 'karyakarini');
 
-    $this->viewBuilder()
-        ->setTemplatePath('Admin/Karyakarini')
-        ->setTemplate('index');
-}
+		$this->viewBuilder()
+			->setTemplatePath('Admin/Karyakarini')
+			->setTemplate('index');
+	}
 
 
 
@@ -195,6 +195,64 @@ class UsersController extends AppController
 			->setTemplate('index');
 	}
 
+	public function annualReportAdd()
+	{
+		$this->viewBuilder()->setTemplatePath('Admin/AnnualReport');
+		$this->render('add');
+	}
+
+	public function annualReportEdit()
+	{
+		$this->viewBuilder()->setTemplatePath('Admin/AnnualReport');
+		$this->render('edit');
+	}
+
+	public function savidhanadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+		$this->render('add');
+	}
+
+	public function savidhanedit()
+	{
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Savidhan');
+		$this->render('edit');
+	}
+
+	public function newsadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('add');
+	}
+
+	public function newsedit()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('edit');
+	}
+
+	public function karyakariniadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Karyakarini');
+		$this->render('add');
+	}
+
+	public function karyakariniedit()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/Karyakarini');
+		$this->render('edit');
+	}
 
 }
 

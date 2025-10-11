@@ -39,10 +39,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
           <?php
           $i = 1;
           foreach ($grouped as $karyakariniId => $data):
-            $title = $i . " कार्यकारिणी - " .
-              date('d.m.Y', strtotime($data['min_date'])) .
-              " से " .
-              date('d.m.Y', strtotime($data['max_date'])) . " तक";
+            $minDate = $data['min_date'] ? $data['min_date']->format('d.m.Y') : 'N/A';
+            $maxDate = $data['max_date'] ? $data['max_date']->format('d.m.Y') : 'N/A';
+
+            $title = $i . " कार्यकारिणी - " . $minDate . " से " . $maxDate . " तक";
+
             ?>
             <div class="faq-item <?= $i === 1 ? 'faq-active' : '' ?>">
               <div class="faq-header">
@@ -80,6 +81,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
 </section>
 
 
+<script>
+  // Pass PHP array to JS
+  const groupedData = <?= json_encode($grouped, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>;
+  console.log('Grouped Data:', groupedData);
+</script>
 
 <!-- Parichay START -->
 <?php echo $this->element('parichay'); ?>
