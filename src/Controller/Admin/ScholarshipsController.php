@@ -141,6 +141,12 @@ class ScholarshipsController extends AppController
             $toSaveDocs = [];
             foreach ($newDocs as $file) {
                 if (!$file || $file->getError()) { continue; }
+                // Enforce 2 MB per-file size limit
+                $size = (int)($file->getSize() ?? 0);
+                if ($size > (2 * 1024 * 1024)) {
+                    $this->Message('File "' . h($file->getClientFilename()) . '" exceeds the 2 MB limit and was skipped.', 0);
+                    continue;
+                }
                 $originalName = $file->getClientFilename();
                 $safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
                 $timestamp = (string)round(microtime(true) * 1000000);
@@ -250,11 +256,11 @@ class ScholarshipsController extends AppController
         return $this->redirect(['action' => 'edit', $scholarshipId]);
     }
 
-    public function viewDocument($docId)
+    public function viewDocument($id)
     {
         $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
         try {
-            $doc = $ScholarshipDocuments->get((int)$docId);
+            $doc = $ScholarshipDocuments->get((int)$id);
         } catch (RecordNotFoundException $e) {
             $this->Message('Document not found.', 0);
             $fallback = ['prefix' => 'Admin', 'controller' => 'Scholarships', 'action' => 'index'];

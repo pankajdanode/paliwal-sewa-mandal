@@ -384,12 +384,12 @@ $session = $this->getRequest()->getSession();
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-file-earmark-arrow-up"></i></span>
                 <?php if (!empty($canEdit)): ?>
-                  <input type="file" name="new_documents[]" class="form-control" multiple>
+                  <input type="file" name="new_documents[]" id="new_documents" class="form-control" multiple>
                 <?php else: ?>
                   <input type="file" class="form-control" disabled>
                 <?php endif; ?>
               </div>
-              <div class="form-text">You can select multiple files to upload.</div>
+              <div class="form-text">You can select multiple files to upload. Max 2 MB per file.</div>
             </div>
 
             <!-- Submit Button -->
@@ -432,7 +432,7 @@ $session = $this->getRequest()->getSession();
                 </li>
               <?php endforeach; endif; ?>
             </ul>
-            <div class="form-text mt-2">Map each uploaded document to its correct category using the Edit control in the table below.</div>
+            <div class="form-text mt-2">Below is the list of required document categories. Ensure you upload the relevant documents.</div>
           </div>
         </div>
 
@@ -440,14 +440,13 @@ $session = $this->getRequest()->getSession();
           <div class="card-header">Documents</div>
           <div class="card-body">
             <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle">
+                <table class="table table-bordered table-striped align-middle">
                 <thead>
                   <tr>
                     <th>#</th>
                     <th>Original File Name</th>
-                    <th>Title/Category</th>
                     <th>Type</th>
-                    <th>Size</th>
+                    <th>Size (MB)</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -456,25 +455,10 @@ $session = $this->getRequest()->getSession();
                     <tr>
                       <td><?= $i ?></td>
                       <td><?= h($doc->original_file_name ?? $doc->file_name) ?></td>
-                      <td>
-                        <?php if (!empty($canEdit)): ?>
-                          <?= $this->Form->create(null, ['url' => ['action' => 'updateDocument', (int)$scholarship->id, (int)$doc->id], 'class' => 'd-flex gap-2 align-items-center']) ?>
-                            <select name="file_title" class="form-select form-select-sm" style="max-width: 340px;">
-                              <option value="">— Select Document Type —</option>
-                              <?php foreach (($docCategories ?? []) as $cat): ?>
-                                <option value="<?= h($cat) ?>" <?= ($doc->file_title === $cat) ? 'selected' : '' ?>><?= h($cat) ?></option>
-                              <?php endforeach; ?>
-                            </select>
-                            <button type="submit" class="btn btn-sm btn-primary"><i class="bi bi-pencil"></i> Edit</button>
-                          <?= $this->Form->end() ?>
-                        <?php else: ?>
-                          <?= h($doc->file_title ?? '') ?>
-                        <?php endif; ?>
-                      </td>
                       <td><?= h($doc->file_type ?? '') ?></td>
-                      <td><?= h($doc->file_size ?? '') ?></td>
+                      <td><?= number_format(((float)($doc->file_size ?? 0)) / (1024*1024), 2) ?> MB</td>
                       <td>
-                        <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-box-arrow-up-right"></i> View', ['action' => 'viewDocument', (int)$doc->id], ['class' => 'btn btn-sm btn-info', 'target' => '_blank'])) ?>
+                        <?= $this->Html->link('<i class="bi bi-box-arrow-up-right"></i> View', '/admin/scholarships/view-document/' . (int)$doc->id, ['escape' => false, 'class' => 'btn btn-sm btn-info', 'target' => '_blank']) ?>
                         <?php if (!empty($canEdit)): ?>
                           <?= $this->Form->postLink('<i class="bi bi-trash"></i> Delete', ['action' => 'deleteDocument', (int)$scholarship->id, (int)$doc->id], [
                             'class' => 'btn btn-sm btn-danger',
@@ -487,7 +471,7 @@ $session = $this->getRequest()->getSession();
                       </td>
                     </tr>
                   <?php endforeach; else: ?>
-                    <tr><td colspan="6" class="text-center">No documents uploaded.</td></tr>
+                    <tr><td colspan="5" class="text-center">No documents uploaded.</td></tr>
                   <?php endif; ?>
                 </tbody>
               </table>
@@ -519,6 +503,35 @@ $session = $this->getRequest()->getSession();
    
   (() => {
     'use strict';    
+
+    // 2 MB per-file size validation for uploads
+    const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
+    const fileInputEl = document.getElementById('new_documents');
+    const validateFiles = (input) => {
+      const tooBig = [];
+      if (input && input.files) {
+        for (const f of input.files) {
+          if (f.size > MAX_FILE_SIZE) tooBig.push(f.name);
+        }
+      }
+      return tooBig;
+    };
+    if (fileInputEl) {
+      fileInputEl.addEventListener('change', () => {
+        const tooBig = validateFiles(fileInputEl);
+        if (tooBig.length) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Each file must be 2 MB or less',
+            html: 'Too large:<br>' + tooBig.map(n => `<code>${n}</code>`).join('<br>'),
+            confirmButtonText: 'OK',
+            customClass: { confirmButton: 'btn btn-primary' },
+            buttonsStyling: false
+          });
+          fileInputEl.value = '';
+        }
+      });
+    }
 
     const schForm = document.querySelectorAll('#schForm');
     Array.from(schForm).forEach(form => {
@@ -553,6 +566,20 @@ $session = $this->getRequest()->getSession();
           });
           
         }else{          
+          // Check per-file size limit (2 MB) before confirmation
+          const fileInput = form.querySelector('#new_documents');
+          const tooBig = validateFiles(fileInput);
+          if (tooBig.length) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Each file must be 2 MB or less',
+              html: 'Too large:<br>' + tooBig.map(n => `<code>${n}</code>`).join('<br>'),
+              confirmButtonText: 'OK',
+              customClass: { confirmButton: 'btn btn-primary' },
+              buttonsStyling: false
+            });
+            return;
+          }
 
           Swal.fire({
             title: 'Are you Sure ?',
