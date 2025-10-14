@@ -12,6 +12,11 @@
 # Vendor (if you use Composer install on VPS)
 /vendor/*
 
+/config/Migrations/schema-dump-default.lock
+
+# Composer
+/composer.lock
+
 # Environment files
 .env
 .env.*
@@ -66,7 +71,7 @@ yarn-error.log
 /webroot/js/build/
 /webroot/css/build/
 
-# Ignore specific user uploads but keep the uploads folder itself
+# Ignore all files inside these folders
 /webroot/uploads/temp/*
 /webroot/uploads/users/*
 /webroot/uploads/scholarships/*
