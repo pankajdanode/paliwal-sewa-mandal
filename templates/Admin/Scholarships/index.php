@@ -6,119 +6,103 @@ $userData = $session->read('User'); //print_r($userData); exit;
 ?>
 
 <!-- Page Title -->
-    <div class="page-title">
-
-    <nav class="breadcrumbs">
-        <div class="container">
-          <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-            <li class="current">Scholarships</li>
+<div class="page-title">
+  <nav class="breadcrumbs">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <ol class="mb-0">
+            <li>
+              <?= htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home'])) ?>
+            </li>
+            <li class="current"><b>Scholarships</b></li>
           </ol>
         </div>
-      </nav>
-
-      
-    </div><!-- End Page Title -->
-
-
-<section id="pricing" class="pricing section light-background">
-
-      <!-- Section Title -->
-      <!--<div class="container section-title" data-aos="fade-up">
-        <h2>Dashboard</h2>
-       
-      </div>-->
-      <!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row g-4 justify-content-center">
-
-        </div>
-
       </div>
+    </div>
+  </nav>
+</div>
 
-    </section>
+<section class="section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row d-flex justify-content-center text-center">
+      <div class="col-lg-6">
+        <?= htmlspecialchars_decode($this->Flash->render() ?? '') ?>
+      </div>
+    </div>
 
+    <!-- Search Form -->
+    <?= $this->Form->create(null, ['type' => 'get', 'class' => 'row g-2 mb-3']) ?>
+      <div class="col-auto">
+        <?= $this->Form->control('search', [
+          'label' => false,
+          'value' => $search ?? '',
+          'class' => 'form-control',
+          'placeholder' => 'Search by Unique ID, Name, Email, or Mobile'
+        ]) ?>
+      </div>
+      <div class="col-auto">
+        <?= htmlspecialchars_decode($this->Form->button('<i class="bi bi-search"></i>', ['class' => 'btn btn-primary'])) ?>
+        <?= $this->Html->link('Reset', ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+      </div>
+    <?= $this->Form->end() ?>
 
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped table-hover align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th width="6%"><?= $this->Paginator->sort('Scholarships.id', 'S.N') ?></th>
+            <th width="14%"><?= $this->Paginator->sort('Scholarships.unique_id', 'Unique ID') ?></th>
+            <th width="20%"><?= $this->Paginator->sort('Scholarships.student_name', 'Student Name') ?></th>
+            <th width="18%"><?= $this->Paginator->sort('Scholarships.email', 'Email') ?></th>
+            <th width="12%"><?= $this->Paginator->sort('Scholarships.mobile', 'Mobile') ?></th>
+            <th width="10%"><?= $this->Paginator->sort('Scholarships.status', 'Status') ?></th>
+            <th width="12%"><?= $this->Paginator->sort('Scholarships.created', 'Created') ?></th>
+            <th width="8%">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php if (isset($scholarships) && $scholarships->count()): ?>
+            <?php foreach ($scholarships as $s): $sid = (int)$s->id; $isApproved = ((int)($s->status ?? 0)===1); ?>
+              <tr>
+                <td><?= h($sid) ?></td>
+                <td><?= h($s->unique_id ?? '') ?></td>
+                <td><?= h($s->student_name ?? '') ?></td>
+                <td><?= h($s->email ?? '') ?></td>
+                <td><?= h($s->mobile ?? '') ?></td>
+                <td><?= h(($statusMap[$s->status] ?? '')) ?></td>
+                <td><?= $s->created ? $s->created->format('d-M-Y H:i') : '' ?></td>
+                <td>
+                  <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit'])) ?>
+                  <?php if ($isApproved): ?>
+                    <button class="btn btn-sm btn-danger" title="Cannot delete Approved" disabled><i class="bi bi-trash"></i></button>
+                  <?php else: ?>
+                    <?= $this->Form->postLink('<i class="bi bi-trash"></i>', ['action' => 'delete', $sid], [
+                      'class' => 'btn btn-sm btn-danger',
+                      'escapeTitle' => false,
+                      'confirm' => 'Are you sure you want to delete this scholarship?'
+                    ]) ?>
+                  <?php endif; ?>
+                </td>
+              </tr>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <tr><td colspan="8" class="text-center">No records found.</td></tr>
+          <?php endif; ?>
+        </tbody>
+      </table>
+    </div>
 
-
-
-
-<!-- SweetAlert2 START -->
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
-
-<script type="text/javascript">
-   
-  (() => {
-    'use strict';    
-
-    const registerform = document.querySelectorAll('#registerform');
-    Array.from(registerform).forEach(form => {
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        if (!form.checkValidity()) {
-          event.preventDefault();
-          event.stopPropagation();
-          // Bootstrap validation class
-          form.classList.add('was-validated');
-
-          // Find the first invalid field
-          const firstInvalid = form.querySelector(':invalid');
-          if (firstInvalid) {
-            // Scroll to the first invalid element smoothly
-            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            // Optional: highlight the field (visually if needed)
-            firstInvalid.focus({ preventScroll: true }); // focus but don't scroll again
-          }
-
-          // Show SweetAlert in Hindi
-          Swal.fire({
-            icon: 'error',
-            title: 'Enter all required fields.',
-            text: 'To submmit a form make sure all necessary fields.',
-            confirmButtonText: 'OK',
-            customClass: {
-              confirmButton: 'btn btn-primary'
-            },
-            buttonsStyling: false
-          });
-          
-        }else{          
-
-          Swal.fire({
-            title: 'Are you Sure ?',
-            text: 'You want submit this form details?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes!',
-            cancelButtonText: 'Cancel',
-            customClass: {
-              confirmButton: 'btn btn-success me-2',
-              cancelButton: 'btn btn-secondary'
-            },
-            buttonsStyling: false
-          }).then((result) => {
-            if (result.isConfirmed) {              
-              form.submit();
-              //window.location.href = `/users/clear-parichay-patra/`;
-
-              //return;
-            }
-          });
-        }
-
-        form.classList.add('was-validated');
-      }, false);
-    });
-   
-  
-
-  })();
-
-</script>
+    <div class="d-flex justify-content-between">
+      <div><?= $this->Paginator->counter('{{current}} of {{count}}') ?></div>
+      <ul class="pagination">
+        <?= $this->Paginator->first('<< First', ['class' => 'page-item']) ?>
+        <?= $this->Paginator->prev('< Prev', ['class' => 'page-item']) ?>
+        <?= $this->Paginator->numbers(['class' => 'page-item']) ?>
+        <?= $this->Paginator->next('Next >', ['class' => 'page-item']) ?>
+        <?= $this->Paginator->last('Last >>', ['class' => 'page-item']) ?>
+      </ul>
+    </div>
+  </div>
+</section>
 

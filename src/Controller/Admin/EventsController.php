@@ -231,10 +231,23 @@ class EventsController extends AppController
             $this->Message('Template fetch failed: ' . $e->getMessage(), 0);
         }
 
+        // Supported languages (limited as requested)
+        $languageOptions = [
+            'en_US' => 'English (US)',
+            'hi'    => 'Hindi',
+            'mr'    => 'Marathi',
+            'gu'    => 'Gujarati',
+            'pa'    => 'Punjabi',
+        ];
+
         if ($this->request->is('post')) {
             $data = $this->request->getData();
             $messageType = $data['message_type'] ?? 'text';
-            $waText = trim((string)($data['wa_text_message'] ?? $event->wa_text_message ?? ''));
+            $waText = trim((string)($data['wa_text_message'] ?? ''));
+            if ($waText === '') {
+                // Fallback to event description if text is not provided
+                $waText = trim((string)($event->description ?? ''));
+            }
             $waTemplateName = trim((string)($data['wa_template_name'] ?? $event->wa_template_name ?? ''));
             $waLanguage = trim((string)($data['wa_language'] ?? $event->wa_language ?? 'en_US'));
 
@@ -296,7 +309,7 @@ class EventsController extends AppController
             return $this->redirect(['action' => 'sendWhatsAppNotifications', $id]);
         }
 
-        $this->set(compact('event', 'recipientsTotal', 'logs', 'templateOptions'));
+        $this->set(compact('event', 'recipientsTotal', 'logs', 'templateOptions', 'languageOptions'));
     }
 
     public function templates()
@@ -318,9 +331,27 @@ class EventsController extends AppController
                 $this->Message('All fields are required to create a template.', 0);
                 return $this->redirect(['action' => 'templates']);
             }
+            // Enforce WhatsApp naming rule: only lowercase letters, digits, underscores
+            $nameSan = strtolower($name);
+            $nameSan = preg_replace('/[^a-z0-9_]+/', '_', $nameSan ?? '');
+            $nameSan = preg_replace('/_{2,}/', '_', $nameSan ?? '');
+            $nameSan = trim($nameSan ?? '', '_');
+            if ($nameSan === '' || !preg_match('/^[a-z0-9_]+$/', $nameSan)) {
+                $this->Message('Template name must use only lowercase letters, digits, and underscores.', 0);
+                return $this->redirect(['action' => 'templates']);
+            }
             try {
-                $createResult = $service->metaCreateTemplate($name, $language, $category, $body);
-                $this->Message('Template creation requested. Check status in list below.');
+                $createResult = $service->metaCreateTemplate($nameSan, $language, $category, $body);
+                // Inspect response and surface errors if any
+                if (is_array($createResult) && isset($createResult['success']) && $createResult['success'] === false) {
+                    $details = is_string($createResult['body'] ?? '') ? (string)$createResult['body'] : json_encode($createResult);
+                    $this->Message('Template creation failed: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+                } elseif (is_array($createResult) && isset($createResult['error'])) {
+                    $details = is_array($createResult['error']) ? json_encode($createResult['error']) : (string)$createResult['error'];
+                    $this->Message('Template creation failed: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+                } else {
+                    $this->Message('Template creation requested. Check status in list below.');
+                }
                 return $this->redirect(['action' => 'templates']);
             } catch (\Throwable $e) {
                 $error = $e->getMessage();
@@ -328,14 +359,33 @@ class EventsController extends AppController
             }
         }
 
+        // Supported languages (limited as requested)
+        $languageOptions = [
+            'en_US' => 'English (US)',
+            'hi'    => 'Hindi',
+            'mr'    => 'Marathi',
+            'gu'    => 'Gujarati',
+            'pa'    => 'Punjabi',
+        ];
+
         try {
             $resp = $service->metaListTemplates(200, null, null);
-            if (is_array($resp) && isset($resp['data'])) { $templates = $resp['data']; }
+            if (is_array($resp) && isset($resp['success']) && $resp['success'] === false) {
+                $details = is_string($resp['body'] ?? '') ? (string)$resp['body'] : json_encode($resp);
+                $this->Message('Failed to load templates: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+            } elseif (is_array($resp) && isset($resp['data'])) {
+                $templates = $resp['data'];
+            } else {
+                // Unexpected shape
+                if (!empty($resp)) {
+                    $this->Message('Failed to load templates: unexpected response.', 0);
+                }
+            }
         } catch (\Throwable $e) {
             $this->Message('Failed to load templates: ' . $e->getMessage(), 0);
         }
 
-        $this->set(compact('templates', 'createResult', 'error'));
+        $this->set(compact('templates', 'createResult', 'error', 'languageOptions'));
     }
 
 	public function delete($id = null){

@@ -44,6 +44,16 @@ class WhatsAppService
     // Legacy Gupshup code removed; using Meta (Facebook) Graph API and optional UltraMSG
 
     /* META (FACEBOOK) GRAPH API START */
+    private function httpOptions(array $overrides = []): array
+    {
+        $opts = ['timeout' => 30];
+        $proxy = Configure::read('Http.Proxy');
+        if (!empty($proxy) && is_array($proxy)) {
+            $opts['proxy'] = $proxy; // e.g. ['scheme'=>'http','host'=>'proxy.local','port'=>8080,'user'=>'','password'=>'']
+        }
+        // Merge with any call-specific overrides (headers, type, etc.)
+        return $overrides + $opts;
+    }
     private function sanitizeNumber(string $number): string
     {
         // Remove any non-digit chars including '+' and spaces
@@ -71,13 +81,12 @@ class WhatsAppService
                 'body' => $message,
             ],
         ];
-        $response = $http->post($url, $payload, [
+        $response = $http->post($url, $payload, $this->httpOptions([
             'type' => 'json',
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->metaAccessToken,
             ],
-            'timeout' => 30,
-        ]);
+        ]));
         if ($response->isOk()) { return $response->getJson(); }
         return [
             'success' => false,
@@ -134,12 +143,11 @@ class WhatsAppService
         }
         $http = new Client();
         $url = sprintf('https://graph.facebook.com/%s/%s/message_templates', $this->metaApiVersion, $this->metaWabaId);
-        $response = $http->delete($url, ['name' => $name, 'language' => $language], [
+        $response = $http->delete($url, ['name' => $name, 'language' => $language], $this->httpOptions([
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->metaAccessToken,
             ],
-            'timeout' => 30,
-        ]);
+        ]));
         if ($response->isOk()) { return $response->getJson(); }
         return [
             'success' => false,
@@ -231,12 +239,11 @@ class WhatsAppService
         if ($after) { $query['after'] = $after; }
         if ($status) { $query['status'] = $status; }
 
-        $response = $http->get($url, $query, [
+        $response = $http->get($url, $query, $this->httpOptions([
             'headers' => [
                 'Authorization' => 'Bearer ' . $this->metaAccessToken,
             ],
-            'timeout' => 30,
-        ]);
+        ]));
         if ($response->isOk()) { return $response->getJson(); }
         return [
             'success' => false,

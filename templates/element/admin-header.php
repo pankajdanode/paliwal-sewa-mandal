@@ -1,16 +1,19 @@
 <?php 
 use Cake\Core\Configure;
+
+$menu = $menu ?? '';       // ✅ Prevent undefined variable warning
+$submenu = $submenu ?? ''; // ✅ Prevent undefined variable warning
+
 $session = $this->getRequest()->getSession();
 $this->Identity->isLoggedIn();
-$userID = $this->Identity->get('id'); //echo $userID;
-$isAdmin = $this->Identity->get('is_admin'); //echo $isAdmin;
+$userID = $this->Identity->get('id');
+$isAdmin = $this->Identity->get('is_admin');
 
-$submenu = '';
 if($this->getRequest()->getParam('submenu')){
     $submenu = $this->getRequest()->getParam('submenu');
 }
-
 ?>
+
 
 <style type="text/css">
  
@@ -41,6 +44,23 @@ if($this->getRequest()->getParam('submenu')){
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')])); ?>
                 </li>
+
+                 <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/users/karyakarini',['title'=>'Karyakarini','class'=>($menu == 'karyakarini' ? 'active' : '')])); ?>
+                </li>
+
+                  <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/users/annual_report',['title'=>'Annual Report','class'=>($menu == 'annual_report' ? 'active' : '')])); ?>
+                </li>
+
+                 <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/users/savidhan',['title'=>'Savidhan','class'=>($menu == 'savidhan' ? 'active' : '')])); ?>
+                </li>
+
+                <li class="active">
+                    <?php echo htmlspecialchars_decode($this->Html->link('News','/admin/users/news',['title'=>'News','class'=>($menu == 'news' ? 'active' : '')])); ?>
+                </li>
+
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Scholarships','/admin/scholarships/',['title'=>'Scholarships','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>
                 </li>
@@ -49,9 +69,6 @@ if($this->getRequest()->getParam('submenu')){
                     <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($menu == 'events' ? 'active' : '')])); ?>
                 </li>
 
-                <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('News','/admin/news/',['title'=>'News','class'=>($menu == 'news' ? 'active' : '')])); ?>
-                </li>
 
                 <?php if ($this->Identity->isLoggedIn()){ ?>
                 <li class="dropdown">
