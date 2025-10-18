@@ -75,12 +75,20 @@ yarn-error.log
 /webroot/uploads/temp/*
 /webroot/uploads/users/*
 /webroot/uploads/scholarships/*
+/webroot/uploads/annual_reports/*
+/webroot/uploads/karyanewskarini/*
+/webroot/uploads/news/*
+/webroot/uploads/savidhan/*
 
 # But keep the directory structure
 !webroot/uploads/
 !webroot/uploads/temp/
 !webroot/uploads/users/
 !webroot/uploads/scholarships/
+!webroot/uploads/annual_reports/
+!webroot/uploads/karyanewskarini/
+!webroot/uploads/news/
+!webroot/uploads/savidhan/
 
 # Don't ignore other folders under webroot
 !webroot/css/
