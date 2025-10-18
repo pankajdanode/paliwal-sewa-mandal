@@ -12,7 +12,7 @@
 # Vendor (if you use Composer install on VPS)
 /vendor/*
 
-/config/Migrations/schema-dump-default.lock
+config/Migrations/schema-dump-default.lock
 
 # Composer
 /composer.lock
