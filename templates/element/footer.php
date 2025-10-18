@@ -1,7 +1,7 @@
 <?php
  use Cake\Core\Configure;
 ?>
-
+<?php $menu = $menu ?? ''; ?>
 
 <footer id="footer" class="footer light-background">
 

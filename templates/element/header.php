@@ -1,3 +1,6 @@
+<?php $menu = $menu ?? ''; ?>
+
+
 <?php 
 use Cake\Core\Configure;
 $session = $this->getRequest()->getSession();

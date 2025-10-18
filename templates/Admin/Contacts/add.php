@@ -107,6 +107,7 @@ use Cake\Core\Configure;
                   'title' => 'Phone *'
                 ]); ?>
                 <div class="invalid-feedback">Enter phone number</div>
+                <div class="text-danger small"><?= $this->Form->error('phone') ?></div>
               </div>
             </div>
 
@@ -142,6 +143,7 @@ use Cake\Core\Configure;
                   'data-bs-placement' => 'left',
                   'title' => 'Email'
                 ]); ?>
+                <div class="text-danger small"><?= $this->Form->error('email') ?></div>
               </div>
             </div>
 

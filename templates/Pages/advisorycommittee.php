@@ -20,7 +20,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
             <h1 class="heading-title">आजीवन सदस्य सूची</h1>
-              <h3 class="mb-0">Will be uploaded soon.</h3>
+              <h3 class="mb-0">अभी कोई जानकारी उपलब्ध नहीं है।</h3>
             </div>
           </div>
         </div>
@@ -28,7 +28,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
       
     </div><!-- End Page Title -->
 
-        <!-- Team Section -->
+<!-- Team Section -->
+<!--
 <section id="team" class="team section light-background">
 
       
@@ -42,7 +43,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
  
 
 
-</section><!-- /Team Section -->
+</section>-->
+<!-- /Team Section -->
 
 
 

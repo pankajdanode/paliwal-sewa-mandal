@@ -45,7 +45,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 <section id="contact" class="contact section">
      
 
-  <div class="container" style="" data-aos="fade-up" data-aos-delay="100">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row d-flex justify-content-center text-center">
           <div class="col-lg-6">
@@ -108,8 +108,6 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
                     </div>
                   </div>
-
-                
 
                 <div class="mb-3">
                   

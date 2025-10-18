@@ -175,6 +175,219 @@ class EventsController extends AppController
 		
 	}
 
+	public function sendWhatsAppNotifications($id = null)
+    {
+        $this->set('pageTitle', 'Send WhatsApp Notifications');
+        $this->set('menu', 'events');
+        $this->set('submenu', 'events');
+
+        $event = $this->Events->get((int)$id);
+
+        // Build recipient list from Contacts
+        /** @var \App\Model\Table\ContactsTable $Contacts */
+        $Contacts = $this->fetchTable('Contacts');
+        $contactsQ = $Contacts->find()
+            ->select(['country_code','phone'])
+            ->where([
+                'Contacts.is_active' => 1,
+                'Contacts.phone IS NOT' => null,
+            ])
+            ->enableHydration(false);
+
+        $numbers = [];
+        foreach ($contactsQ as $row) {
+            $cc = isset($row['country_code']) ? preg_replace('/\D+/', '', (string)$row['country_code']) : '';
+            $ph = isset($row['phone']) ? preg_replace('/\D+/', '', (string)$row['phone']) : '';
+            if ($cc === '' || $ph === '' || strlen($ph) < 8) { continue; }
+            $numbers[] = $cc . $ph; // e.g. 91 + 9876543210 => 919876543210
+        }
+        $recipientsTotal = count($numbers);
+
+        // Load previous logs
+        $Logs = $this->fetchTable('WhatsappBulkLogs');
+        $logs = $Logs->find()
+            ->where(['event_id' => (int)$id])
+            ->order(['created' => 'DESC'])
+            ->limit(50)
+            ->all();
+
+        // Load templates list from Meta (approved)
+        $service = new WhatsAppService();
+        $templateOptions = [];
+        try {
+            $tplResp = $service->metaListTemplates(200, null, 'APPROVED');
+            if (is_array($tplResp) && isset($tplResp['data']) && is_array($tplResp['data'])) {
+                foreach ($tplResp['data'] as $tpl) {
+                    $name = (string)($tpl['name'] ?? '');
+                    $lang = (string)($tpl['language'] ?? '');
+                    if ($name !== '' && $lang !== '') {
+                        $label = $name . ' (' . $lang . ')';
+                        $templateOptions[$name . '|' . $lang] = $label;
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // Surface error in flash to help diagnose config issues
+            $this->Message('Template fetch failed: ' . $e->getMessage(), 0);
+        }
+
+        // Supported languages (limited as requested)
+        $languageOptions = [
+            'en_US' => 'English (US)',
+            'hi'    => 'Hindi',
+            'mr'    => 'Marathi',
+            'gu'    => 'Gujarati',
+            'pa'    => 'Punjabi',
+        ];
+
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $messageType = $data['message_type'] ?? 'text';
+            $waText = trim((string)($data['wa_text_message'] ?? ''));
+            if ($waText === '') {
+                // Fallback to event description if text is not provided
+                $waText = trim((string)($event->description ?? ''));
+            }
+            $waTemplateName = trim((string)($data['wa_template_name'] ?? $event->wa_template_name ?? ''));
+            $waLanguage = trim((string)($data['wa_language'] ?? $event->wa_language ?? 'en_US'));
+
+            // If a dropdown selection provided, override name+language
+            $selected = (string)($data['template_select'] ?? '');
+            if ($messageType === 'template' && $selected !== '' && str_contains($selected, '|')) {
+                [$waTemplateName, $waLanguage] = explode('|', $selected, 2);
+                $waTemplateName = trim((string)$waTemplateName);
+                $waLanguage = trim((string)$waLanguage);
+            }
+
+            if ($recipientsTotal === 0) {
+                $this->Message('No active contacts found to send messages.', 0);
+                return $this->redirect(['action' => 'sendWhatsAppNotifications', $id]);
+            }
+
+            $results = [];
+            if ($messageType === 'template') {
+                if ($waTemplateName === '' || $waLanguage === '') {
+                    $this->Message('Template name and language are required for template messages.', 0);
+                    return $this->redirect(['action' => 'sendWhatsAppNotifications', $id]);
+                }
+                // No components by default; can be extended to accept parameters
+                $results = $service->metaSendBulkTemplate($numbers, $waTemplateName, $waLanguage, []);
+            } else {
+                if ($waText === '') {
+                    $this->Message('Please provide a text message to send.', 0);
+                    return $this->redirect(['action' => 'sendWhatsAppNotifications', $id]);
+                }
+                $results = $service->metaSendBulkText($numbers, $waText);
+            }
+
+            $successCount = 0; $failedCount = 0;
+            foreach ($results as $num => $res) {
+                // Meta success usually contains 'messages' array with an 'id'
+                if (is_array($res) && !isset($res['error']) && (isset($res['messages']) || (isset($res['messaging_product']) && $res['messaging_product'] === 'whatsapp'))) {
+                    $successCount++;
+                } else {
+                    $failedCount++;
+                }
+            }
+
+            // Save log
+            $logEntity = $Logs->newEmptyEntity();
+            $logEntity = $Logs->patchEntity($logEntity, [
+                'event_id' => (int)$id,
+                'message_type' => $messageType,
+                'template_name' => $messageType === 'template' ? $waTemplateName : null,
+                'language_code' => $messageType === 'template' ? $waLanguage : null,
+                'text_message' => $messageType === 'text' ? $waText : null,
+                'recipients_total' => $recipientsTotal,
+                'success_count' => $successCount,
+                'failed_count' => $failedCount,
+                'meta' => json_encode(array_slice($results, 0, 10), JSON_UNESCAPED_UNICODE),
+            ]);
+            $Logs->save($logEntity);
+
+            $this->Message("WhatsApp send complete. Total: {$recipientsTotal}, Success: {$successCount}, Failed: {$failedCount}.");
+            return $this->redirect(['action' => 'sendWhatsAppNotifications', $id]);
+        }
+
+        $this->set(compact('event', 'recipientsTotal', 'logs', 'templateOptions', 'languageOptions'));
+    }
+
+    public function templates()
+    {
+        $this->set('pageTitle', 'WhatsApp Templates');
+        $this->set('menu', 'events');
+        $this->set('submenu', 'events');
+
+        $service = new WhatsAppService();
+        $createResult = null; $error = null; $templates = [];
+
+        if ($this->request->is('post')) {
+            $data = $this->request->getData();
+            $name = trim((string)($data['name'] ?? ''));
+            $language = trim((string)($data['language'] ?? ''));
+            $category = trim((string)($data['category'] ?? 'UTILITY'));
+            $body = trim((string)($data['body'] ?? ''));
+            if ($name === '' || $language === '' || $category === '' || $body === '') {
+                $this->Message('All fields are required to create a template.', 0);
+                return $this->redirect(['action' => 'templates']);
+            }
+            // Enforce WhatsApp naming rule: only lowercase letters, digits, underscores
+            $nameSan = strtolower($name);
+            $nameSan = preg_replace('/[^a-z0-9_]+/', '_', $nameSan ?? '');
+            $nameSan = preg_replace('/_{2,}/', '_', $nameSan ?? '');
+            $nameSan = trim($nameSan ?? '', '_');
+            if ($nameSan === '' || !preg_match('/^[a-z0-9_]+$/', $nameSan)) {
+                $this->Message('Template name must use only lowercase letters, digits, and underscores.', 0);
+                return $this->redirect(['action' => 'templates']);
+            }
+            try {
+                $createResult = $service->metaCreateTemplate($nameSan, $language, $category, $body);
+                // Inspect response and surface errors if any
+                if (is_array($createResult) && isset($createResult['success']) && $createResult['success'] === false) {
+                    $details = is_string($createResult['body'] ?? '') ? (string)$createResult['body'] : json_encode($createResult);
+                    $this->Message('Template creation failed: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+                } elseif (is_array($createResult) && isset($createResult['error'])) {
+                    $details = is_array($createResult['error']) ? json_encode($createResult['error']) : (string)$createResult['error'];
+                    $this->Message('Template creation failed: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+                } else {
+                    $this->Message('Template creation requested. Check status in list below.');
+                }
+                return $this->redirect(['action' => 'templates']);
+            } catch (\Throwable $e) {
+                $error = $e->getMessage();
+                $this->Message('Template creation failed: ' . $error, 0);
+            }
+        }
+
+        // Supported languages (limited as requested)
+        $languageOptions = [
+            'en_US' => 'English (US)',
+            'hi'    => 'Hindi',
+            'mr'    => 'Marathi',
+            'gu'    => 'Gujarati',
+            'pa'    => 'Punjabi',
+        ];
+
+        try {
+            $resp = $service->metaListTemplates(200, null, null);
+            if (is_array($resp) && isset($resp['success']) && $resp['success'] === false) {
+                $details = is_string($resp['body'] ?? '') ? (string)$resp['body'] : json_encode($resp);
+                $this->Message('Failed to load templates: ' . mb_strimwidth($details, 0, 500, '...'), 0);
+            } elseif (is_array($resp) && isset($resp['data'])) {
+                $templates = $resp['data'];
+            } else {
+                // Unexpected shape
+                if (!empty($resp)) {
+                    $this->Message('Failed to load templates: unexpected response.', 0);
+                }
+            }
+        } catch (\Throwable $e) {
+            $this->Message('Failed to load templates: ' . $e->getMessage(), 0);
+        }
+
+        $this->set(compact('templates', 'createResult', 'error', 'languageOptions'));
+    }
+
 	public function delete($id = null){
 		$this->request->allowMethod(['post', 'delete']);
 		$user = $this->Events->get($id);

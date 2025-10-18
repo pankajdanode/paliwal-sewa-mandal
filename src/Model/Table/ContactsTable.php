@@ -4,6 +4,9 @@ namespace App\Model\Table;
 
 use Cake\ORM\Table;
 use Cake\Validation\Validator;
+use Cake\ORM\RulesChecker;
+use Cake\Event\EventInterface;
+use ArrayObject;
 
 class ContactsTable extends Table
 {
@@ -14,6 +17,17 @@ class ContactsTable extends Table
         $this->setTable('contacts');
         $this->setPrimaryKey('id');
         $this->addBehavior('Timestamp');
+    }
+
+    public function beforeMarshal(EventInterface $event, ArrayObject $data, ArrayObject $options): void
+    {
+        // normalize optional fields to null
+        foreach (['email', 'phone2'] as $field) {
+            if (isset($data[$field])) {
+                $val = is_string($data[$field]) ? trim($data[$field]) : $data[$field];
+                if ($val === '') { $data[$field] = null; }
+            }
+        }
     }
 
     public function validationDefault(Validator $validator): Validator
@@ -68,5 +82,30 @@ class ContactsTable extends Table
             ->boolean('is_active');
 
         return $validator;
+    }
+
+    public function buildRules(RulesChecker $rules): RulesChecker
+    {
+        // Ensure phone is unique
+        $rules->add(
+            $rules->isUnique(['phone']),
+            'uniquePhone',
+            [
+                'errorField' => 'phone',
+                'message' => 'Phone already exists'
+            ]
+        );
+
+        // Ensure email is unique when provided (multiple NULLs allowed)
+        $rules->add(
+            $rules->isUnique(['email'], null, ['allowMultipleNulls' => true]),
+            'uniqueEmail',
+            [
+                'errorField' => 'email',
+                'message' => 'Email already exists'
+            ]
+        );
+
+        return $rules;
     }
 }

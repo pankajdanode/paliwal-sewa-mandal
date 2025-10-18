@@ -47,7 +47,7 @@ $event->event_date ? $event->event_date->format('d-m-Y') : '';
 <section id="contact" class="contact section">
      
 
-  <div class="container" style="" data-aos="fade-up" data-aos-delay="100">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row d-flex justify-content-center text-center">
           <div class="col-lg-6">
@@ -111,19 +111,23 @@ $event->event_date ? $event->event_date->format('d-m-Y') : '';
                     </div>
                   </div>
 
-                
+                  <div class="mb-3">
+                    
+                    <div class="text-center">
+                      <?php echo $this->Form->button(__('Submit'),['class'=>'btn btn-login btn-danger btn-float']); ?>
+                    </div>
 
-                <div class="mb-3">
-                  
-                  <div class="text-center">
-                    <?php echo $this->Form->button(__('Submit'),['class'=>'btn btn-login btn-danger btn-float']); ?>
                   </div>
+
+                
+                <!-- </form> -->
+                <?php echo $this->Form->end(); ?>
+
+              </div>
 
                 </div>
 
               
-              <!-- </form> -->
-              <?php echo $this->Form->end(); ?>
 
             </div>
           </div>
