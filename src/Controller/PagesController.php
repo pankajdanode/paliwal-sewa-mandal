@@ -100,7 +100,15 @@ class PagesController extends AppController
 
 	}
 
-	public function headoffice()
+	public function headoffice(){
+		$this->set("pageTitle","Head Office");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'head-office');	
+		
+	}
+
+
+	public function headoffice_new()
 	{
 		$this->set("pageTitle", "Head Office");
 		$this->set('menu', 'office-bearers');
@@ -139,7 +147,14 @@ class PagesController extends AppController
 
 	}
 
-	public function advisorycommittee()
+	public function advisorycommittee(){
+		$this->set("pageTitle","Advisory Committee");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'advisory-committee');	
+		
+	}
+
+	public function advisorycommittee_new()
 	{
 		$this->set("pageTitle", "Advisory Committee");
 		$this->set('menu', 'office-bearers');
@@ -160,7 +175,14 @@ class PagesController extends AppController
 
 	}
 
-	public function allpresidents()
+	public function allpresidents(){
+		$this->set("pageTitle","All Presidents");
+		$this->set('menu', 'office-bearers');	
+		$this->set('submenu', 'all-presidents');	
+		
+	}
+
+	public function allpresidents_new()
 	{
 		$this->set("pageTitle", "All Presidents");
 		$this->set('menu', 'office-bearers');
@@ -194,7 +216,15 @@ class PagesController extends AppController
 
 	}
 
-	public function varshikahwal()
+	public function varshikahwal(){
+		$this->set("pageTitle","Varshik Ahwal");
+		$this->set('menu', 'varshikahwal');	
+		$this->set('submenu', 'varshikahwal');	
+		
+	}
+
+
+	public function varshikahwal_new()
 	{
 		$this->set("pageTitle", "Varshik Ahwal");
 		$this->set('menu', 'varshikahwal');
@@ -213,7 +243,15 @@ class PagesController extends AppController
 
 	}
 
-	public function sanvidhan()
+	public function sanvidhan(){
+		$this->set("pageTitle","Sanvidhan");
+		$this->set('menu', 'sanvidhan');	
+		$this->set('submenu', 'sanvidhan');	
+		
+	}
+
+
+	public function sanvidhan_new()
 	{
 		$this->set("pageTitle", "Sanvidhan");
 		$this->set('menu', 'sanvidhan');
@@ -279,7 +317,14 @@ class PagesController extends AppController
 
 	}
 
-	public function medianews()
+	public function medianews(){
+		$this->set("pageTitle","Media News");
+		$this->set('menu', 'media-news');	
+		//$this->set('submenu', 'medianews');	
+		
+	}
+
+	public function medianews_new()
 	{
 		$this->set("pageTitle", "Media News");
 		$this->set('menu', 'media-news');

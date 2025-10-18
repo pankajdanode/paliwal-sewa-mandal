@@ -685,17 +685,31 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
           <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
             <div class="row gy-4">
-              <div class="col-lg-6">                
-                <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-portrait-1.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
-              </div>
+              <!--<div class="col-lg-6">                
+                <?php //echo htmlspecialchars_decode($this->Html->image('/img/gallery/khelkud-13.jpeg', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+              </div>-->
+
               <div class="col-lg-6">
                 <div class="row gy-4">
                   <div class="col-lg-12">                    
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-8.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/gallery/khelkud-13.jpeg', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
                   </div>
                   <div class="col-lg-12">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-12.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/gallery/khelkud-12.jpeg', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-lg-6">
+                <div class="row gy-4">
+                  <div class="col-lg-12">                    
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/gallery/9-april-2.jpeg', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+                  </div>
+                  <div class="col-lg-12">
+                    
+                    <?php echo htmlspecialchars_decode($this->Html->image('/img/gallery/khelkud-9.jpeg', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
                   </div>
                 </div>
               </div>
