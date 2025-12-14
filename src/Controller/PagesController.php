@@ -40,7 +40,7 @@ class PagesController extends AppController
 	public function beforeFilter(EventInterface $event): void
 	{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['launch', 'index', 'aboutus', 'aboutmaharaja', 'gotras', 'aarti', 'disinguishedpaliwaal', 'headoffice', 'advisorycommittee', 'allpresidents', 'varshikahwal', 'sanvidhan', 'blockmembers', 'ourcoordinators', 'aboutparichaysammelan', 'parichaysammelangallery', 'photos', 'videos', 'medianews', 'portfolio', 'team', 'howitworks', 'terms', 'faq', 'pricing', 'privacy', 'contactus', 'thankyou', 'allinone', 'phpinfo']);
+		$this->Authentication->addUnauthenticatedActions(['launch', 'index', 'aboutus', 'aboutmaharaja', 'gotras', 'aarti', 'disinguishedpaliwaal', 'headoffice', 'advisorycommittee', 'allpresidents', 'varshikahwal', 'sanvidhan', 'blockmembers', 'ourcoordinators', 'aboutparichaysammelan', 'parichaysammelangallery', 'photos', 'videos', 'medianews', 'medianews_new', 'portfolio', 'team', 'howitworks', 'terms', 'faq', 'pricing', 'privacy', 'contactus', 'thankyou', 'allinone', 'phpinfo']);
 
 	}
 
