@@ -44,36 +44,43 @@ if($this->getRequest()->getParam('submenu')){
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')])); ?>
                 </li>
-
-                 <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/users/karyakarini',['title'=>'Karyakarini','class'=>($menu == 'karyakarini' ? 'active' : '')])); ?>
-                </li>
-
-                  <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/users/annual_report',['title'=>'Annual Report','class'=>($menu == 'annual_report' ? 'active' : '')])); ?>
-                </li>
-
-                 <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/users/savidhan',['title'=>'Savidhan','class'=>($menu == 'savidhan' ? 'active' : '')])); ?>
-                </li>
-
-                <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('News','/admin/users/news',['title'=>'News','class'=>($menu == 'news' ? 'active' : '')])); ?>
-                </li>
-
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Scholarships','/admin/scholarships/',['title'=>'Scholarships','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>
                 </li>
 
-                <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($menu == 'events' ? 'active' : '')])); ?>
-                </li>
+                <li class="dropdown">
+                    
+                    <?php echo htmlspecialchars_decode($this->Html->link('Manage <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Admin','class'=>($menu == 'manage' ? 'active' : '')])); ?>
+                    <ul>
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('News & Media','/admin/news/',['title'=>'News & Media','class'=>($submenu == 'newsmedia' ? 'active' : '')])); ?></li>
+
+                        <li class="">
+                            <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($submenu == 'events' ? 'active' : '')])); ?>
+                        </li>
+                          
+                        <!-- <li class="">
+                            <?php //echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/karyakarini/',['title'=>'Karyakarini','class'=>($submenu == 'karyakarini' ? 'active' : '')])); ?>
+                        </li>
+
+                        <li class="">
+                            <?php //echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/annual_report/',['title'=>'Annual Report','class'=>($submenu == 'annual_report' ? 'active' : '')])); ?>
+                        </li>
+
+                        <li class="">
+                            <?php //echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/savidhan/',['title'=>'Savidhan','class'=>($submenu == 'savidhan' ? 'active' : '')])); ?>
+                        </li> -->             
+                       
+                    </ul>
+                </li> 
+
+
+                
 
 
                 <?php if ($this->Identity->isLoggedIn()){ ?>
                 <li class="dropdown">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-person"></i> <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Admin','class'=>($menu == 'admin' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('Account <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Admin','class'=>($menu == 'admin' ? 'active' : '')])); ?>
                     <ul>
                         <?php if($isAdmin ==1){?>
                         <li><?php echo htmlspecialchars_decode($this->Html->link('Dashboard','/admin/users/dashboard',['title'=>'Dashboard','class'=>($submenu == 'dashboard' ? 'active' : '')])); ?></li>
@@ -90,6 +97,10 @@ if($this->getRequest()->getParam('submenu')){
                     </ul>
                 </li> 
                 <?php }?>
+
+                <li class="">
+                    <?php echo htmlspecialchars_decode($this->Html->link('Logout','/users/logout',['title'=>'Logout','class'=>($menu == 'logout' ? 'active' : '')])); ?>
+                </li>
                
             </ul>
             <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>

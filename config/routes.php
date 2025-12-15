@@ -127,40 +127,39 @@ return function (RouteBuilder $routes): void {
     // Admin prefixed routes
     $routes->prefix('admin', function (RouteBuilder $builder) {
         $builder->setRouteClass(DashedRoute::class);
-        $builder->setExtensions(['json']);
-
+        //$builder->setExtensions(['json']);
         // Add this line:
-        $builder->resources('AnnualReports');
+        //$builder->resources('AnnualReports');
 
         $builder->connect('/', ['controller' => 'Users', 'action' => 'dashboard']);
         // Explicit route for scholarship document viewing
-        $builder->connect('/scholarships/view-document/:id', [
+        /* $builder->connect('/scholarships/view-document/:id', [
             'controller' => 'Scholarships',
             'action' => 'viewDocument'
-        ])->setPass(['id'])->setPatterns(['id' => '\\d+']);
+        ])->setPass(['id'])->setPatterns(['id' => '\\d+']); */
 
         // Add karyakarini route
         // $builder->connect('/users/karyakarini', ['controller' => 'Users', 'action' => 'karyakarini']);
 
         // $builder->resources('AnnualReports');
-        $builder->connect('/annual-report', ['controller' => 'AnnualReports', 'action' => 'index']);
-        $builder->connect('/users/annual-report/add', ['controller' => 'Users', 'action' => 'annualReportAdd']);
-        $builder->connect('/users/annual-report/edit', ['controller' => 'Users', 'action' => 'annualReportEdit']);
+        //$builder->connect('/annual-report', ['controller' => 'AnnualReports', 'action' => 'index']);
+        //$builder->connect('/users/annual-report/add', ['controller' => 'Users', 'action' => 'annualReportAdd']);
+        //$builder->connect('/users/annual-report/edit', ['controller' => 'Users', 'action' => 'annualReportEdit']);
         
         
 
 
-        $builder->resources('Karyakarini');
-        $builder->connect('/users/karyakarini/add', ['controller' => 'Users', 'action' => 'karyakariniadd']);
-        $builder->connect('/users/karyakarini/edit', ['controller' => 'Users', 'action' => 'karyakariniedit']);
+        //$builder->resources('Karyakarini');
+        //$builder->connect('/users/karyakarini/add', ['controller' => 'Users', 'action' => 'karyakariniadd']);
+        //$builder->connect('/users/karyakarini/edit', ['controller' => 'Users', 'action' => 'karyakariniedit']);
 
-        $builder->resources('Savidhan');
-        $builder->connect('/users/savidhan/add', ['controller' => 'Users', 'action' => 'savidhanadd']);
-        $builder->connect('/users/savidhan/edit', ['controller' => 'Users', 'action' => 'savidhanedit']);
+        //$builder->resources('Savidhan');
+        //$builder->connect('/users/savidhan/add', ['controller' => 'Users', 'action' => 'savidhanadd']);
+        //$builder->connect('/users/savidhan/edit', ['controller' => 'Users', 'action' => 'savidhanedit']);
 
-        $builder->resources('News');
-        $builder->connect('/users/news/add', ['controller' => 'Users', 'action' => 'newsadd']);
-        $builder->connect('/users/news/edit', ['controller' => 'Users', 'action' => 'newsedit']);
+        //$builder->resources('News');
+        //$builder->connect('/users/news/add', ['controller' => 'Users', 'action' => 'newsadd']);
+        //$builder->connect('/users/news/edit', ['controller' => 'Users', 'action' => 'newsedit']);
 
         $builder->fallbacks(DashedRoute::class);
     });
