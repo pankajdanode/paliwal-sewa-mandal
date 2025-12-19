@@ -21,8 +21,8 @@ class ContactsController extends AppController
     public function index()
     {
         $this->set('pageTitle', 'Contacts');
-        $this->set('menu', 'contacts');
-        $this->set('submenu', 'contacts');
+        $this->set('menu', 'manage');
+		$this->set('submenu', 'events');
 
         $search = $this->request->getQuery('search');
 
@@ -51,8 +51,8 @@ class ContactsController extends AppController
     public function add()
     {
         $this->set('pageTitle', 'Contacts - Create New');
-        $this->set('menu', 'contacts');
-        $this->set('submenu', 'contacts');
+        $this->set('menu', 'manage');
+		$this->set('submenu', 'events');
 
         $contact = $this->Contacts->newEmptyEntity();
 
@@ -80,8 +80,8 @@ class ContactsController extends AppController
     public function edit($id = null)
     {
         $this->set('pageTitle', 'Contacts - Edit');
-        $this->set('menu', 'contacts');
-        $this->set('submenu', 'contacts');
+        $this->set('menu', 'manage');
+		$this->set('submenu', 'events');
 
         $contact = $this->Contacts->get((int)$id);
 
@@ -122,8 +122,8 @@ class ContactsController extends AppController
     public function import()
     {
         $this->set('pageTitle', 'Contacts - Import');
-        $this->set('menu', 'contacts');
-        $this->set('submenu', 'contacts');
+        $this->set('menu', 'manage');
+		$this->set('submenu', 'events');
         if (!$this->request->is('post')) {
             return $this->redirect(['action' => 'index']);
         }

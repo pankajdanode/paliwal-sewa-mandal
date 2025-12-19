@@ -1,147 +1,191 @@
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<!-- SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<?php
+use Cake\Core\Configure;
 
-<div class="max-w-6xl mx-auto p-6 mt-[100px] h-[80vh] bg-white">
-    <!-- Header -->
-    <div class="flex justify-between items-center mb-2">
-        <!-- Search -->
-        <div class="flex items-center gap-2 mb-4">
-            <input id="searchInput" type="text" placeholder="समाचार खोजें..."
-                class="border rounded-lg px-3 py-2 w-72" />
-            <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg hover:bg-gray-700">
-                रीसेट
-            </button>
+$session = $this->getRequest()->getSession();
+$userData = $session->read('User'); //print_r($userData); exit;
+?>
+
+<!-- Page Title -->
+<div class="page-title">
+  <nav class="breadcrumbs">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <ol class="mb-0">
+            <li>
+              <?= htmlspecialchars_decode(
+                  $this->Html->link(
+                      '<i class="tm-icon zmdi zmdi-home"></i> Home',
+                      '/admin/users/dashboard/',
+                      ['title'=>'Home']
+                  )
+              ); ?>
+            </li>
+            <li class="current"><b>Manage - News Media</b></li>
+          </ol>
         </div>
-        <button id="showFormBtn"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center gap-2">
-            <i class="fa fa-plus"></i> नया समाचार जोड़ें
-        </button>
+        <div class="col-md-4 text-end">
+          <?= htmlspecialchars_decode(
+              $this->Html->link(
+                  '<i class="bi bi-plus"></i> Add',
+                  '/admin/news/add/',
+                  ['class' => 'btn btn-sm btn-primary']
+              )
+          ); ?>
+        </div>
+      </div>
     </div>
-
-    <!-- Data Table -->
-    <div class="overflow-x-auto border">
-        <table id="newsTable" class="min-w-full border-collapse">
-            <thead class="bg-blue-100">
-                <tr>
-                    <th class="px-4 py-2 text-left">क्रम संख्या</th>
-                    <th class="px-4 py-2 text-left">शीर्षक</th>
-                    <th class="px-4 py-2 text-left">इमेज</th>
-                    <th class="px-4 py-2 text-left">सृजन तिथि</th>
-                    <th class="px-4 py-2 text-center">क्रियाएँ</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y"></tbody>
-        </table>
-        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">कोई रिकॉर्ड नहीं मिला</p>
-    </div>
+  </nav>
 </div>
 
-<script>
-    const apiUrl = "/admin/news.json";
 
-    // Load all records
-    function loadNews() {
-        fetch(apiUrl)
-            .then(res => res.json())
-            .then(data => {
-                const tbody = document.querySelector("#newsTable tbody");
-                const noDataMsg = document.getElementById("noDataMsg");
-                tbody.innerHTML = "";
+<!-- End Page Title -->
 
-                if (!data.data || data.data.length === 0) {
-                    noDataMsg.classList.remove("hidden");
-                    return;
-                } else {
-                    noDataMsg.classList.add("hidden");
+
+<section class="section">
+
+    <!-- Section Title -->
+    <!--<div class="container section-title" data-aos="fade-up">
+      <h2>Members List</h2>
+       
+    </div>  -->
+    <!-- End Section Title -->
+       
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">    
+        
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-6">
+             <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
+          </div>
+        </div>
+
+        <!-- Search Form -->
+        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'row g-2 mb-3']) ?>
+          <div class="col-auto">
+            <?= $this->Form->control('search', [
+              'label' => false,
+              'value' => $search,
+              'class' => 'form-control',
+              'placeholder' => 'Search New...'
+            ]) ?>
+          </div>
+          <div class="col-auto">
+            <?php echo htmlspecialchars_decode($this->Form->button('<i class="bi bi-search"></i>', ['class' => 'btn btn-primary'])); ?>
+            <?= $this->Html->link('Reset', ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+          </div>
+         
+        <?= $this->Form->end() ?>
+
+        
+      <div class="table-responsive">
+        <!-- Table -->
+        <table class="table table-bordered table-striped table-hover align-middle">
+          <thead class="table-primary">
+            <tr>
+              <th width="5%"><?= $this->Paginator->sort('News.id', 'S.N') ?></th>
+              <th width="40%">Title</th>
+              <th width="25%">Picture</th>
+              <th width="10%"><?= $this->Paginator->sort('News.event_date','Date') ?></th>
+              <th width="10%"><?= $this->Paginator->sort('News.created','Created') ?></th>
+              <th width="10%">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php 
+              if ($news->count()): 
+                //print_r($news); exit;  
+            ?>
+            <?php foreach ($news as $news): 
+              $newsID = $news->id;
+              $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $newsID], ['class' => 'btn btn-sm btn-info']));
+              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $newsID], ['class' => 'btn btn-sm btn-warning'])); 
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$newsID.');']));            
+            ?>
+            <tr>
+              <td><?= h($news->id) ?></td>
+              <td><?php echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => ''])); ?></td>
+              <td>
+                <?php if(isset($news->news_images) && !empty($news->news_images)){
+                  //print_r($news->news_images);
+                  $img = !empty($news->news_images[0]->file_name) ? '/uploads/news/'.$news->news_images[0]->file_name : '/img/default-news.jpg';
+                  echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:150px; object-fit:cover;"]), '/admin/news/view/'.$news->id, ['title' => $news->title, 'class' => '']));
+
                 }
+                ?>
+              </td>
+                   
+              <td><?= $news->event_date->format('d-M-Y') ?></td>
 
-                data.data.forEach((row, index) => {
-                    let tr = document.createElement("tr");
-                    tr.className = "hover:bg-blue-50 transition";
+              <td><?= $news->created->format('d-M-Y') ?></td>
+              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> </td>
+            </tr>
+            <?php endforeach; ?>
+            <?php else: ?>
+            <tr>
+              <td colspan="6" class="text-center">No records found.</td>
+            </tr>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between">
+          <div>
+            <?= $this->Paginator->counter('{{current}} of {{count}}') ?>
+          </div>
+          <ul class="pagination">
+            <?= $this->Paginator->first('<< First', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->prev('< Prev', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->numbers(['class' => 'page-item']) ?>
+            <?= $this->Paginator->next('Next >', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->last('Last >>', ['class' => 'page-item']) ?>
+          </ul>
+        </div>
+    </div>
+      
 
-                    let createdDate = row.created ? new Date(row.created).toLocaleDateString("en-GB") : "";
+</section>
 
-                    tr.innerHTML = `
-                        <td class="px-4 py-2 border">${index + 1}</td>
-                        <td class="px-4 py-2 border">${row.title}</td>
-                        <td class="px-4 py-2 border">${row.image_url ? `<img src="${row.image_url}" class="h-12 rounded shadow">` : ''}</td>
-                        <td class="px-4 py-2 border">${createdDate}</td>
-                        <td class="px-4 py-2 border text-center space-x-2">
-                            <button onclick="editReport(${row.id})" class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
-                                <i class="fa fa-edit"></i>
-                            </button>
-                            <button onclick="deleteRecord(${row.id})" class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            });
+
+
+
+
+
+<!-- SweetAlert2 START -->
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- SweetAlert2 END -->
+
+<script type="text/javascript">
+   
+  (() => {
+    'use strict';    
+      
+  
+
+  })();
+
+function confirmdelete(newsID) {
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Delete this New? This action cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, delete',
+    cancelButtonText: 'Cancel',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      window.location.href = `/admin/news/delete/`+newsID;
     }
+  });
+}
 
-    // Redirect to add page
-    document.getElementById("showFormBtn").addEventListener("click", () => {
-        window.location.href = '/admin/users/news/add';
-    });
-
-    // Delete with SweetAlert
-    function deleteRecord(id) {
-        Swal.fire({
-            title: "क्या आप सुनिश्चित हैं?",
-            text: "यह रिकॉर्ड स्थायी रूप से हटा दिया जाएगा!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085d6",
-            confirmButtonText: "हाँ, हटाएँ",
-            cancelButtonText: "रद्द करें"
-        }).then(result => {
-            if (result.isConfirmed) {
-                Swal.showLoading();
-                fetch(`/admin/news/${id}.json`, { method: "DELETE" })
-                    .then(res => res.json())
-                    .then(res => {
-                        Swal.fire("हटाया गया!", "सफलतापूर्वक मिटाया गया", "success");
-                        loadNews();
-                    })
-                    .catch(() => Swal.fire("त्रुटि", "हटाने में विफल", "error"));
-            }
-        });
-    }
-
-    // Search filter
-    document.getElementById("searchInput").addEventListener("keyup", function () {
-        let filter = this.value.toLowerCase();
-        let rows = document.querySelectorAll("#newsTable tbody tr");
-        let visible = 0;
-        rows.forEach(r => {
-            let text = r.innerText.toLowerCase();
-            if (text.includes(filter)) {
-                r.style.display = "";
-                visible++;
-            } else {
-                r.style.display = "none";
-            }
-        });
-        document.getElementById("noDataMsg").classList.toggle("hidden", visible !== 0);
-    });
-    document.getElementById("resetSearch").addEventListener("click", () => {
-        document.getElementById("searchInput").value = "";
-        document.querySelectorAll("#newsTable tbody tr").forEach(r => r.style.display = "");
-        document.getElementById("noDataMsg").classList.add("hidden");
-    });
-
-    // Initial load
-    loadNews();
-
-    // Redirect to edit page
-    window.editReport = function (id) {
-        localStorage.setItem('id', id);
-        window.location.href = '/admin/users/news/edit';
-    };
 </script>
+

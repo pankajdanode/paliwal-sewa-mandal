@@ -1,19 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
- * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- *
- * Licensed under The MIT License
- * For full copyright and license information, please see the LICENSE.txt
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- * @link      https://cakephp.org CakePHP(tm) Project
- * @since     0.2.9
- * @license   https://opensource.org/licenses/mit-license.php MIT License
- */
 namespace App\Controller\Admin;
 
 use Cake\Core\Configure;
@@ -187,13 +174,31 @@ class UsersController extends AppController
 			->setTemplate('index');
 	}
 
-	public function news()
+	/* public function news()
 	{
 		$this->set('menu', 'news');
 		$this->viewBuilder()
 			->setTemplatePath('Admin/News')
 			->setTemplate('index');
 	}
+
+	public function newsadd()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('add');
+	}
+
+	public function newsedit()
+	{
+		// disable JSON view for this action
+		$this->viewBuilder()->setClassName('View');
+		$this->viewBuilder()->setTemplatePath('Admin/News');
+		$this->render('edit');
+	}
+
+	*/
 
 	public function annualReportAdd()
 	{
@@ -221,22 +226,7 @@ class UsersController extends AppController
 		$this->viewBuilder()->setTemplatePath('Admin/Savidhan');
 		$this->render('edit');
 	}
-
-	public function newsadd()
-	{
-		// disable JSON view for this action
-		$this->viewBuilder()->setClassName('View');
-		$this->viewBuilder()->setTemplatePath('Admin/News');
-		$this->render('add');
-	}
-
-	public function newsedit()
-	{
-		// disable JSON view for this action
-		$this->viewBuilder()->setClassName('View');
-		$this->viewBuilder()->setTemplatePath('Admin/News');
-		$this->render('edit');
-	}
+	
 
 	public function karyakariniadd()
 	{

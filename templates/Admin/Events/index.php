@@ -10,7 +10,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
   <nav class="breadcrumbs">
     <div class="container">
       <div class="row align-items-center">
-        <div class="col-md-8">
+        <div class="col-md-6">
           <ol class="mb-0">
             <li>
               <?= htmlspecialchars_decode(
@@ -24,12 +24,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <li class="current"><b>Events</b></li>
           </ol>
         </div>
-        <div class="col-md-4 text-end">
+        <div class="col-md-6 text-end">
           <?= htmlspecialchars_decode(
               $this->Html->link(
                   '<i class="bi bi-ui-checks"></i> Manage Templates',
                   ['action' => 'templates'],
-                  ['class' => 'btn btn-lg btn-success me-2']
+                  ['class' => 'btn btn-sm btn-success me-2']
               )
           ); ?>
           <?= htmlspecialchars_decode(

@@ -1,19 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/**
- * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
- * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- *
- * Licensed under The MIT License
- * For full copyright and license information, please see the LICENSE.txt
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- * @link      https://cakephp.org CakePHP(tm) Project
- * @since     0.2.9
- * @license   https://opensource.org/licenses/mit-license.php MIT License
- */
+
 namespace App\Controller\Admin;
 
 use Cake\Core\Configure;
@@ -55,7 +43,7 @@ class EventsController extends AppController
 	public function index(){
         $session = $this->request->getSession();	
 		$this->set("pageTitle","Events");
-		$this->set('menu', 'events');
+		$this->set('menu', 'manage');
 		$this->set('submenu', 'events');
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;		
@@ -91,7 +79,7 @@ class EventsController extends AppController
 	public function add(){
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Events");
-		$this->set('menu', 'events');
+		$this->set('menu', 'manage');
 		$this->set('submenu', 'events');
 		
 		//$this->loadModel('Users'); // load the model
@@ -131,7 +119,7 @@ class EventsController extends AppController
 	public function edit($id = null){
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Events Edit");
-		$this->set('menu', 'events');
+		$this->set('menu', 'manage');
 		$this->set('submenu', 'events');
 		
 		$event = $this->Events->get($id);
@@ -169,7 +157,7 @@ class EventsController extends AppController
 	public function view($id = null){
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Events View");
-		$this->set('menu', 'events');
+		$this->set('menu', 'manage');
 		$this->set('submenu', 'events');
 		$user = $this->Events->get($id);
 		
@@ -315,8 +303,8 @@ class EventsController extends AppController
     public function templates()
     {
         $this->set('pageTitle', 'WhatsApp Templates');
-        $this->set('menu', 'events');
-        $this->set('submenu', 'events');
+        $this->set('menu', 'manage');
+		$this->set('submenu', 'events');
 
         $service = new WhatsAppService();
         $createResult = null; $error = null; $templates = [];

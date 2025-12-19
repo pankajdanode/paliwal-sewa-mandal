@@ -36,7 +36,14 @@ use Cake\Core\Configure;
             </label>
           <?= $this->Form->end() ?>
           <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'csv'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
-          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Sample CSV', ['action' => 'sample', 'csv'], ['class' => 'btn btn-sm btn-secondary ms-2'])) ?>
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Sample CSV', ['action' => 'sample', 'csv'], ['class' => 'btn btn-sm btn-secondary ms-2'])) ?> &nbsp;
+          <?= htmlspecialchars_decode(
+              $this->Html->link(
+                  '<i class="bi bi-arrow-left"></i> Back To Events',
+                  '/admin/events/',
+                  ['class' => 'btn btn-sm btn-warning']
+              )
+          ); ?>
         </div>
       </div>
     </div>
