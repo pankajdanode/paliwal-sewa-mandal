@@ -25,7 +25,7 @@ if (isset($userData['type']) && $userData['type'] !='') {
   <!-- Favicons -->
    <link href="/img/favicon.ico" rel="icon">
   <!-- <link href="/invent/assets/img/favicon.png" rel="icon"> -->
-  <link href="/invent/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="/img/favicon.ico" rel="apple-touch-icon">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
