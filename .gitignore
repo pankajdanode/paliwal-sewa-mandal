@@ -71,29 +71,18 @@ yarn-error.log
 /webroot/js/build/
 /webroot/css/build/
 
-# Ignore all uploaded files
-webroot/uploads/**
-
-# But keep the directory structure
-!webroot/uploads/
+# Ignore all files inside uploads subfolders
+/webroot/uploads/**/*
+!webroot/uploads/**/
 !webroot/uploads/**/.gitkeep
 
-# Ignore all files inside these folders
-/webroot/uploads/temp/*
-/webroot/uploads/users/*
-/webroot/uploads/scholarships/*
-/webroot/uploads/annual_reports/*
-/webroot/uploads/karyanewskarini/*
-/webroot/uploads/news/*
-/webroot/uploads/savidhan/*
-
-# But keep the directory structure
+# Explicitly keep folder structure
 !webroot/uploads/
 !webroot/uploads/temp/
 !webroot/uploads/users/
 !webroot/uploads/scholarships/
 !webroot/uploads/annual_reports/
-!webroot/uploads/karyanewskarini/
+!webroot/uploads/karyakarini/
 !webroot/uploads/news/
 !webroot/uploads/savidhan/
 
