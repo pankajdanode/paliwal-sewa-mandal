@@ -89,7 +89,7 @@ class NewsController extends AppController
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;
 		//$news = $this->News->get($newsid,['contain' => ['NewsImages']]); 
-		$news = $this->News->get($id, contain: ['NewsImages']);
+		$news = $this->News->get($newsid, contain: ['NewsImages']);
 		//print_r($news); exit;
 		$this->set(compact('news'));
 
