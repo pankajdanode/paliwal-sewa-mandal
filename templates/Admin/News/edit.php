@@ -160,7 +160,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
   flatpickr("#event_date", {
     dateFormat: "d-m-Y", // Example format: 2025-05-20,
-    defaultDate: "today",
+    defaultDate: "<?php echo $news->event_date->format('d-m-Y');?>",
     maxDate: "today"
   }); 
    
