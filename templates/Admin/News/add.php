@@ -97,6 +97,21 @@ $userData = $session->read('User'); //print_r($userData); exit;
                     </div>
                   </div>
 
+                  <!-- <div class="mb-3">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-image"></i></span>
+                      
+                      <input class="form-control form-control-sm" name="main_image" accept="image/*" id="main_image" type="file" required="true" placeholder="Main Image *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Main Image *" data-bs-original-title="Main Image *">
+                     
+                      <div class="invalid-feedback">
+                        Main Image
+                      </div>
+                      
+
+                    </div>                  
+
+                  </div> -->
+
                   <div class="mb-3">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-phone"></i></span>
@@ -111,12 +126,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
                   <div class="mb-3">
                     <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-gear"></i></span>
+                      <span class="input-group-text"><i class="bi bi-images"></i></span>
                       
-                      <input class="form-control form-control-sm" name="files[]" multiple accept="image/*" id="files" type="file" required="true">
+                      <input class="form-control form-control-sm" name="files[]" multiple accept="image/*" id="files" type="file" required="true" placeholder="Gallery Images *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Gallery Images *" data-bs-original-title="Gallery Images *">
                      
                       <div class="invalid-feedback">
-                        Select Picture
+                        Select Gallery Pictures
                       </div>
                       
 
@@ -233,67 +248,69 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
     let storedFiles = [];
-const fileInput = document.getElementById('files');
-const preview = document.getElementById('preview');
+    const fileInput = document.getElementById('files');
+    const preview = document.getElementById('preview');
 
-fileInput.addEventListener('change', function () {
-    storedFiles = [...storedFiles, ...Array.from(this.files)];
+    fileInput.addEventListener('change', function () {
+        storedFiles = [...storedFiles, ...Array.from(this.files)];
 
-    // Remove duplicates
-    storedFiles = storedFiles.filter(
-        (file, index, self) =>
-            index === self.findIndex(f => f.name === file.name && f.size === file.size)
-    );
+        // Remove duplicates
+        storedFiles = storedFiles.filter(
+            (file, index, self) =>
+                index === self.findIndex(f => f.name === file.name && f.size === file.size)
+        );
 
-    updateInputFiles();
-    renderPreviews();
-});
-
-function updateInputFiles() {
-    const dt = new DataTransfer();
-    storedFiles.forEach(file => dt.items.add(file));
-    fileInput.files = dt.files;
-}
-
-function renderPreviews() {
-    preview.innerHTML = '';
-
-    storedFiles.forEach((file, index) => {
-        const reader = new FileReader();
-
-        reader.onload = e => {
-            const col = document.createElement('div');
-            col.className = 'col-6 col-md-3';
-
-            col.innerHTML = `
-                <div class="card shadow-sm">
-                    <img src="${e.target.result}" class="card-img-top img-thumbnail"
-                         style="height:150px; object-fit:cover;">
-                    <div class="card-body p-2 text-center">
-                        <a href="javascript:void(0);" class="btn btn-sm btn-danger remove-btn"
-                                data-index="${index}">
-                            Remove
-                        </a>
-                    </div>
-                </div>
-            `;
-
-            preview.appendChild(col);
-
-            col.querySelector('.remove-btn').addEventListener('click', () => {
-                removeFile(index);
-            });
-        };
-
-        reader.readAsDataURL(file);
+        updateInputFiles();
+        renderPreviews();
     });
-}
 
-function removeFile(index) {
-    storedFiles.splice(index, 1);
-    updateInputFiles();
-    renderPreviews();
-}
+    function updateInputFiles() {
+        const dt = new DataTransfer();
+        storedFiles.forEach(file => dt.items.add(file));
+        fileInput.files = dt.files;
+    }
+
+    function renderPreviews() {
+        preview.innerHTML = '';
+
+        storedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+
+            reader.onload = e => {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-3';
+
+                col.innerHTML = `
+                    <div class="card shadow-sm">
+                        <img src="${e.target.result}" class="card-img-top img-thumbnail"
+                            style="height:150px; object-fit:cover;">
+                        <div class="card-body p-2 text-center">
+                            <a href="javascript:void(0);" class="btn btn-sm btn-danger remove-btn"
+                                    data-index="${index}">
+                                Remove
+                            </a> &nbsp;
+
+                            <input type="radio" name="markasmain" value="${index}" data-index="${index}">
+                        </div>
+                    </div>
+                `;
+
+                preview.appendChild(col);
+
+                col.querySelector('.remove-btn').addEventListener('click', () => {
+                    removeFile(index);
+                });
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function removeFile(index) {
+        storedFiles.splice(index, 1);
+        updateInputFiles();
+        renderPreviews();
+    }
 
 
 

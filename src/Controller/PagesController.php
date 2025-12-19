@@ -321,25 +321,49 @@ class PagesController extends AppController
 		$this->set("pageTitle","Media News");
 		$this->set('menu', 'media-news');	
 		//$this->set('submenu', 'medianews');	
-		
+		// Load News table		
+		// Fetch all news ordered by latest
+		//$news = TableRegistry::getTableLocator()->get('News')->find()->order(['id' => 'DESC'])->toArray();
+
+		$search = $this->request->getQuery('search');
+
+		$query = TableRegistry::getTableLocator()->get('News')->find()			
+			->where(['News.deleted_at IS' => null])
+			->contain([
+				'NewsImages' => function ($q) {
+					return $q->where(['is_main' => 1]);
+				}
+			])
+			->order(['News.event_date' => 'DESC']);
+
+		if (!empty($search)) {
+			$query->where([
+				'OR' => [
+					'News.title LIKE' => '%' . trim($search) . '%',
+					'News.description LIKE' => '%' . trim($search) . '%',		
+				]
+			]);
+		}
+		$news = $this->paginate($query, [
+			'limit' => 50,
+			'sortableFields' => ['News.id', 'News.title', 'News.image_url', 'News.created', 'NewsImages.id','NewsImages.news_id','NewsImages.is_main','NewsImages.file_name']
+		]);
+
+		$this->set(compact('news'));		
 	}
 
-	public function medianews_new()
-	{
-		$this->set("pageTitle", "Media News");
+	public function newsgallery($newsID=null){
+		$this->set("pageTitle", "Media News Gallery");
 		$this->set('menu', 'media-news');
 		//$this->set('submenu', 'medianews');	
-
 		// Load News table
-		$News = TableRegistry::getTableLocator()->get('News');
-
+		$news = TableRegistry::getTableLocator()->get('News');
+		$newsImages = TableRegistry::getTableLocator()->get('NewsImages');
 		// Fetch all news ordered by latest
-		$list = $News->find()
-			->order(['id' => 'DESC'])
-			->toArray();
-
-		$this->set(compact('list'));
-
+		$news = $news->get($newsID);
+		$newsImages = $newsImages->find()->where(['news_id'=>$newsID])->order(['is_main' => 'DESC'])->toArray();
+		
+		$this->set(compact('news','newsImages'));
 	}
 
 	public function portfolio()

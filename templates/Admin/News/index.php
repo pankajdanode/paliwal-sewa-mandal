@@ -2,7 +2,7 @@
 use Cake\Core\Configure;
 
 $session = $this->getRequest()->getSession();
-$newsData = $session->read('User'); //print_r($newsData); exit;
+$userData = $session->read('User'); //print_r($userData); exit;
 ?>
 
 <!-- Page Title -->
@@ -72,7 +72,7 @@ $newsData = $session->read('User'); //print_r($newsData); exit;
           </div>
           <div class="col-auto">
             <?php echo htmlspecialchars_decode($this->Form->button('<i class="bi bi-search"></i>', ['class' => 'btn btn-primary'])); ?>
-            <?= $this->Html->link('Reset', ['action' => 'members'], ['class' => 'btn btn-secondary']) ?>
+            <?= $this->Html->link('Reset', ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
           </div>
          
         <?= $this->Form->end() ?>
@@ -92,23 +92,33 @@ $newsData = $session->read('User'); //print_r($newsData); exit;
             </tr>
           </thead>
           <tbody>
-            <?php if ($news->count()): ?>
+            <?php 
+              if ($news->count()): 
+                //print_r($news); exit;  
+            ?>
             <?php foreach ($news as $news): 
               $newsID = $news->id;
               $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $newsID], ['class' => 'btn btn-sm btn-info']));
               $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $newsID], ['class' => 'btn btn-sm btn-warning'])); 
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$newsID.');']));
-             $deleteForm = $this->Form->create(null, ['url' => ['action' => 'delete', $newsID], 'id' => 'delete-form-'.$newsID, 'style' => 'display:none']) . $this->Form->end();
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$newsID.');']));            
             ?>
             <tr>
               <td><?= h($news->id) ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => 'btn btn-sm btn-primary'])); ?></td>
-              <td>Image </td>
+              <td><?php echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => ''])); ?></td>
+              <td>
+                <?php if(isset($news->news_images) && !empty($news->news_images)){
+                  //print_r($news->news_images);
+                  $img = !empty($news->news_images[0]->file_name) ? '/uploads/news/'.$news->news_images[0]->file_name : '/img/default-news.jpg';
+                  echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:150px; object-fit:cover;"]), '/admin/news/view/'.$news->id, ['title' => $news->title, 'class' => '']));
+
+                }
+                ?>
+              </td>
                    
               <td><?= $news->event_date->format('d-M-Y') ?></td>
 
               <td><?= $news->created->format('d-M-Y') ?></td>
-              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete.$deleteForm;?> </td>
+              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> </td>
             </tr>
             <?php endforeach; ?>
             <?php else: ?>
@@ -157,10 +167,10 @@ $newsData = $session->read('User'); //print_r($newsData); exit;
 
   })();
 
-function confirmdelete(userID) {
+function confirmdelete(newsID) {
   Swal.fire({
     title: 'Are you sure?',
-    text: 'Delete this member? This action cannot be undone.',
+    text: 'Delete this New? This action cannot be undone.',
     icon: 'warning',
     showCancelButton: true,
     confirmButtonText: 'Yes, delete',
@@ -172,8 +182,7 @@ function confirmdelete(userID) {
     buttonsStyling: false
   }).then((result) => {
     if (result.isConfirmed) {
-      const form = document.getElementById('delete-form-' + userID);
-      if (form) form.submit();
+      window.location.href = `/admin/news/delete/`+newsID;
     }
   });
 }

@@ -16,6 +16,12 @@ class NewsTable extends Table
         $this->setDisplayField('title');
 
         $this->addBehavior('Timestamp');
+
+        $this->hasMany('NewsImages', [
+            'foreignKey' => 'news_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
         
     }
 }
