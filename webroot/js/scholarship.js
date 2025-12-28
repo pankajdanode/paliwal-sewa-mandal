@@ -2,6 +2,7 @@
 
   flatpickr("#dateofbirth", {
     dateFormat: "d-m-Y", // Example format: 2025-05-20
+    maxDate: "today"
   }); 
 
    
@@ -69,7 +70,216 @@
       }, false);
     });
 
-    
+    // add educational details form START
+    document.addEventListener('DOMContentLoaded', function () {
+      const modalEl = document.getElementById('addEducationalDetailsModal');
+      if (modalEl) {
+        modalEl.addEventListener('show.bs.modal', function () {
+          const form = document.getElementById('addeducationaldetailsform');
+          if (form) {
+            //flatpickr("#dateofbirth").clear();
+            form.reset();
+            form.classList.remove('was-validated'); // Remove previous validation
+          }
+        });
+      }
+    });
+
+    const addeducationaldetailsform = document.querySelectorAll('#addeducationaldetailsform');    
+
+    Array.from(addeducationaldetailsform).forEach(form => {      
+
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated'); // Add only if invalid
+          return;
+        } else {
+          event.preventDefault(); // Prevent actual form submission
+          form.classList.add('was-validated');
+
+          const schoolStandard = document.getElementById('ed_school_standard').value.trim(); 
+          //alert(reletion); //return false;
+          const examDetails = document.getElementById('ed_exam_details').value.trim();
+          const marksPercentage = document.getElementById('ed_marks_percentage').value.trim();
+          const boardUniversityName = document.getElementById('ed_board_university_name').value.trim();
+          const schoolCollegeName = document.getElementById('ed_school_college_name').value.trim();
+          const schoolCollegeAddress = document.getElementById('ed_school_college_address').value.trim();
+          //const formattedDOB = formatDateToYMD(dateofbirth);
+
+          const edID = Date.now()+Math.floor(Math.random() * 10000); 
+          const educationalDetailsTableBody = document.getElementById('EducationalDetailsTableBody');
+          if (!educationalDetailsTableBody) {
+            console.error('Error: Table body with ID "educationalDetailsTableBody" not found in the DOM.');
+            return;
+          }
+
+          const row = document.createElement('tr');
+          row.id = `row_${edID}`; // Set a unique ID
+          // <button class="btn btn-xm btn-warning"><i class="bi bi-pencil"></i></button> 
+          row.innerHTML = `
+            <td>${schoolStandard}</td>
+            <td>${examDetails}</td>
+            <td>${marksPercentage}</td>
+            <td>${boardUniversityName}</td>
+            <td>${schoolCollegeName}</td> 
+            <td>${schoolCollegeAddress}</td>           
+            <td>
+              <a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteEd(${edID});"><i class="bi bi-trash"></i></a>
+            </td>
+          `;
+          educationalDetailsTableBody.appendChild(row);            
+          
+          let edArray = [];
+          const newEds = { school_standard: schoolStandard, exam_details: examDetails, marks_percentage: marksPercentage, board_university_name: boardUniversityName, school_college_name: schoolCollegeName, school_college_address: schoolCollegeAddress};
+          // Add to the array
+          edArray.push(newEds);
+          const memberIndex = edArray.length - 1;
+          // Append hidden inputs to the main form
+          const hiddenContainer = document.getElementById('scholarshipform'); 
+          const hiddenInput = document.createElement('input');
+          hiddenInput.type = 'hidden';
+          hiddenInput.name = 'eds[]';
+          hiddenInput.id = edID;          
+          hiddenInput.value = JSON.stringify(edArray);
+          hiddenContainer.appendChild(hiddenInput); // or use form.appendChild(...)
+          
+          
+          // Reset form
+          form.reset();
+          form.classList.remove('was-validated'); // Reset validation state
+
+          const modalEl = document.getElementById('addEducationalDetailsModal');
+
+          // Check if modal element is valid
+          if (!modalEl) {
+            console.error("Modal element with ID 'addEducationalDetailsModal' not found.");
+            return;
+          }
+
+          // Get or create the modal instance
+          let modal = bootstrap.Modal.getInstance(modalEl);
+          if (!modal) {
+            modal = new bootstrap.Modal(modalEl, {
+              backdrop: 'static',
+              keyboard: false
+            });
+          }
+          // Hide the modal
+          
+          modal.hide();
+          
+
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+
+    // add educational details form END
+
+    // add recommended by form START
+    document.addEventListener('DOMContentLoaded', function () {
+      const modalEl = document.getElementById('addRecommendedByModal');
+      if (modalEl) {
+        modalEl.addEventListener('show.bs.modal', function () {
+          const form = document.getElementById('addrecommendedform');
+          if (form) {
+            //flatpickr("#dateofbirth").clear();
+            form.reset();
+            form.classList.remove('was-validated'); // Remove previous validation
+          }
+        });
+      }
+    });
+
+    const addrecommendedform = document.querySelectorAll('#addrecommendedform');    
+
+    Array.from(addrecommendedform).forEach(form => {      
+
+      form.addEventListener('submit', event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated'); // Add only if invalid
+          return;
+        } else {
+          event.preventDefault(); // Prevent actual form submission
+          form.classList.add('was-validated');
+
+          const name = document.getElementById('rb_name').value.trim(); //alert(name); //return false;          
+          const mobileNumber = document.getElementById('rd_mobile_number').value.trim();
+          const email = document.getElementById('rb_email').value.trim();
+          const address = document.getElementById('rb_address').value.trim();
+          //const formattedDOB = formatDateToYMD(dateofbirth);
+
+          const rbID = Date.now()+Math.floor(Math.random() * 10000); 
+          const recommendedByTableBody = document.getElementById('RecommendedByTableBody');
+          if (!recommendedByTableBody) {
+            console.error('Error: Table body with ID "educationalDetailsTableBody" not found in the DOM.');
+            return;
+          }
+
+          const row = document.createElement('tr');
+          row.id = `row_${rbID}`; // Set a unique ID
+          // <button class="btn btn-xm btn-warning"><i class="bi bi-pencil"></i></button> 
+          row.innerHTML = `
+            <td>${name}</td>
+            <td>${mobileNumber}</td>
+            <td>${email}</td>
+            <td>${address}</td>         
+            <td>
+              <a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteRb(${rbID});"><i class="bi bi-trash"></i></a>
+            </td>
+          `;
+          recommendedByTableBody.appendChild(row);            
+          
+          let rbArray = [];
+          const newRbs = { name: name, mobile_number: mobileNumber, email: email, address: address};
+          // Add to the array
+          rbArray.push(newRbs);
+          const memberIndex = rbArray.length - 1;
+          // Append hidden inputs to the main form
+          const hiddenContainer = document.getElementById('scholarshipform'); 
+          const hiddenInput = document.createElement('input');
+          hiddenInput.type = 'hidden';
+          hiddenInput.name = 'rbs[]';
+          hiddenInput.id = rbID;          
+          hiddenInput.value = JSON.stringify(rbArray);
+          hiddenContainer.appendChild(hiddenInput); // or use form.appendChild(...)
+          
+          
+          // Reset form
+          form.reset();
+          form.classList.remove('was-validated'); // Reset validation state
+
+          const modalEl = document.getElementById('addRecommendedByModal');
+
+          // Check if modal element is valid
+          if (!modalEl) {
+            console.error("Modal element with ID 'addRecommendedByModal' not found.");
+            return;
+          }
+
+          // Get or create the modal instance
+          let modal = bootstrap.Modal.getInstance(modalEl);
+          if (!modal) {
+            modal = new bootstrap.Modal(modalEl, {
+              backdrop: 'static',
+              keyboard: false
+            });
+          }
+          // Hide the modal
+          
+          modal.hide();
+          
+
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+
+    // add recommended by form END
 
     
     //const upjatis = <?php echo json_encode($upjatisHindi);?>;
@@ -92,6 +302,74 @@
       }
 
     }); 
+
+
+
+    let storedFiles = [];
+    const fileInput = document.getElementById('files');
+    const preview = document.getElementById('preview');
+
+    fileInput.addEventListener('change', function () {
+        storedFiles = [...storedFiles, ...Array.from(this.files)];
+
+        // Remove duplicates
+        storedFiles = storedFiles.filter(
+            (file, index, self) =>
+                index === self.findIndex(f => f.name === file.name && f.size === file.size)
+        );
+
+        updateInputFiles();
+        renderPreviews();
+    });
+
+    function updateInputFiles() {
+        const dt = new DataTransfer();
+        storedFiles.forEach(file => dt.items.add(file));
+        fileInput.files = dt.files;
+    }
+
+    function renderPreviews() {
+        preview.innerHTML = '';
+
+        storedFiles.forEach((file, index) => {
+            const reader = new FileReader();
+
+            reader.onload = e => {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-3';
+
+                col.innerHTML = `
+                    <div class="card shadow-sm">
+                        <img src="${e.target.result}" class="card-img-top img-thumbnail"
+                            style="height:150px; object-fit:cover;">
+                        <div class="card-body p-2 text-center">
+                            <a href="javascript:void(0);" class="btn btn-sm btn-danger remove-btn"
+                                    data-index="${index}">
+                                Remove
+                            </a> 
+                            
+                        </div>
+                    </div>
+                `;
+
+                preview.appendChild(col);
+
+                col.querySelector('.remove-btn').addEventListener('click', () => {
+                    removeFile(index);
+                });
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function removeFile(index) {
+        storedFiles.splice(index, 1);
+        updateInputFiles();
+        renderPreviews();
+    }
+
+
     
   
 
@@ -172,3 +450,65 @@ function formatDate(dateString) {
   return date.toLocaleDateString('en-GB', options);
 }
 
+
+function confirmDeleteEd(memberID) {
+  //alert(memberID); return false;
+  Swal.fire({
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस शैक्षणिक विवरण को हटाना चाहते हैं? ',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const row = document.getElementById(`row_${memberID}`);
+      if (row) {
+          row.remove();
+      }
+      // Remove hidden input
+      const hiddenInput = document.getElementById(`${memberID}`);
+      if (hiddenInput) {
+          hiddenInput.remove();
+      }      
+    }
+  });
+}
+
+function confirmDeleteRb(memberID) {
+  //alert(memberID); return false;
+  Swal.fire({
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस सिफारिशकर्ता को हटाना चाहते हैं? ',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      const row = document.getElementById(`row_${memberID}`);
+      if (row) {
+          row.remove();
+      }
+      // Remove hidden input
+      const hiddenInput = document.getElementById(`${memberID}`);
+      if (hiddenInput) {
+          hiddenInput.remove();
+      }
+      // perform delete action
+      //Swal.fire('Deleted!', 'Your item has been deleted.', 'success');
+      // Redirect to CakePHP delete route (use POST-safe method if needed)
+      //window.location.href = `/users/clear-parichay-patra/`;
+    }
+  });
+}

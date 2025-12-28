@@ -63,24 +63,38 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
 
                 <h3>शैक्षणिक विवरण (Educational Details) : </h3>
 
-                <ul>
-                    <li><strong>वर्तमान शिक्षा स्तर : </strong><?php echo ucfirst(trim($scholarship->present_school_standard)); ?></li>
-                    <li><strong>पिछली परीक्षा का नाम : </strong> <?php echo ucfirst(trim($scholarship->last_exam_details)); ?></li>
-                    <li>
-                        <strong>पिछली परीक्षा में प्राप्त अंक : </strong> <?php echo ucfirst(trim($scholarship->last_exam_marks_percentage)); ?> 
-                        
-                    </li>
-                    <li>
-                        <strong>बोर्ड / विश्वविद्यालय का नाम : </strong> <?php echo ucfirst(trim($scholarship->preset_board_university_name)); ?> 
+                <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th width="5%">क्र.सं.</th>
+                        <th width="15%">शिक्षा स्तर</th>
+						<th width="20%">परीक्षा का नाम</th> 						
+						<th width="15%">परीक्षा में प्राप्त अंक</th>
+						<th width="15%">बोर्ड / विश्वविद्यालय का नाम</th>
+						<th width="15%">स्कूल/कॉलेज का नाम</th>
+						<th width="15%">स्कूल/कॉलेज का पता</th>
                        
-                    </li>
-                    <li>
-                        <strong>स्कूल/कॉलेज का नाम : </strong> <?php echo ucfirst(trim($scholarship->present_school_college_name)); ?>
-                    </li>
-                    <li>
-                        <strong>स्कूल/कॉलेज का पता : </strong> <?php echo ucfirst(trim($scholarship->preset_school_college_address)); ?> 
-                    </li>                                   
-                </ul>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php 
+                    $i=1;
+                    foreach($educations as $education){                         
+                    ?>
+                    <tr>
+                        <td valign="top"><?php echo $i; ?></td>
+                        <td valign="top"><?php echo trim($education['school_standard']); ?></td>
+                        <td valign="top"><?php echo trim($education['exam_details']); ?></td>
+                        <td valign="top"><?php echo trim($education['marks_percentage']); ?></td>
+                        <td valign="top"><?php echo trim($education['board_university_name']); ?></td>
+                        <td valign="top"><?php echo trim($education['school_college_name']); ?></td>
+                        <td valign="top"><?php echo trim($education['school_college_address']); ?></td>                        
+                                        
+                    </tr>
+                    <?php $i++;}?>
+                </tbody>
+                </table>
+                
 
                 <h3>परिवारिक विवरण (Family Details) : </h3>
 
@@ -113,37 +127,61 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
 
                 <h3>सिफारिशकर्ता विवरण (Recommended By Details) : </h3>
 
-                <ul>
-                    <li><strong>सिफारिशकर्ता 1 का नाम : </strong><?php echo ucfirst(trim($scholarship->recommend_1_name)); ?>, <strong>सिफारिशकर्ता 1 का पता : </strong> <?php echo ucfirst(trim($scholarship->recommend_1_address)); ?></li>
-                    <li>
-                        <strong>सिफारिशकर्ता 2 का नाम : </strong> <?php echo ucfirst(trim($scholarship->recommend_2_name)); ?>,<strong>सिफारिशकर्ता 2 का पता : </strong> <?php echo ucfirst(trim($scholarship->recommend_2_address)); ?>
-                    </li>
-                                     
-                </ul>
-
-                <h3>दस्तावेज़ों की सूची (List of Uploaded or Attached Documents):</h3>
                 <table border="1" cellpadding="5" cellspacing="0">
                 <thead>
                     <tr>
-                        <th width="10%">क्र.सं.</th>
-                        <th width="40%">मूल फ़ाइल नाम</th>
-                        <th width="10%">फ़ाइल प्रकार</th>
+                        <th width="5%">क्र.सं.</th>
+                        <th width="30%">सिफारिशकर्ता का नाम</th>
+						<th width="15%">सिफारिशकर्ता का मोबाईल नंबर</th> 						
+						<th width="15%">सिफारिशकर्ता का ई-मेल</th> 
+						<th width="35%">सिफारिशकर्ता का पता	</th>
                        
                     </tr>
                 </thead>
                 <tbody>
                     <?php 
                     $i=1;
-                    foreach($documents as $document){                         
+                    foreach($recommendations as $recommendation){                         
+                    ?>
+                    <tr>
+                        <td valign="top"><?php echo $i; ?></td>
+                        <td valign="top"><?php echo trim($recommendation['name']); ?></td>
+                        <td valign="top"><?php echo trim($recommendation['mobile_number']); ?></td> 
+                        <td valign="top"><?php echo trim($recommendation['email']); ?></td>
+                        <td valign="top"><?php echo trim($recommendation['address']); ?></td>                       
+                                        
+                    </tr>
+                    <?php $i++;}?>
+                </tbody>
+                </table>
+
+                <h3>दस्तावेज़ों की सूची (List of Uploaded or Attached Documents):</h3>
+                <table border="1" cellpadding="5" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th width="10%">क्र.सं.</th>
+                        <th width="60%">मूल फ़ाइल</th>
+		 				<th width="30%">मूल फ़ाइल नाम</th>
+                       
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php 
+                    $i=1;
+                    foreach($documents as $document){   
+                        $attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($document['file_name']);
+				        $attachedFilePath = Configure::read('SITEURL').'uploads/scholarships/'.trim($document['file_name']);                      
                     ?>
                     <tr>
                         <td valign="top"><?php echo $i; ?></td>
                         <td valign="top">
-                            <?php echo trim($document['original_file_name']); ?>
+                           <img src="<?php echo $attachedFilePath; ?>" height="100px" width="">
                                                      
                         </td>
                         <td valign="top">
-                            <?php echo trim($document['file_type']); ?>
+                            <a href="<?php echo $attachedFile; ?>" target="_blank">
+                                <?php echo trim($document['original_file_name'])?> 
+                            </a>
                         </td>                        
                                         
                     </tr>
