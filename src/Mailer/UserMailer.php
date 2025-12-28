@@ -46,26 +46,26 @@ class UserMailer extends Mailer
             ->setLayout('general');  // src/templates/layout/email/html/general.php
     }
 
-    public function scholarship($scholarship, $documents){
+    public function scholarship($scholarship, $documents, $educations, $recommendations){
         $this
             ->setTo($scholarship->email)
             ->setFrom([Configure::read('SERVER_ADMIN') => Configure::read('SITENAME')])
             ->setSubject('पालीवाल सेवा मंडल में आपका स्वागत है')
             ->setEmailFormat('html')
-            ->setViewVars(['scholarship' => $scholarship, 'documents' => $documents])
+            ->setViewVars(['scholarship' => $scholarship, 'documents' => $documents, 'educations' => $educations, 'recommendations' => $recommendations])
             ->viewBuilder()
             ->setTemplate('scholarship') // src/templates/email/html/parichay.php
             ->setLayout('general');  // src/templates/layout/email/html/general.php
     } 
 
-    public function scholarshiptoadmin($scholarship, $documents){
+    public function scholarshiptoadmin($scholarship, $documents, $educations, $recommendations){
         $this
             ->setTo(Configure::read('SERVER_ADMIN'))
             ->setCc(Configure::read('ADMIN_EMAIL_CC'))
             ->setFrom([Configure::read('SERVER_ADMIN') => Configure::read('SITENAME')])
             ->setSubject('पालीवाल सेवा मंडल में आपका स्वागत है')
             ->setEmailFormat('html')
-            ->setViewVars(['scholarship' => $scholarship, 'documents' => $documents])
+            ->setViewVars(['scholarship' => $scholarship, 'documents' => $documents, 'educations' => $educations, 'recommendations' => $recommendations])
             ->viewBuilder()
             ->setTemplate('scholarshiptoadmin') // src/templates/email/html/parichay.php
             ->setLayout('general');  // src/templates/layout/email/html/general.php

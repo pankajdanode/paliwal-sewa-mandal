@@ -23,6 +23,18 @@ class ScholarshipsTable extends Table
             'dependent' => true,
             'cascadeCallbacks' => true
         ]);
+
+        $this->hasMany('ScholarshipEducations', [
+            'foreignKey' => 'scholarship_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
+
+        $this->hasMany('ScholarshipRecommendations', [
+            'foreignKey' => 'scholarship_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
     }
 
     public function beforeSave(EventInterface $event, EntityInterface $entity, \ArrayObject $options): void{

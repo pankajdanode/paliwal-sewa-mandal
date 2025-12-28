@@ -26,6 +26,8 @@ use Cake\Mailer\MailerAwareTrait;
 use Cake\Event\EventInterface;
 
 use App\Model\Table\ScholarshipDocumentsTable;
+use App\Model\Table\ScholarshipEducationsTable;
+use App\Model\Table\ScholarshipRecommendationsTable;
 
 class ScholarshipsController extends AppController
 {
@@ -33,12 +35,16 @@ class ScholarshipsController extends AppController
 	//Declare properties explicitly
     //protected \App\Model\Table\ScholarshipDocuments $ScholarshipDocuments;
 	protected ScholarshipDocumentsTable $ScholarshipDocuments;
+	protected ScholarshipEducationsTable $ScholarshipEducations;
+	protected ScholarshipRecommendationsTable $ScholarshipRecommendations;
 	
 	public function initialize(): void
     {
         parent::initialize();
 		// Users is automatically available in UsersController
 		$this->ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
+		$this->ScholarshipEducations = $this->fetchTable('ScholarshipEducations');
+		$this->ScholarshipRecommendations = $this->fetchTable('ScholarshipRecommendations');
         
     }
 	public function beforeFilter(EventInterface $event): void{
@@ -69,17 +75,136 @@ class ScholarshipsController extends AppController
 			//print_r($data); exit;
 			if(!empty($data)) {				
 				$flag=true;
-				$msg='';				
-            	$session->write('UserScholarshipData', $data);
-				$this->Flash->success(__('<div class="alert alert-success" role="alert">स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है।.</div>'));
-				return $this->redirect(['action' => 'documents']);
-				
-			}			
-			$this->Flash->error(__('<div class="alert alert-danger" role="alert">स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।</div>'));
-		}
+				$msg='';
+				//echo Time::now(); exit;
+				if(isset($data['documents']) && !empty($data['documents'])){											
+					$uploadedFiles = $data['documents'];
+					//print_r($uploadedFiles); exit; //echo '<br>';					
+					$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
+					$dirScholarships = WWW_ROOT.'uploads'.DS.'scholarships';
+					if(!is_dir(dirname($dirScholarships))) {
+						mkdir(dirname($dirScholarships), 0755, true);
+					}
+					$savedFiles = [];
+					foreach ($uploadedFiles as $file) {
+						//print_r($file);
+						if($file && !$file->getError()) {
+							$microTime = microtime(true);
+							$microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
+							$timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
 
-		$this->set(compact('scholarship'));	
-		
+							$originalName = $file->getClientFilename();
+							$safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
+
+							$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+							$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+							$fileType = $file->getClientMediaType();
+							$fileSize = $file->getSize();
+							$file->moveTo($dirTemp.DS.$filename);			
+							$savedFiles[] = ['original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+						}
+						
+					}
+					//print_r($savedFiles); exit;
+				}
+
+				$scholarshipData = $data;
+				//print_r($scholarshipData); exit;
+				if(!empty($scholarshipData)) {
+					//print_r($scholarshipData); 
+					//exit;
+					if (!empty($scholarshipData['date_of_birth'])) {
+						$dob = \DateTime::createFromFormat('d-m-Y', $scholarshipData['date_of_birth']);
+						if($dob){
+							$scholarshipData['date_of_birth'] = $dob->format('Y-m-d');
+						}
+					}
+					//print_r($scholarshipData); exit;
+					$flag=true;
+					$msg='';
+					if (isset($scholarshipData['eds']) && !empty($scholarshipData['eds'])) {
+						$edsdata = [];
+						foreach ($scholarshipData['eds'] as $val) {
+							$decoded = json_decode($val, true);
+							if (isset($decoded[0])) {
+								$edsdata[] = $decoded[0];
+							} else {
+								$edsdata[] = $decoded; 
+							}
+						}
+						$scholarshipData['scholarship_educations'] = $edsdata;
+						unset($scholarshipData['eds']);						
+					}
+					if (isset($scholarshipData['rbs']) && !empty($scholarshipData['rbs'])) {
+						$rbdata = [];
+						foreach ($scholarshipData['rbs'] as $val) {
+							$decoded = json_decode($val, true);
+							if (isset($decoded[0])) {
+								$rbdata[] = $decoded[0];
+							} else {
+								$rbdata[] = $decoded; 
+							}
+						}
+						$scholarshipData['scholarship_recommendations'] = $rbdata;
+						unset($scholarshipData['rbs']);
+					}
+
+					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations']]);
+					$scholarship->status = 2;				
+					$scholarship->is_deleted = 0;
+					//$user->created = Time::now();
+					//$user->modified = Time::now();
+					if ($this->Scholarships->save($scholarship)) {
+						//print_r($scholarship); exit;
+						$scholarshipId = $scholarship->id;						
+						
+						if(!empty($savedFiles)) {
+							//print_r($savedFiles); exit;						
+							foreach($savedFiles as $savedFile){
+								$filename = $savedFile['file_name'];
+								$sourcePath = $dirTemp.DS.$filename ;
+								$targetPath = $dirScholarships.DS.$filename;
+								if(file_exists($sourcePath)){
+									//mkdir($targetDir, 0775, true);
+									if(copy($sourcePath, $targetPath)) {
+										$document = $this->ScholarshipDocuments->newEmptyEntity(); // adjust for your model association
+										$document->scholarship_id = $scholarshipId; // If applicable
+										$document->original_file_name = $savedFile['original_file_name'];
+										$document->file_name = $savedFile['file_name'];
+										$document->file_type = $savedFile['file_type'];
+										$document->file_title = $savedFile['file_title'];
+										$document->file_size = $savedFile['file_size'];
+									
+										$this->ScholarshipDocuments->save($document);
+										unlink($sourcePath); // Delete original
+									}
+									
+								}
+							}					
+						}									
+						$session->write('Scholarship.unique_id', $scholarship->unique_id);
+						// Send Email Notification to Member and Admin
+						try {
+							
+							$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							
+						} catch (\Exception $e) {
+							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+						}
+						$msg ='स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है ।';
+						$this->Message($msg);
+						//$session->delete('UserScholarshipData');
+						return $this->redirect(['action' => 'thankyou']);
+					}
+					$this->Message('स्कॉलरशिप आवेदन फॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें ।',0);
+				}	
+				$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें । ',0);
+			}	
+			$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।',0);	
+		}
+		$this->set(compact('scholarship'));		
 	}
 
 	public function documents(){	
@@ -250,7 +375,7 @@ class ScholarshipsController extends AppController
 		if(isset($userData['unique_id']) && $userData['unique_id'] !=''){
 			$uniqueID = $userData['unique_id'];
 		}		
-		$scholarship = $this->Scholarships->find()->where(['Scholarships.unique_id' => $uniqueID])->contain(['ScholarshipDocuments'])->first(); 
+		$scholarship = $this->Scholarships->find()->where(['Scholarships.unique_id' => $uniqueID])->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])->first(); 
 		//print_r($scholarship); exit;		
 		// Include mpdf vendor for pdf generation
 		require_once(ROOT.DS.'vendor'.DS.'mpdf'.DS.'mpdf'.DS.'src'.DS.'Mpdf.php');
@@ -289,8 +414,8 @@ class ScholarshipsController extends AppController
 			<td><b>मोबाईल नंबर</b> - '.trim($scholarship->mobile).' </td> 
 			</tr>';
 
-		$summary .= '<tr><td colspan="2"><h3>शैक्षणिक विवरण (Educational Details)</h3></td></tr>';
-		$summary .= '<tr> 
+		//$summary .= '<tr><td colspan="2"><h3>शैक्षणिक विवरण (Educational Details)</h3></td></tr>';
+		/*$summary .= '<tr> 
 		 	<td><b>वर्तमान शिक्षा स्तर</b> - '.trim($scholarship->present_school_standard).' </td>
 			<td><b>पिछली परीक्षा का नाम </b> - '.trim($scholarship->last_exam_details).'</td> 
 			</tr>';
@@ -301,7 +426,7 @@ class ScholarshipsController extends AppController
 		$summary .= '<tr> 
 		 	<td><b>स्कूल/कॉलेज का नाम</b> - '.trim($scholarship->present_school_college_name).' </td>
 			<td><b>स्कूल/कॉलेज का पता</b> - '.trim($scholarship->preset_school_college_address).'</td> 
-			</tr>';
+			</tr>'; */
 
 		$summary .= '<tr><td colspan="2"><h3>परिवारिक विवरण (Family Details)</h3></td></tr>';
 		$summary .= '<tr> 
@@ -327,7 +452,7 @@ class ScholarshipsController extends AppController
 			<td>&nbsp;</td> 
 			</tr>';
 
-		$summary .= '<tr><td colspan="2"><h3>सिफारिशकर्ता विवरण (Recommended By Details)</h3></td></tr>';
+		/* $summary .= '<tr><td colspan="2"><h3>सिफारिशकर्ता विवरण (Recommended By Details)</h3></td></tr>';
 		$summary .= '<tr> 
 		 	<td><b>सिफारिशकर्ता 1 का नाम</b> - '.trim($scholarship->recommend_1_name).' </td>
 			<td><b>सिफारिशकर्ता 1 का पता</b> - '.trim($scholarship->recommend_1_address).'</td> 
@@ -335,7 +460,7 @@ class ScholarshipsController extends AppController
 		$summary .= '<tr> 
 		 	<td><b>सिफारिशकर्ता 2 का नाम</b> - '.trim($scholarship->recommend_2_name).' </td>
 			<td><b>सिफारिशकर्ता 2 का पता</b> - '.trim($scholarship->recommend_2_address).'</td> 
-			</tr>';		
+			</tr>';	*/
 
 		$summary .= '<tr> 
 		 	<td>&nbsp;</td> 
@@ -343,28 +468,95 @@ class ScholarshipsController extends AppController
 			</tr>';
 		$summary .= '</table>';
 
-		$summary .='<h4 align="center">दस्तावेज़ों की सूची (List of Uploaded or Attached Documents)</h4><br>';
+		$summary .='<h4 align="center">शैक्षणिक विवरण (Educational Details)</h4><br>';
+		if(isset($scholarship->scholarship_educations) && !empty($scholarship->scholarship_educations)){
+			$summary .= '<table class="TFamilytable" style="">';
+			$summary .= '<thead><tr> 
+						<th width="5%">क्र.सं.</th> 
+		 				<th width="15%">शिक्षा स्तर</th>
+						<th width="20%">परीक्षा का नाम</th> 						
+						<th width="15%">परीक्षा में प्राप्त अंक</th>
+						<th width="15%">बोर्ड / विश्वविद्यालय का नाम</th>
+						<th width="15%">स्कूल/कॉलेज का नाम</th>
+						<th width="15%">स्कूल/कॉलेज का पता</th> 
+						</tr></thead>'; 
+			$summary .= '<tbody>';
+			$i=1;
+			foreach($scholarship->scholarship_educations as $education){
+				$summary .= '<tr>';	
+				$summary .= '<td>'.$i.'</td>';			
+				$summary .= '<td>'.trim($education->school_standard).' 
+				</td>';
+				$summary .= '<td>'.trim($education->exam_details).' 
+				</td>';
+				$summary .= '<td>'.trim($education->marks_percentage).' 
+				</td>';
+				$summary .= '<td>'.trim($education->board_university_name).' 
+				</td>';
+				$summary .= '<td>'.trim($education->school_college_name).' 
+				</td>';
+				$summary .= '<td>'.trim($education->school_college_address).' 
+				</td>';
+				
 
+				$summary .= '</tr>';
+				$i++;
+			}
+			$summary .= '</tbody>';
+			$summary .= '</table>';
+		}
+
+		$summary .='<h4 align="center">सिफारिशकर्ता विवरण</h4><br>';
+		if(isset($scholarship->scholarship_recommendations) && !empty($scholarship->scholarship_recommendations)){
+			$summary .= '<table class="TFamilytable" style="">';
+			$summary .= '<thead><tr> 
+						<th width="10%">क्र.सं.</th> 
+		 				<th width="60%">सिफारिशकर्ता का नाम</th>
+						<th width="15%">सिफारिशकर्ता का मोबाईल नंबर</th> 						
+						<th width="15%">सिफारिशकर्ता का ई-मेल</th> 
+						<th width="15%">सिफारिशकर्ता का पता	</th> 
+						</tr></thead>'; 
+			$summary .= '<tbody>';
+			$i=1;
+			foreach($scholarship->scholarship_recommendations as $recommendations){
+				$summary .= '<tr>';	
+				$summary .= '<td>'.$i.'</td>';			
+				$summary .= '<td>'.trim($recommendations->name).' 
+				</td>';
+				$summary .= '<td>'.trim($recommendations->mobile_number).' 
+				</td>';
+				$summary .= '<td>'.trim($recommendations->email).' 
+				</td>';
+				$summary .= '<td>'.trim($recommendations->address).' 
+				</td>';
+				
+
+				$summary .= '</tr>';
+				$i++;
+			}
+			$summary .= '</tbody>';
+			$summary .= '</table>';
+		}
+
+		$summary .='<h4 align="center">दस्तावेज़ों की सूची (List of Uploaded or Attached Documents)</h4><br>';
 		if(isset($scholarship->scholarship_documents) && !empty($scholarship->scholarship_documents)){
 			$summary .= '<table class="TFamilytable" style="">';
 			$summary .= '<thead><tr> 
 						<th width="10%">क्र.सं.</th> 
-		 				<th width="60%">मूल फ़ाइल नाम</th>
-						<th width="15%">फ़ाइल प्रकार</th> 						
-						<th width="15%">फ़ाइल आकार</th> 
+						<th width="60%">मूल फ़ाइल</th>
+		 				<th width="30%">मूल फ़ाइल नाम</th>
+						
 						</tr></thead>'; 
 			$summary .= '<tbody>';
 			$i=1;
 			foreach($scholarship->scholarship_documents as $documents){
+				$attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($documents->file_name);
+				$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
 				$summary .= '<tr>';	
-				$summary .= '<td>'.$i.'</td>';			
-				$summary .= '<td>'.trim($documents->original_file_name).' 
-				</td>';
-				$summary .= '<td>'.trim($documents->file_type).' 
-				</td>';
-				$summary .= '<td>'.$this->readableFileSize($documents->file_size).' 
-				</td>';
-
+				$summary .= '<td>'.$i.'</td>';	
+				$summary .= '<td><img src="'.$attachedFilePath.'" height="100px" width=""></td>';		
+				$summary .= '<td><a href="'.$attachedFile.'" target="_blank">'.trim($documents->original_file_name).' </a> 
+				</td>'; 
 				$summary .= '</tr>';
 				$i++;
 			}
