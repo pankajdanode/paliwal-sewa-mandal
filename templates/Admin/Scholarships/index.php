@@ -63,26 +63,35 @@ $userData = $session->read('User'); //print_r($userData); exit;
         </thead>
         <tbody>
           <?php if (isset($scholarships) && $scholarships->count()): ?>
-            <?php foreach ($scholarships as $s): $sid = (int)$s->id; $isApproved = ((int)($s->status ?? 0)===1); ?>
+            <?php foreach ($scholarships as $s): 
+              $sid = (int)$s->id;
+              $uniqueID = $s->unique_id; 
+              $isApproved = ((int)($s->status ?? 0)===1);
+
+              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>',['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit']));
+
+              $download = htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i>', '/scholarships/download/'.$uniqueID, ['class' => 'btn btn-sm btn-success']));
+
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$sid.');']));
+            ?>
               <tr>
                 <td><?= h($sid) ?></td>
-                <td><?= h($s->unique_id ?? '') ?></td>
+                <td><?php echo htmlspecialchars_decode($this->Html->link($s->unique_id, '/scholarships/download/'.$uniqueID, ['class' => '', 'title'=>'Download'])); ?></td>
                 <td><?= h($s->student_name ?? '') ?></td>
                 <td><?= h($s->email ?? '') ?></td>
                 <td><?= h($s->mobile ?? '') ?></td>
                 <td><?= h(($statusMap[$s->status] ?? '')) ?></td>
                 <td><?= $s->created ? $s->created->format('d-M-Y H:i') : '' ?></td>
-                <td>
-                  <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit'])) ?>
-                  <?php if ($isApproved): ?>
+                <td> <?php echo $download.' '.$edit;?>
+                <!--  
+                <?php // echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit'])) ?>
+                  <?php //if ($isApproved): ?>
                     <button class="btn btn-sm btn-danger" title="Cannot delete Approved" disabled><i class="bi bi-trash"></i></button>
-                  <?php else: ?>
-                    <?= $this->Form->postLink('<i class="bi bi-trash"></i>', ['action' => 'delete', $sid], [
-                      'class' => 'btn btn-sm btn-danger',
-                      'escapeTitle' => false,
-                      'confirm' => 'Are you sure you want to delete this scholarship?'
-                    ]) ?>
-                  <?php endif; ?>
+                  <?php //else: ?>
+                    <?php // echo $this->Form->postLink('<i class="bi bi-trash"></i>', ['action' => 'delete', $sid], ['class' => 'btn btn-sm btn-danger', 'escapeTitle' => false,'confirm' => 'Are you sure you want to delete this scholarship?'
+                    //]) ?>
+                  <?php //endif; ?>
+                -->
                 </td>
               </tr>
             <?php endforeach; ?>

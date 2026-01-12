@@ -52,7 +52,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
     <!-- End Section Title -->
        
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">          
+    <div class="container" data-aos="fade-up" data-aos-delay="100">     
+      
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-6">
+             <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
+          </div>
+        </div>
 
         <!-- Search Form -->
         <?= $this->Form->create(null, ['type' => 'get', 'class' => 'row g-2 mb-3']) ?>
@@ -94,9 +100,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <?php foreach ($users as $user): 
               $userID = $user->id;
               $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $userID], ['class' => 'btn btn-sm btn-info']));
-              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $userID], ['class' => 'btn btn-sm btn-warning'])); 
+              $edit ='';
+              //$edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $userID], ['class' => 'btn btn-sm btn-warning'])); 
               $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$userID.');']));
-             $deleteForm = $this->Form->create(null, ['url' => ['action' => 'delete', $userID], 'id' => 'delete-form-'.$userID, 'style' => 'display:none']) . $this->Form->end();
+             
             ?>
             <tr>
               <td><?= h($user->id) ?></td>
@@ -107,7 +114,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                               
               <td><?= $user->created->format('d-M-Y H:i') ?></td>
               <td>
-                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete.$deleteForm;?> 
+                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> 
               </td>
             </tr>
             <?php endforeach; ?>
@@ -172,8 +179,9 @@ function confirmdelete(userID) {
     buttonsStyling: false
   }).then((result) => {
     if (result.isConfirmed) {
-      const form = document.getElementById('delete-form-' + userID);
-      if (form) form.submit();
+      window.location.href = `/admin/users/delete/`+userID;
+      //const form = document.getElementById('delete-form-' + userID);
+      //if (form) form.submit();
     }
   });
 }

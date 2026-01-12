@@ -48,7 +48,7 @@ class ScholarshipsController extends AppController
 	}
     public function index(){
         $this->set("pageTitle","Scholarships");
-        $this->set('menu', 'admin');
+        $this->set('menu', 'scholarships');
         $this->set('submenu', 'scholarships');
 
         $search = (string)($this->request->getQuery('search') ?? '');
@@ -80,7 +80,165 @@ class ScholarshipsController extends AppController
         $this->set(compact('scholarships','search','statusMap'));
     }
 
-    public function edit($id = null)
+    public function edit($id = null){
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Edit Scholarship");
+        $this->set('menu', 'admin');
+        $this->set('submenu', 'scholarships');
+
+        $Scholarships = $this->fetchTable('Scholarships');
+        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
+
+        $scholarship = $Scholarships->find()
+            ->where(['Scholarships.id' => (int)$id])
+            ->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])
+            ->firstOrFail();
+
+        $isApproved = ((int)($scholarship->status ?? 0) === 1);
+        $canEdit = ((int)($scholarship->status ?? 0) === 2); // Under Review
+
+		if ($this->request->is(['patch','post','put'])) {
+			//echo Time::now(); exit;
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {				
+				$flag=true;
+				$msg='';
+				//echo Time::now(); exit;
+				if(isset($data['documents']) && !empty($data['documents'])){											
+					$uploadedFiles = $data['documents'];
+					//print_r($uploadedFiles); exit; //echo '<br>';					
+					$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
+					$dirScholarships = WWW_ROOT.'uploads'.DS.'scholarships';
+					if(!is_dir(dirname($dirScholarships))) {
+						mkdir(dirname($dirScholarships), 0755, true);
+					}
+					$savedFiles = [];
+					foreach ($uploadedFiles as $file) {
+						//print_r($file);
+						if($file && !$file->getError()) {
+							$microTime = microtime(true);
+							$microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
+							$timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
+
+							$originalName = $file->getClientFilename();
+							$safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
+
+							$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+							$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+							$fileType = $file->getClientMediaType();
+							$fileSize = $file->getSize();
+							$file->moveTo($dirTemp.DS.$filename);			
+							$savedFiles[] = ['original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+						}
+						
+					}
+					//print_r($savedFiles); exit;
+				}
+
+				$scholarshipData = $data;
+				//print_r($scholarshipData); exit;
+				if(!empty($scholarshipData)) {
+					//print_r($scholarshipData); 
+					//exit;
+					if (!empty($scholarshipData['date_of_birth'])) {
+						$dob = \DateTime::createFromFormat('d-m-Y', $scholarshipData['date_of_birth']);
+						if($dob){
+							$scholarshipData['date_of_birth'] = $dob->format('Y-m-d');
+						}
+					}
+					//print_r($scholarshipData); exit;
+					$flag=true;
+					$msg='';
+					if (isset($scholarshipData['eds']) && !empty($scholarshipData['eds'])) {
+						$edsdata = [];
+						foreach ($scholarshipData['eds'] as $val) {
+							$decoded = json_decode($val, true);
+							if (isset($decoded[0])) {
+								$edsdata[] = $decoded[0];
+							} else {
+								$edsdata[] = $decoded; 
+							}
+						}
+						$scholarshipData['scholarship_educations'] = $edsdata;
+						unset($scholarshipData['eds']);						
+					}
+					if (isset($scholarshipData['rbs']) && !empty($scholarshipData['rbs'])) {
+						$rbdata = [];
+						foreach ($scholarshipData['rbs'] as $val) {
+							$decoded = json_decode($val, true);
+							if (isset($decoded[0])) {
+								$rbdata[] = $decoded[0];
+							} else {
+								$rbdata[] = $decoded; 
+							}
+						}
+						$scholarshipData['scholarship_recommendations'] = $rbdata;
+						unset($scholarshipData['rbs']);
+					}
+
+					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations']]);
+					$scholarship->status = 2;				
+					$scholarship->is_deleted = 0;
+					//$user->created = Time::now();
+					//$user->modified = Time::now();
+					if ($this->Scholarships->save($scholarship)) {
+						//print_r($scholarship); exit;
+						$scholarshipId = $scholarship->id;						
+						
+						if(!empty($savedFiles)) {
+							//print_r($savedFiles); exit;						
+							foreach($savedFiles as $savedFile){
+								$filename = $savedFile['file_name'];
+								$sourcePath = $dirTemp.DS.$filename ;
+								$targetPath = $dirScholarships.DS.$filename;
+								if(file_exists($sourcePath)){
+									//mkdir($targetDir, 0775, true);
+									if(copy($sourcePath, $targetPath)) {
+										$document = $this->ScholarshipDocuments->newEmptyEntity(); // adjust for your model association
+										$document->scholarship_id = $scholarshipId; // If applicable
+										$document->original_file_name = $savedFile['original_file_name'];
+										$document->file_name = $savedFile['file_name'];
+										$document->file_type = $savedFile['file_type'];
+										$document->file_title = $savedFile['file_title'];
+										$document->file_size = $savedFile['file_size'];
+									
+										$this->ScholarshipDocuments->save($document);
+										unlink($sourcePath); // Delete original
+									}
+									
+								}
+							}					
+						}									
+						$session->write('Scholarship.unique_id', $scholarship->unique_id);
+						// Send Email Notification to Member and Admin
+						try {
+							
+							$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							
+						} catch (\Exception $e) {
+							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+						}
+						$msg ='स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है ।';
+						$this->Message($msg);
+						//$session->delete('UserScholarshipData');
+						return $this->redirect(['action' => 'thankyou']);
+					}
+					$this->Message('स्कॉलरशिप आवेदन फॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें ।',0);
+				}	
+				$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें । ',0);
+			}	
+			$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।',0);	
+		}
+		//$this->set(compact('scholarship'));	
+        $statusOptions = [1 => 'Approved', 2 => 'Under Review', 3 => 'Rejected', 4 => 'Pending'];
+        $this->set(compact('scholarship', 'statusOptions', 'isApproved', 'canEdit'));	
+	}
+
+
+    /* public function edit($id = null)
     {
         $this->set("pageTitle","Edit Scholarship");
         $this->set('menu', 'admin');
@@ -177,7 +335,7 @@ class ScholarshipsController extends AppController
 
         $statusOptions = [1 => 'Approved', 2 => 'Under Review', 3 => 'Rejected', 4 => 'Pending'];
         $this->set(compact('scholarship', 'statusOptions', 'isApproved', 'canEdit', 'docCategories'));
-    }
+    } */
 
     public function delete($id = null)
     {
