@@ -215,8 +215,8 @@ class ScholarshipsController extends AppController
 						// Send Email Notification to Member and Admin
 						try {
 							
-							$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
-							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							//$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
+							//$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
 							
 						} catch (\Exception $e) {
 							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
@@ -224,7 +224,7 @@ class ScholarshipsController extends AppController
 						$msg ='स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है ।';
 						$this->Message($msg);
 						//$session->delete('UserScholarshipData');
-						return $this->redirect(['action' => 'thankyou']);
+						return $this->redirect(['action' => 'index']);
 					}
 					$this->Message('स्कॉलरशिप आवेदन फॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें ।',0);
 				}	
