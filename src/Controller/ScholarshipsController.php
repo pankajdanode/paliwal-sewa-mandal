@@ -372,9 +372,14 @@ class ScholarshipsController extends AppController
 		$this->set('submenu', 'parichay-online-registration');
 		$session = $this->request->getSession();
         $userData = $session->read('Scholarship');
-		if(isset($userData['unique_id']) && $userData['unique_id'] !=''){
+		if(isset($uniqueID) && $uniqueID !=null){
+			$uniqueID = $uniqueID;
+		}elseif(isset($userData['unique_id']) && $userData['unique_id'] !=''){
 			$uniqueID = $userData['unique_id'];
-		}		
+		}
+		/* if(isset($userData['unique_id']) && $userData['unique_id'] !=''){
+			$uniqueID = $userData['unique_id'];
+		}*/		
 		$scholarship = $this->Scholarships->find()->where(['Scholarships.unique_id' => $uniqueID])->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])->first(); 
 		//print_r($scholarship); exit;		
 		// Include mpdf vendor for pdf generation
@@ -383,7 +388,11 @@ class ScholarshipsController extends AppController
 		//$img_url =  Router::url($img,true); //echo $img_url; exit;
 		$logo = WWW_ROOT.'/img/logo-main.png';
 		$summary='<h2 style="font-family:notodev;" align="center">स्कॉलरशिप आवेदन फॉर्म - <strong>'.$scholarship->unique_id.' </strong></h2><br>';
-		$dobUser = $scholarship->date_of_birth->format('l, d F Y');
+		//$dobUser = $scholarship->date_of_birth->format('l, d F Y');
+		//echo $scholarship->date_of_birth; exit;
+		$dobUser = !empty($scholarship->date_of_birth) ? $scholarship->date_of_birth->format('l, d F Y') : '';
+		
+		//echo $dobUser; exit;
 		$summary .= '<table style=" width: 100%; margin-bottom: 20px; padding: 8px; background: #EEEEEE; border-left: 4px solid rgb(2, 39, 54); ">';
 		$summary .= '<tr><td colspan="2" style="margin-top:20px;"><h3>आवेदक की व्यक्तिगत जानकारी(Personal Details)</h3></td></tr>';
 		$summary .= '<tr> 
