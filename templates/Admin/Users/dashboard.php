@@ -39,7 +39,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <div class="pricing-card">
               <h3>Total Members</h3>
               <div class="price">                
-                <span class="amount">100</span>
+                <span class="amount"><?php echo $countMembers;?></span>
               </div>
               <?php echo htmlspecialchars_decode($this->Html->link(' Manage
                 <i class="bi bi-arrow-right"></i>','/admin/users/members',['title'=>'Dashboard','class'=>'btn btn-primary'])); ?>
@@ -52,7 +52,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <div class="pricing-card popular">              
               <h3>Scholarships</h3>
               <div class="price">
-                <span class="amount">100</span>
+                <span class="amount"><?php echo $countScholarships;?></span>
               </div>
              
 
@@ -67,7 +67,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <div class="pricing-card">
               <h3>Media and News</h3>
               <div class="price">
-                <span class="amount">45</span>
+                <span class="amount"><?php echo $countNews;?></span>
               </div>
 
 

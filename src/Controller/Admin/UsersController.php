@@ -20,6 +20,8 @@ class UsersController extends AppController
 	//Declare properties explicitly
 	protected \App\Model\Table\UserDetailsTable $UserDetails;
 	protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
+	protected \App\Model\Table\ScholarshipsTable $Scholarships;
+	protected \App\Model\Table\NewsTable $News;
 
 	public function initialize(): void
 	{
@@ -28,6 +30,8 @@ class UsersController extends AppController
 		$this->UserDetails = $this->fetchTable('UserDetails');
 		$this->FamilyMembers = $this->fetchTable('FamilyMembers');
 		//$this->viewBuilder()->setLayout('admin');       
+		$this->Scholarships = $this->fetchTable('Scholarships');
+		$this->News = $this->fetchTable('News');
 	}
 
 	public function beforeFilter(EventInterface $event): void
@@ -45,7 +49,11 @@ class UsersController extends AppController
 		$getAuth = $this->Authentication->getIdentity();
 		$userID = $getAuth->get('id'); //echo $userID; exit;
 		$user = $this->Users->get($userID, contain: ['UserDetails']);
+		$countMembers = $this->Users->find()->where(['Users.type' => 2])->count();
+		$countScholarships = $this->Scholarships->find()->where(['Scholarships.is_deleted' => 0])->count();
+		$countNews = $this->News->find()->where(['News.deleted_at IS' => null])->count();
 		//print_r($user); exit;
+		$this->set(compact('countMembers','countScholarships', 'countNews'));
 	}
 
 	public function members()
@@ -108,16 +116,34 @@ class UsersController extends AppController
 		$user = $this->Users->get($id);
 	}
 
+	/* public function delete($id = null){        
+        $entity = $this->News->get($id);	
+		if($entity){
+			//print_r($entity); exit;
+			$entity->deleted_at = FrozenTime::now();
+        	if($this->News->save($entity)) {
+				$this->Message('News has been deleted successfully.');
+			} else {
+				$this->Message('News could not been deleted successfully.',0);
+			}
+		}else{
+			$this->Message('News could not been found.',0);
+		}
+		return $this->redirect(['action' => 'index', $id]);
+    }*/
+
 	public function delete($id = null)
 	{
-		$this->request->allowMethod(['post', 'delete']);
+		
 		$user = $this->Users->get($id);
 		if ($this->Users->delete($user)) {
-			$this->Flash->success(__('The user has been deleted.'));
+			
+			$this->Message('User has been deleted successfully.');
 		} else {
-			$this->Flash->error(__('The user could not be deleted. Please, try again.'));
+			
+			$this->Message('User could not been deleted successfully.',0);
 		}
-		return $this->redirect(['action' => 'index']);
+		return $this->redirect(['action' => 'members']);
 	}
 
 	// GET /members
