@@ -582,7 +582,7 @@ class ScholarshipsController extends AppController
 		$replacements = array($logo,$summary);
 		$html = str_replace($needles, $replacements, $string);
 		
-		$pdfFilename = 'Scholarship-Form-'.$uniqueID.'.pdf';
+		$pdfFilename = 'Scholarship-'.strtolower(str_replace(' ', '-', trim($scholarship->student_name))).'-'.$uniqueID.'.pdf';
 		//$mpdf = new \Mpdf\Mpdf();
 		//$mpdf = new \Mpdf\Mpdf(['c','A4','','' ,'margin_left' => 10, 'margin_right' => 10, 'margin_top' => 5, 'margin_bottom' => 20, 'margin_header' => 5, 'margin_footer' => 10]);
 		$defaultConfig = (new \Mpdf\Config\ConfigVariables())->getDefaults();
