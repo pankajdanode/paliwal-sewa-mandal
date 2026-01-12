@@ -35,7 +35,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
       <nav class="breadcrumbs">
         <div class="container">
           <ol>
-            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> मुख्य पृष्ठ','/',['title'=>'मुख्य पृष्ठ','class'=>''])); ?></li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Scholarship','/admin/scholarships/',['title'=>'Scholarship','class'=>''])); ?></li>
             <li class="current"><b>Edit Scholarship - <?= h($scholarship->unique_id ?? ('#'.$scholarship->id)) ?></b></li>
           </ol>
         </div>
@@ -608,11 +608,11 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-images"></i></span>
                       
-                      <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" required="true" placeholder="Upload Files / Documents *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
+                      <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" placeholder="Upload Files / Documents *" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
                      
-                      <div class="invalid-feedback">
+                      <!-- <div class="invalid-feedback">
                         Upload Files / Documents
-                      </div>
+                      </div> -->
                     </div> 
                 </div>
 
