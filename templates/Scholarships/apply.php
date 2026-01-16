@@ -577,7 +577,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" required="true" placeholder="Upload Files / Documents *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
                      
                       <div class="invalid-feedback">
-                        Upload Files / Documents.  Each file must not be greater than <b>100 KB</b> in size.
+                        Upload Files / Documents.  Each file must not be greater than <b>300 KB</b> in size.
                       </div>
 
                       <div class="valid-feedback">
