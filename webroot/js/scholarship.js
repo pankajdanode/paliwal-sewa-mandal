@@ -303,13 +303,62 @@
 
     }); 
 
+    
+    
+    
+
+    
+
 
 
     let storedFiles = [];
     const fileInput = document.getElementById('files');
     const preview = document.getElementById('preview');
 
+    const MAX_SIZE = 300 * 1024; // 100 KB
+
     fileInput.addEventListener('change', function () {
+
+      let newFiles = Array.from(this.files);
+
+      
+
+    // ===== FILE SIZE VALIDATION START =====
+    const invalidFiles = newFiles.filter(function(file) {
+        return file.size > MAX_SIZE;
+    });
+
+    if (invalidFiles.length > 0) {
+
+        /* let names = invalidFiles.map(function(f) {
+            return f.name;
+        }).join("\n");
+        alert("These files exceed 300 KB limit:\n" + names); */
+
+        const names = invalidFiles.map(f => f.name).join("<br>");
+
+        Swal.fire({
+            title: 'फ़ाइल साइज अधिक है',
+            html: `<strong>ये फ़ाइलें 300 KB से बड़ी हैं:</strong><br>${names}`,
+            icon: 'warning',
+            confirmButtonText: 'ठीक है',
+            customClass: {
+                confirmButton: 'btn btn-danger'
+            },
+            buttonsStyling: false
+        });
+
+
+        
+
+        this.value = "";                 // clear input
+        fileInput.classList.add('is-invalid');
+        return;                          // STOP further execution
+    }
+
+    fileInput.classList.remove('is-invalid');
+    // ===== FILE SIZE VALIDATION END =====
+
         storedFiles = [...storedFiles, ...Array.from(this.files)];
 
         // Remove duplicates

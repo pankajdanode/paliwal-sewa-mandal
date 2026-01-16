@@ -565,6 +565,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       <li>☑ आपका हस्ताक्षर, पिता / माता का हस्ताक्षर, स्कूल / कॉलेज प्राचार्य का हस्ताक्षर, सिफारिशकर्ता सम्मति पत्र, सिफारिशकर्ता का हस्ताक्षर, </li>
                       <li>☑ कोई अन्य प्रासंगिक दस्तावेज़</li>
                     </ul>
+
+                    <h5 style="color:red;">फ़ाइल का अधिकतम आकार 300 KB अनुमत है। कृपया 300 KB से कम आकार की फ़ाइल अपलोड करें।</h5>
                   </div>
                 </div>
 
@@ -575,8 +577,13 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" required="true" placeholder="Upload Files / Documents *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
                      
                       <div class="invalid-feedback">
-                        Upload Files / Documents
+                        Upload Files / Documents.  Each file must not be greater than <b>100 KB</b> in size.
                       </div>
+
+                      <div class="valid-feedback">
+                        Looks good!
+                      </div>
+
                     </div> 
                 </div>
 
