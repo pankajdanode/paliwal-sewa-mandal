@@ -28,6 +28,7 @@ use Cake\Event\EventInterface;
 use App\Model\Table\ScholarshipDocumentsTable;
 use App\Model\Table\ScholarshipEducationsTable;
 use App\Model\Table\ScholarshipRecommendationsTable;
+use App\Service\MinioService;
 
 class ScholarshipsController extends AppController
 {
@@ -49,7 +50,7 @@ class ScholarshipsController extends AppController
     }
 	public function beforeFilter(EventInterface $event): void{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize']);
+		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio']);
 	}
     
 	public function index(){		
@@ -632,7 +633,7 @@ class ScholarshipsController extends AppController
 	
 	
 	public function readableFileSize($bytes, $precision = 2) {
-		$bytes = (float) $bytes; // ✅ Cast here once
+		$bytes = (float) $bytes; // Cast here once
 		$units = ['B', 'KB', 'MB', 'GB', 'TB'];
 
 		$bytes = max($bytes, 0);
@@ -641,6 +642,33 @@ class ScholarshipsController extends AppController
 
 		return round($bytes / (1024 ** $pow), $precision) . ' ' . $units[$pow];
 	}
+
+
+	public function uploadfileminio(){
+    if ($this->request->is('post')) {
+        $file = $this->request->getData('photo');
+
+        if (!$file || $file->getError() !== UPLOAD_ERR_OK) {
+            $this->Flash->error('Invalid file upload');
+            return;
+        }
+
+        $minio = new MinioService();
+
+        $photoUrl = $minio->upload(
+            'paliwal',     // bucket key
+            $file,
+            'uploads'      // folder inside bucket
+        );
+
+		
+
+		echo $photoUrl; exit;
+
+        // Save $photoUrl in database
+        $this->Flash->success('Photo uploaded successfully');
+    }
+}
     
 }    
 
