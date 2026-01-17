@@ -1,7 +1,7 @@
 
 <?php 
 use Cake\Core\Configure;
-//print_r($user); exit;
+//print_r($scholarship); exit;
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
 $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l, d F Y') : '';
 ?>
@@ -60,10 +60,13 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                 <thead>
                     <tr>
                         <th width="5%">क्र.सं.</th>
-                        <th width="15%">शिक्षा स्तर</th>
-						<th width="20%">परीक्षा का नाम</th> 						
-						<th width="15%">परीक्षा में प्राप्त अंक</th>
-						<th width="15%">बोर्ड / विश्वविद्यालय का नाम</th>
+                        <th width="10%">शिक्षा स्तर</th>
+						<th width="10%">परीक्षा का नाम</th> 
+                        <th width="10%">अध्ययन पद्धति</th>
+						<th width="10%">उत्तीर्ण वर्ष</th>
+                        <th width="10%">सेमेस्टर</th>						
+						<th width="10%">परीक्षा में प्राप्त अंक</th>
+						<th width="10%">बोर्ड / विश्वविद्यालय का नाम</th>
 						<th width="15%">स्कूल/कॉलेज का नाम</th>
 						<th width="15%">स्कूल/कॉलेज का पता</th>
                        
@@ -72,16 +75,20 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                 <tbody>
                     <?php 
                     $i=1;
-                    foreach($educations as $education){                         
+                    foreach($scholarship->scholarship_educations as $education){                         
                     ?>
                     <tr>
                         <td valign="top"><?php echo $i; ?></td>
-                        <td valign="top"><?php echo trim($education['school_standard']); ?></td>
-                        <td valign="top"><?php echo trim($education['exam_details']); ?></td>
-                        <td valign="top"><?php echo trim($education['marks_percentage']); ?></td>
-                        <td valign="top"><?php echo trim($education['board_university_name']); ?></td>
-                        <td valign="top"><?php echo trim($education['school_college_name']); ?></td>
-                        <td valign="top"><?php echo trim($education['school_college_address']); ?></td>                        
+                        <td valign="top"><?php echo $i; ?></td>
+                        <td valign="top"><?php echo trim($education->education_level); ?></td>
+                        <td valign="top"><?php echo trim($education->course_name); ?></td>
+                        <td valign="top"><?php echo trim($education->study_mode); ?></td>
+                        <td valign="top"><?php echo trim($education->pasing_year); ?></td>
+                        <td valign="top"><?php echo trim($education->semester); ?></td>
+                        <td valign="top"><?php echo trim($education->marks_percentage); ?></td>
+                        <td valign="top"><?php echo trim($education->board_university_name); ?></td>
+                        <td valign="top"><?php echo trim($education->school_college_name); ?></td>
+                        <td valign="top"><?php echo trim($education->school_college_address); ?></td>                        
                                         
                     </tr>
                     <?php $i++;}?>
@@ -133,14 +140,14 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                 <tbody>
                     <?php 
                     $i=1;
-                    foreach($recommendations as $recommendation){                         
+                    foreach($scholarship->scholarship_recommendations as $recommendation){                         
                     ?>
                     <tr>
                         <td valign="top"><?php echo $i; ?></td>
-                        <td valign="top"><?php echo trim($recommendation['name']); ?></td>
-                        <td valign="top"><?php echo trim($recommendation['mobile_number']); ?></td> 
-                        <td valign="top"><?php echo trim($recommendation['email']); ?></td>
-                        <td valign="top"><?php echo trim($recommendation['address']); ?></td>                       
+                        <td valign="top"><?php echo trim($recommendation->name); ?></td>
+                        <td valign="top"><?php echo trim($recommendation->mobile_number); ?></td> 
+                        <td valign="top"><?php echo trim($recommendation->email); ?></td>
+                        <td valign="top"><?php echo trim($recommendation->address); ?></td>                       
                                         
                     </tr>
                     <?php $i++;}?>
@@ -161,19 +168,19 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                 <tbody>
                     <?php 
                     $i=1;
-                    foreach($documents as $document){   
-                        $attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($document['file_name']);
-				        $attachedFilePath = Configure::read('SITEURL').'uploads/scholarships/'.trim($document['file_name']);                      
+                    foreach($scholarship->scholarship_documents as $document){
+                        $publicUrl = trim($document->public_url);
+                                              
                     ?>
                     <tr>
                         <td valign="top"><?php echo $i; ?></td>
                         <td valign="top">
-                           <img src="<?php echo $attachedFilePath; ?>" height="100px" width="">
+                           <img src="<?php echo $publicUrl; ?>" height="100px" width="">
                                                      
                         </td>
                         <td valign="top">
-                            <a href="<?php echo $attachedFile; ?>" target="_blank">
-                                <?php echo trim($document['original_file_name'])?> 
+                            <a href="<?php echo $publicUrl; ?>" target="_blank">
+                                <?php echo trim($document->original_file_name);?> 
                             </a>
                         </td>                        
                                         

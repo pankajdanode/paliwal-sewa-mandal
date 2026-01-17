@@ -86,13 +86,15 @@ class ScholarshipsController extends AppController
         $this->set('menu', 'admin');
         $this->set('submenu', 'scholarships');
 
-        $Scholarships = $this->fetchTable('Scholarships');
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
+        $scholarshipsTable = $this->fetchTable('Scholarships');
+        $scholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
 
-        $scholarship = $Scholarships->find()
+        $scholarship = $scholarshipsTable->find()
             ->where(['Scholarships.id' => (int)$id])
             ->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])
             ->firstOrFail();
+
+        //print_r($scholarship); exit;
 
         $isApproved = ((int)($scholarship->status ?? 0) === 1);
         $canEdit = ((int)($scholarship->status ?? 0) === 2); // Under Review
@@ -105,37 +107,6 @@ class ScholarshipsController extends AppController
 				$flag=true;
 				$msg='';
 				//echo Time::now(); exit;
-				if(isset($data['documents']) && !empty($data['documents'])){											
-					$uploadedFiles = $data['documents'];
-					//print_r($uploadedFiles); exit; //echo '<br>';					
-					$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
-					$dirScholarships = WWW_ROOT.'uploads'.DS.'scholarships';
-					if(!is_dir(dirname($dirScholarships))) {
-						mkdir(dirname($dirScholarships), 0755, true);
-					}
-					$savedFiles = [];
-					foreach ($uploadedFiles as $file) {
-						//print_r($file);
-						if($file && !$file->getError()) {
-							$microTime = microtime(true);
-							$microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
-							$timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
-
-							$originalName = $file->getClientFilename();
-							$safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-
-							$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
-							$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
-							$fileType = $file->getClientMediaType();
-							$fileSize = $file->getSize();
-							$file->moveTo($dirTemp.DS.$filename);			
-							$savedFiles[] = ['original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
-						}
-						
-					}
-					//print_r($savedFiles); exit;
-				}
-
 				$scholarshipData = $data;
 				//print_r($scholarshipData); exit;
 				if(!empty($scholarshipData)) {
@@ -177,8 +148,37 @@ class ScholarshipsController extends AppController
 						unset($scholarshipData['rbs']);
 					}
 
+                    $savedFiles = [];
+					if(isset($scholarshipData['documents']) && !empty($scholarshipData['documents'])){											
+						$uploadedFiles = $scholarshipData['documents'];	
+						foreach ($uploadedFiles as $file) {
+							//print_r($file);
+							if($file && !$file->getError()) {
+								$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'scholarships'
+								);
+								//echo $publicUrl; exit;
+								$filename = basename($publicUrl);
+								$originalName = $file->getClientFilename();
+								//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+								$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+								$fileType = $file->getClientMediaType();
+								$fileSize = $file->getSize();
+								//$file->moveTo($dirTemp.DS.$filename);			
+								$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+							}
+							
+						}
+						//print_r($savedFiles); exit;						
+						$scholarshipData['scholarship_documents'] = $savedFiles;
+                        unset($scholarshipData['documents']);
+					}
+					//print_r($scholarshipData); exit;
+
 					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
-					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations']]);
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations', 'ScholarshipDocuments']]);
 					$scholarship->status = 2;				
 					$scholarship->is_deleted = 0;
 					//$user->created = Time::now();
@@ -186,37 +186,12 @@ class ScholarshipsController extends AppController
 					if ($this->Scholarships->save($scholarship)) {
 						//print_r($scholarship); exit;
 						$scholarshipId = $scholarship->id;						
-						
-						if(!empty($savedFiles)) {
-							//print_r($savedFiles); exit;						
-							foreach($savedFiles as $savedFile){
-								$filename = $savedFile['file_name'];
-								$sourcePath = $dirTemp.DS.$filename ;
-								$targetPath = $dirScholarships.DS.$filename;
-								if(file_exists($sourcePath)){
-									//mkdir($targetDir, 0775, true);
-									if(copy($sourcePath, $targetPath)) {
-										$document = $this->ScholarshipDocuments->newEmptyEntity(); // adjust for your model association
-										$document->scholarship_id = $scholarshipId; // If applicable
-										$document->original_file_name = $savedFile['original_file_name'];
-										$document->file_name = $savedFile['file_name'];
-										$document->file_type = $savedFile['file_type'];
-										$document->file_title = $savedFile['file_title'];
-										$document->file_size = $savedFile['file_size'];
-									
-										$this->ScholarshipDocuments->save($document);
-										unlink($sourcePath); // Delete original
-									}
-									
-								}
-							}					
-						}									
 						$session->write('Scholarship.unique_id', $scholarship->unique_id);
 						// Send Email Notification to Member and Admin
 						try {
 							
-							//$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
-							//$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							$this->getMailer('User')->send('scholarship', [$scholarship, $scholarship['scholarship_documents'], $scholarship['scholarship_educations'], $scholarship['scholarship_recommendations']]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $scholarship['scholarship_documents'], $scholarship['scholarship_educations'], $scholarship['scholarship_recommendations']]);           
 							
 						} catch (\Exception $e) {
 							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));

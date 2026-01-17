@@ -104,7 +104,7 @@ $session = $this->getRequest()->getSession();
             </div>
           </div>
 
-          https://storage.swashinfotech.com/media-paliwal/uploads/696a08057e864_logo-2.jpeg
+          
 
             <img src="https://storage.swashinfotech.com/media-paliwal/uploads/696a08057e864_logo-2.jpeg">
         </div>

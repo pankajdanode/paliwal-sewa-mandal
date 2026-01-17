@@ -12,6 +12,9 @@ $marital_statuses = Configure::read('marital_statuses');
 //print_r($marital_statuses); exit; 
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
 $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
+$education_level = Configure::read('education_level');
+$study_mode = Configure::read('study_mode');
+$semester = Configure::read('semester');
 
 ?>
 
@@ -210,11 +213,14 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                         <thead class="table-light">
                           <tr>
                             <th width="10%">शिक्षा स्तर</th>
-                            <th width="15%">परीक्षा का नाम</th>
+                            <th width="10%">परीक्षा का नाम</th>
+                            <th width="10%">अध्ययन पद्धति</th>
+                            <th width="10%">उत्तीर्ण वर्ष</th>
+                            <th width="10%">सेमेस्टर</th>
                             <th width="10%">परीक्षा में प्राप्त अंक</th>
-                            <th width="20%">बोर्ड / विश्वविद्यालय का नाम</th>
-                            <th width="20%">स्कूल/कॉलेज का नाम</th>
-                            <th width="20%">स्कूल/कॉलेज का पता</th>
+                            <th width="10%">बोर्ड / विश्वविद्यालय का नाम</th>
+                            <th width="15%">स्कूल/कॉलेज का नाम</th>
+                            <th width="15%">स्कूल/कॉलेज का पता</th>
                             <th width="5%">क्रियाएँ</th>
                           </tr>
                         </thead>
@@ -560,7 +566,9 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                   <div class="col-md-12 form-group">
                     <h4> दस्तावेज़ों की सूची (List of Required Documents - Upload or Attach)</h4>
                     <ul style="list-style: none;">
-                      <li>☑ पासपोर्ट साइज फोटो, ☑ आधार कार्ड की कॉपी, ☑ मार्कशीट्स (10वीं/12वीं/UG/PG), ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
+                      
+                      <li><b>☑ मार्कशीट्स </b> - (10वीं (दसवीं), 12वीं (बारहवीं), डिप्लोमा, स्नातक (डिग्री), स्नातकोत्तर (पीजी), आई.टी.आई., पॉलीटेक्निक), ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
+                      <li>☑ पासपोर्ट साइज फोटो, ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
                       <li>☑ बैंक पासबुक की कॉपी, ☑ निवास प्रमाण पत्र, ☑ स्कूल/कॉलेज बोनाफाइड सर्टिफिकेट</li>
                       <li>☑ आपका हस्ताक्षर, पिता / माता का हस्ताक्षर, स्कूल / कॉलेज प्राचार्य का हस्ताक्षर, सिफारिशकर्ता सम्मति पत्र, सिफारिशकर्ता का हस्ताक्षर, </li>
                       <li>☑ कोई अन्य प्रासंगिक दस्तावेज़</li>
@@ -647,8 +655,9 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
         <div class="row mb-3">          
             <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('school_standard',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"शिक्षा स्तर (Class / Course):",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"शिक्षा स्तर (Current Class / Course):", 'id'=>"ed_school_standard"]);?>
+              <span class="input-group-text"><i class="bi bi-person"></i></span>              
+              <?php echo $this->Form->input('education_level', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$education_level,'empty'=>' -- शिक्षा स्तर (Class / Course) -- ','id'=>'ed_education_level','required'=>true, 'value'=>$userData['education_level'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"शिक्षा स्तर (Class / Course)"));  ?>
+
               <div class="invalid-feedback">
                 शिक्षा स्तर (Class / Course)
               </div>
@@ -658,8 +667,33 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('exam_details',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा का नाम ?", 'id'=>"ed_exam_details"]);?>
-              <div class="invalid-feedback">परीक्षा का नाम.</div>
+              <?php echo $this->Form->input('course_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम(Course Name)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा का नाम(Course Name) ?", 'id'=>"ed_course_name"]);?>
+              <div class="invalid-feedback">परीक्षा का नाम(Course Name).</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              
+              <?php echo $this->Form->input('study_mode', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$study_mode,'empty'=>' -- अध्ययन पद्धति (Study Mode) चुने -- ','id'=>'ed_study_mode','required'=>true, 'value'=>$userData['study_mode'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"अध्ययन पद्धति(Study Mode)"));  ?>
+              <div class="invalid-feedback">अध्ययन पद्धति(Study Mode) चुने.</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('pasing_year',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उत्तीर्ण वर्ष (Pasing Year)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"उत्तीर्ण वर्ष (Pasing Year) ?", 'id'=>"ed_pasing_year"]);?>
+              <div class="invalid-feedback">उत्तीर्ण वर्ष (Pasing Year)</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('semester', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$semester,'empty'=>' -- सेमेस्टर (Semester) चुने -- ','id'=>'ed_semester','required'=>false, 'value'=>$userData['semester'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सेमेस्टर (Semester) चुने"));  ?>
+              
             </div>          
         </div>
 

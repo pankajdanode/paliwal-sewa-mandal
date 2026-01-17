@@ -99,9 +99,13 @@
           event.preventDefault(); // Prevent actual form submission
           form.classList.add('was-validated');
 
-          const schoolStandard = document.getElementById('ed_school_standard').value.trim(); 
-          //alert(reletion); //return false;
-          const examDetails = document.getElementById('ed_exam_details').value.trim();
+          const educationLevel = document.getElementById('ed_education_level').value.trim(); 
+          //alert(reletion); //return false;          
+          const courseName = document.getElementById('ed_course_name').value.trim();
+          const studyMode = document.getElementById('ed_study_mode').value.trim();
+          const pasingYear = document.getElementById('ed_pasing_year').value.trim();
+          const semester = document.getElementById('ed_semester').value.trim();
+
           const marksPercentage = document.getElementById('ed_marks_percentage').value.trim();
           const boardUniversityName = document.getElementById('ed_board_university_name').value.trim();
           const schoolCollegeName = document.getElementById('ed_school_college_name').value.trim();
@@ -119,9 +123,12 @@
           row.id = `row_${edID}`; // Set a unique ID
           // <button class="btn btn-xm btn-warning"><i class="bi bi-pencil"></i></button> 
           row.innerHTML = `
-            <td>${schoolStandard}</td>
-            <td>${examDetails}</td>
-            <td>${marksPercentage}</td>
+            <td>${educationLevel}</td>
+            <td>${courseName}</td>
+            <td>${studyMode}</td>
+            <td>${pasingYear}</td>
+            <td>${semester}</td>
+            <td>${marksPercentage}%</td>
             <td>${boardUniversityName}</td>
             <td>${schoolCollegeName}</td> 
             <td>${schoolCollegeAddress}</td>           
@@ -132,7 +139,7 @@
           educationalDetailsTableBody.appendChild(row);            
           
           let edArray = [];
-          const newEds = { school_standard: schoolStandard, exam_details: examDetails, marks_percentage: marksPercentage, board_university_name: boardUniversityName, school_college_name: schoolCollegeName, school_college_address: schoolCollegeAddress};
+          const newEds = { education_level: educationLevel, course_name: courseName, study_mode: studyMode, pasing_year: pasingYear, semester: semester, marks_percentage: marksPercentage, board_university_name: boardUniversityName, school_college_name: schoolCollegeName, school_college_address: schoolCollegeAddress};
           // Add to the array
           edArray.push(newEds);
           const memberIndex = edArray.length - 1;
