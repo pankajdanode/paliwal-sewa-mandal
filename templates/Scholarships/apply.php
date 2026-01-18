@@ -667,7 +667,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('course_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम(Course Name)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा का नाम(Course Name) ?", 'id'=>"ed_course_name"]);?>
+              <?php echo $this->Form->input('course_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम(Course Name)",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"परीक्षा का नाम(Course Name)", 'id'=>"ed_course_name"]);?>
               <div class="invalid-feedback">परीक्षा का नाम(Course Name).</div>
             </div>          
         </div>
@@ -684,7 +684,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('pasing_year',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उत्तीर्ण वर्ष (Pasing Year)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"उत्तीर्ण वर्ष (Pasing Year) ?", 'id'=>"ed_pasing_year"]);?>
+              <?php echo $this->Form->input('pasing_year',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उत्तीर्ण वर्ष (Pasing Year)",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"उत्तीर्ण वर्ष (Pasing Year)", 'id'=>"ed_pasing_year"]);?>
               <div class="invalid-feedback">उत्तीर्ण वर्ष (Pasing Year)</div>
             </div>          
         </div>
@@ -700,7 +700,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('marks_percentage',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा में प्राप्त अंक (% / CGPA)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा में प्राप्त अंक (% / CGPA)", 'id'=>"ed_marks_percentage" ]);?>
+              <?php echo $this->Form->input('marks_percentage',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा में प्राप्त अंक (% / CGPA)",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"परीक्षा में प्राप्त अंक (% / CGPA)", 'id'=>"ed_marks_percentage" ]);?>
               <div class="invalid-feedback">परीक्षा में प्राप्त अंक (% / CGPA).</div>
             </div>          
         </div>
@@ -708,7 +708,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
-              <?php echo $this->Form->input('board_university_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"बोर्ड / विश्वविद्यालय का नाम",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"बोर्ड / विश्वविद्यालय का नाम", 'id'=>"ed_board_university_name"]);?> 
+              <?php echo $this->Form->input('board_university_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"बोर्ड / विश्वविद्यालय का नाम",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"बोर्ड / विश्वविद्यालय का नाम", 'id'=>"ed_board_university_name"]);?> 
               <div class="invalid-feedback">बोर्ड / विश्वविद्यालय का नाम.</div>            
             </div>          
         </div>
@@ -716,7 +716,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('school_college_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का नाम (School/College Name): ",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्कूल/कॉलेज का नाम (School/College Name)", 'id'=>"ed_school_college_name" ]);?>
+              <?php echo $this->Form->input('school_college_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का नाम (School/College Name): ",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"स्कूल/कॉलेज का नाम", 'id'=>"ed_school_college_name" ]);?>
               <div class="invalid-feedback">स्कूल/कॉलेज का नाम (School/College Name).</div>
             </div>          
         </div>
@@ -724,7 +724,7 @@ $semester = Configure::read('semester');
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('school_college_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का पता (Institution Address): ",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्कूल/कॉलेज का पता (Institution Address): ", 'id'=>"ed_school_college_address" ]);?>
+              <?php echo $this->Form->input('school_college_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का पता (Institution Address): ",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"स्कूल/कॉलेज का पता", 'id'=>"ed_school_college_address" ]);?>
               <div class="invalid-feedback">स्कूल/कॉलेज का पता (Institution Address): .</div>
             </div>          
         </div>
