@@ -28,6 +28,7 @@ use Cake\Event\EventInterface;
 use App\Model\Table\ScholarshipDocumentsTable;
 use App\Model\Table\ScholarshipEducationsTable;
 use App\Model\Table\ScholarshipRecommendationsTable;
+use App\Service\MinioService;
 
 class ScholarshipsController extends AppController
 {
@@ -49,7 +50,7 @@ class ScholarshipsController extends AppController
     }
 	public function beforeFilter(EventInterface $event): void{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize']);
+		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio']);
 	}
     
 	public function index(){		
@@ -72,56 +73,22 @@ class ScholarshipsController extends AppController
 		if($this->request->is('post')){
 			//echo Time::now(); exit;
 			$data = $this->request->getData();
+			$minio = new MinioService();
 			//print_r($data); exit;
 			if(!empty($data)) {				
 				$flag=true;
 				$msg='';
 				//echo Time::now(); exit;
-				if(isset($data['documents']) && !empty($data['documents'])){											
-					$uploadedFiles = $data['documents'];
-					//print_r($uploadedFiles); exit; //echo '<br>';					
-					$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
-					$dirScholarships = WWW_ROOT.'uploads'.DS.'scholarships';
-					if(!is_dir(dirname($dirScholarships))) {
-						mkdir(dirname($dirScholarships), 0755, true);
-					}
-					$savedFiles = [];
-					foreach ($uploadedFiles as $file) {
-						//print_r($file);
-						if($file && !$file->getError()) {
-							$microTime = microtime(true);
-							$microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
-							$timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
-
-							$originalName = $file->getClientFilename();
-							$safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-
-							$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
-							$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
-							$fileType = $file->getClientMediaType();
-							$fileSize = $file->getSize();
-							$file->moveTo($dirTemp.DS.$filename);			
-							$savedFiles[] = ['original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
-						}
-						
-					}
-					//print_r($savedFiles); exit;
-				}
-
-				$scholarshipData = $data;
-				//print_r($scholarshipData); exit;
+				$scholarshipData = $data;				
 				if(!empty($scholarshipData)) {
-					//print_r($scholarshipData); 
-					//exit;
+					//print_r($scholarshipData); exit;
 					if (!empty($scholarshipData['date_of_birth'])) {
 						$dob = \DateTime::createFromFormat('d-m-Y', $scholarshipData['date_of_birth']);
 						if($dob){
 							$scholarshipData['date_of_birth'] = $dob->format('Y-m-d');
 						}
 					}
-					//print_r($scholarshipData); exit;
-					$flag=true;
-					$msg='';
+					
 					if (isset($scholarshipData['eds']) && !empty($scholarshipData['eds'])) {
 						$edsdata = [];
 						foreach ($scholarshipData['eds'] as $val) {
@@ -149,8 +116,38 @@ class ScholarshipsController extends AppController
 						unset($scholarshipData['rbs']);
 					}
 
+					$savedFiles = [];
+					if(isset($scholarshipData['documents']) && !empty($scholarshipData['documents'])){											
+						$uploadedFiles = $scholarshipData['documents'];	
+						foreach ($uploadedFiles as $file) {
+							//print_r($file);
+							if($file && !$file->getError()) {
+								$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'scholarships'
+								);
+								//echo $publicUrl; exit;
+								$filename = basename($publicUrl);
+								$originalName = $file->getClientFilename();
+								//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+								$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+								$fileType = $file->getClientMediaType();
+								$fileSize = $file->getSize();
+								//$file->moveTo($dirTemp.DS.$filename);			
+								$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+							}
+							
+						}
+						//print_r($savedFiles); exit;						
+						$scholarshipData['scholarship_documents'] = $savedFiles;
+						unset($scholarshipData['documents']);
+					}
+
+					//print_r($scholarshipData); exit;
+
 					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
-					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations']]);
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations', 'ScholarshipDocuments']]);
 					$scholarship->status = 2;				
 					$scholarship->is_deleted = 0;
 					//$user->created = Time::now();
@@ -158,37 +155,14 @@ class ScholarshipsController extends AppController
 					if ($this->Scholarships->save($scholarship)) {
 						//print_r($scholarship); exit;
 						$scholarshipId = $scholarship->id;						
-						
-						if(!empty($savedFiles)) {
-							//print_r($savedFiles); exit;						
-							foreach($savedFiles as $savedFile){
-								$filename = $savedFile['file_name'];
-								$sourcePath = $dirTemp.DS.$filename ;
-								$targetPath = $dirScholarships.DS.$filename;
-								if(file_exists($sourcePath)){
-									//mkdir($targetDir, 0775, true);
-									if(copy($sourcePath, $targetPath)) {
-										$document = $this->ScholarshipDocuments->newEmptyEntity(); // adjust for your model association
-										$document->scholarship_id = $scholarshipId; // If applicable
-										$document->original_file_name = $savedFile['original_file_name'];
-										$document->file_name = $savedFile['file_name'];
-										$document->file_type = $savedFile['file_type'];
-										$document->file_title = $savedFile['file_title'];
-										$document->file_size = $savedFile['file_size'];
-									
-										$this->ScholarshipDocuments->save($document);
-										unlink($sourcePath); // Delete original
-									}
-									
-								}
-							}					
-						}									
+
 						$session->write('Scholarship.unique_id', $scholarship->unique_id);
 						// Send Email Notification to Member and Admin
 						try {
 							
-							$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
-							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							$this->getMailer('User')->send('scholarship', [$scholarship]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship]);  
+							         
 							
 						} catch (\Exception $e) {
 							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
@@ -482,32 +456,34 @@ class ScholarshipsController extends AppController
 			$summary .= '<table class="TFamilytable" style="">';
 			$summary .= '<thead><tr> 
 						<th width="5%">क्र.सं.</th> 
-		 				<th width="15%">शिक्षा स्तर</th>
-						<th width="20%">परीक्षा का नाम</th> 						
-						<th width="15%">परीक्षा में प्राप्त अंक</th>
-						<th width="15%">बोर्ड / विश्वविद्यालय का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का पता</th> 
+		 				<th width="10%">शिक्षा स्तर</th>
+						<th width="15%">परीक्षा का नाम</th> 
+                        <th width="10%">अध्ययन पद्धति</th>
+						<th width="10%">उत्तीर्ण वर्ष</th>
+                        <th width="10%">सेमेस्टर</th>						
+						<th width="10%">परीक्षा में प्राप्त अंक (%)</th>
+						<th width="30%">बोर्ड / विश्वविद्यालय, स्कूल/कॉलेज का नाम पता</th>						
 						</tr></thead>'; 
 			$summary .= '<tbody>';
 			$i=1;
 			foreach($scholarship->scholarship_educations as $education){
 				$summary .= '<tr>';	
 				$summary .= '<td>'.$i.'</td>';			
-				$summary .= '<td>'.trim($education->school_standard).' 
+				$summary .= '<td>'.trim($education->education_level).' 
 				</td>';
-				$summary .= '<td>'.trim($education->exam_details).' 
+				$summary .= '<td>'.trim($education->course_name).' 
 				</td>';
-				$summary .= '<td>'.trim($education->marks_percentage).' 
+				$summary .= '<td>'.trim($education->study_mode).' 
 				</td>';
-				$summary .= '<td>'.trim($education->board_university_name).' 
+				$summary .= '<td>'.trim($education->pasing_year).' 
 				</td>';
-				$summary .= '<td>'.trim($education->school_college_name).' 
-				</td>';
-				$summary .= '<td>'.trim($education->school_college_address).' 
+				$summary .= '<td>'.trim($education->semester).' 
 				</td>';
 				
-
+				$summary .= '<td>'.trim($education->marks_percentage).'% 
+				</td>';
+				$summary .= '<td>'.trim($education->board_university_name).', <br> '.trim($education->school_college_name).', <br>'.trim($education->school_college_address).'
+				</td>';
 				$summary .= '</tr>';
 				$i++;
 			}
@@ -559,12 +535,14 @@ class ScholarshipsController extends AppController
 			$summary .= '<tbody>';
 			$i=1;
 			foreach($scholarship->scholarship_documents as $documents){
-				$attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($documents->file_name);
-				$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
+				$publicUrl = trim($documents->public_url);
+				//$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
+				//$attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($documents->file_name);
+				//$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
 				$summary .= '<tr>';	
 				$summary .= '<td>'.$i.'</td>';	
-				$summary .= '<td><img src="'.$attachedFilePath.'" height="100px" width=""></td>';		
-				$summary .= '<td><a href="'.$attachedFile.'" target="_blank">'.trim($documents->original_file_name).' </a> 
+				$summary .= '<td><img src="'.$publicUrl.'" height="100px" width=""></td>';		
+				$summary .= '<td><a href="'.$publicUrl.'" target="_blank">'.trim($documents->original_file_name).' </a> 
 				</td>'; 
 				$summary .= '</tr>';
 				$i++;
@@ -632,7 +610,7 @@ class ScholarshipsController extends AppController
 	
 	
 	public function readableFileSize($bytes, $precision = 2) {
-		$bytes = (float) $bytes; // ✅ Cast here once
+		$bytes = (float) $bytes; // Cast here once
 		$units = ['B', 'KB', 'MB', 'GB', 'TB'];
 
 		$bytes = max($bytes, 0);
@@ -641,6 +619,63 @@ class ScholarshipsController extends AppController
 
 		return round($bytes / (1024 ** $pow), $precision) . ' ' . $units[$pow];
 	}
+
+
+	/* Minio Function START */
+	public function uploadfileminio(){
+		if ($this->request->is('post')) {
+			$file = $this->request->getData('photo');
+
+			if (!$file || $file->getError() !== UPLOAD_ERR_OK) {
+				$this->Flash->error('Invalid file upload');
+				return;
+			}
+
+			$minio = new MinioService();
+
+			$photoUrl = $minio->upload(
+				'paliwal',     // bucket key
+				$file,
+				//'scholarships'      // folder inside bucket
+				//'news'      // folder inside bucket
+				'uploads'      // folder inside bucket
+			);
+			echo $photoUrl; exit;
+			// Save $photoUrl in database
+			$this->Flash->success('Photo uploaded successfully');
+		}
+	}
+
+	public function miniodeletefile(){
+     	$minio = new MinioService();
+		// path exactly as stored in DB AFTER bucket name
+		//$result = $minio->delete('paliwal', 'uploads/696a08057e864_logo-2.jpeg');
+		$path = 'uploads/696b44c5cef9c_election-result-2.jpg';		
+		if ($minio->exists('paliwal', $path)) {
+			$result = $minio->delete('paliwal', $path);
+			var_dump($result); //exit;
+			if($result){
+				echo "File existed and deleted successfully.";
+			}else{
+				echo "File could not been deleted successfully.";
+			}
+			
+		}else{
+			echo "File not found in Storage MinIO .";
+		}
+
+        exit;
+	}
+
+	public function miniodeletefolder(){
+     	$minio = new MinioService();
+		// path exactly as stored in DB AFTER bucket name		
+		$result = $minio->deleteFolderIfExists('paliwal', 'uploads');
+		pr($result);
+		exit;
+	}
+
+	/* Minio Function END */
     
 }    
 

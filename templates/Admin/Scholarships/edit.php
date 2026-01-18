@@ -12,6 +12,9 @@ $marital_statuses = Configure::read('marital_statuses');
 //print_r($marital_statuses); exit; 
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
 $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
+$education_level = Configure::read('education_level');
+$study_mode = Configure::read('study_mode');
+$semester = Configure::read('semester');
 
 ?>
 
@@ -209,13 +212,16 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       <table class="table table-bordered" id="EducationalDetailsTable">
                         <thead class="table-light">
                           <tr>
-                            <th width="5%">S.N</th>
+                            
                             <th width="10%">शिक्षा स्तर</th>
-                            <th width="15%">परीक्षा का नाम</th>
+                            <th width="10%">परीक्षा का नाम</th>
+                            <th width="10%">अध्ययन पद्धति</th>
+                            <th width="10%">उत्तीर्ण वर्ष</th>
+                            <th width="10%">सेमेस्टर</th>
                             <th width="10%">परीक्षा में प्राप्त अंक</th>
-                            <th width="20%">बोर्ड / विश्वविद्यालय का नाम</th>
-                            <th width="20%">स्कूल/कॉलेज का नाम</th>
-                            <th width="15%">स्कूल/कॉलेज का पता</th>
+                            <th width="10%">बोर्ड / विश्वविद्यालय का नाम</th>
+                            <th width="15%">स्कूल/कॉलेज का नाम</th>
+                            <th width="10%">स्कूल/कॉलेज का पता</th>
                             <th width="5%">क्रियाएँ</th>
                           </tr>
                         </thead>
@@ -224,16 +230,19 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                           <?php
                           $i=1;
                           foreach($scholarship->scholarship_educations as $education){
-                            ?>
-                            <tr>	
-                              <td><?php echo $i; ?></td>	
-                              <td><?php echo trim($education->school_standard); ?></td>
-                              <td><?php echo trim($education->exam_details); ?></td>
-                              <td><?php echo trim($education->marks_percentage); ?></td>		
+                            $rowID = round(microtime(true) * 1000) + rand(0, 9999);
+                          ?>
+                            <tr id="row_<?php echo $rowID;?>">	
+                              <td><?php echo trim($education->education_level); ?></td>
+                              <td><?php echo trim($education->course_name); ?></td>
+                              <td><?php echo trim($education->study_mode); ?></td>
+                              <td><?php echo trim($education->pasing_year); ?></td>
+                              <td><?php echo trim($education->semester); ?></td>                              
+                              <td><?php echo trim($education->marks_percentage); ?>%</td>		
                               <td><?php echo trim($education->board_university_name); ?></td>
                               <td><?php echo trim($education->school_college_name); ?></td>
                               <td><?php echo trim($education->school_college_address); ?></td>
-                              <td>&nbsp;</td>
+                              <td><a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteEd(<?php echo $rowID;?>);"><i class="bi bi-trash"></i></a></td>
                             </tr>
                           <?php  
                           $i++;
@@ -289,83 +298,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
                 </div>
                 
-                <!--
-                <div class="row mt-3">
-                  <h5>शैक्षणिक विवरण (Educational Details) </h5>
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                      
-                      <?php //echo $this->Form->input('present_school_standard',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"वर्तमान शिक्षा स्तर (Current Class / Course):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['present_school_standard'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"वर्तमान शिक्षा स्तर"]);?>
-                      <div class="invalid-feedback">वर्तमान शिक्षा स्तर (Current Class / Course):</div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
-
-                      <?php //echo $this->Form->input('last_exam_details',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पिछली परीक्षा का नाम (Last Exam Name):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['last_exam_details'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"पिछली परीक्षा का नाम"]);?>
-                      <div class="invalid-feedback">पिछली परीक्षा का नाम (Last Exam Name):</div>
-
-                    </div>
-
-                  </div>
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
-
-                      <?php //echo $this->Form->input('last_exam_marks_percentage',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पिछली परीक्षा में प्राप्त अंक (% / CGPA):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['last_exam_marks_percentage'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"पिछली परीक्षा में प्राप्त अंक"]);?>
-                      <div class="invalid-feedback">पिछली परीक्षा में प्राप्त अंक (% / CGPA): </div>
-
-                    </div>
-
-                  </div>
                 
-                </div>
-
-                <div class="row mt-3">
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
-
-                      <?php //echo $this->Form->input('preset_board_university_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"बोर्ड / विश्वविद्यालय का नाम (Board/University Name):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['preset_board_university_name'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"बोर्ड / विश्वविद्यालय का नाम"]);?>
-                      <div class="invalid-feedback">बोर्ड / विश्वविद्यालय का नाम (Board/University Name): </div>
-
-                    </div>
-
-                  </div>
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
-
-                      <?php //echo $this->Form->input('present_school_college_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का नाम (Current School/College Name):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['present_school_college_name'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"स्कूल/कॉलेज का नाम"]);?>
-                      <div class="invalid-feedback">स्कूल/कॉलेज का नाम (Current School/College Name): </div>
-
-                    </div>
-
-                  </div>
-
-                  <div class="col-md-4 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
-
-                      <?php //echo $this->Form->input('preset_school_college_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"स्कूल/कॉलेज का पता (Institution Address):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$userData['preset_school_college_address'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"स्कूल/कॉलेज का पता"]);?>
-                      <div class="invalid-feedback">स्कूल/कॉलेज का पता (Institution Address): </div>
-
-                    </div>
-
-                  </div>
-                  
-
-
-                </div>
-                -->
-
                 <div class="row mt-3">
 
                   <h5>परिवारिक विवरण (Family Details)</h5>
@@ -465,85 +398,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                 
                 </div>
 
-                <!--
-                <div class="row mt-3">
-
-                  <h5>सिफारिशकर्ता विवरण (Recommended By Details)</h5>
-          
-                  <div class="col-md-6 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <?php //echo $this->Form->input('recommend_1_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"सिफारिशकर्ता 1 का नाम ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"recommend_1_name", 'value'=>$userData['recommend_1_name'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सिफारिशकर्ता 1 का नाम"]);?>
-                      <div class="invalid-feedback">सिफारिशकर्ता 1 का नाम </div>
-
-                    </div>
-                  </div>
-                  <div class="col-md-6 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <?php //echo $this->Form->input('recommend_1_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"सिफारिशकर्ता 1 का पता",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"recommend_1_address", 'value'=>$userData['recommend_1_address'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सिफारिशकर्ता 1 का  पता"]);?>
-                      <div class="invalid-feedback">सिफारिशकर्ता 1 का  पता</div>
-
-                    </div>
-                  </div>
                 
-                
-                </div>
-
-                <div class="row mt-3">
-                                    
-                  <div class="col-md-6 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <?php //echo $this->Form->input('recommend_2_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"सिफारिशकर्ता 2 का नाम ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"recommend_2_name", 'value'=>$userData['recommend_2_name'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सिफारिशकर्ता 2 का नाम"]);?>
-                      <div class="invalid-feedback">सिफारिशकर्ता 2 का नाम </div>
-
-                    </div>
-                  </div>
-                  <div class="col-md-6 form-group">
-                    <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <?php //echo $this->Form->input('recommend_2_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"सिफारिशकर्ता 2 का पता",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"recommend_2_address", 'value'=>$userData['recommend_2_address'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सिफारिशकर्ता 2 का  पता"]);?>
-                      <div class="invalid-feedback">सिफारिशकर्ता 2 का  पता</div>
-
-                    </div>
-                  </div>
-                
-                
-                </div>
-                -->
-
-
-                
-
-                <!--
-                <div class="row mt-3">
-
-                  <h5>घोषणा (Declaration)</h5>
-
-                  <div class="input-group">
-                    <div class="form-check mb-3">
-                      <input name="declaration" class="form-check-input" type="checkbox" id="declaration" required="true">
-                      <label class="form-check-label" for="copyAddress">मैं सत्यापित करता/करती हूँ कि इस फॉर्म में दी गई जानकारी मेरी जानकारी के अनुसार सही है। अगर कोई भी जानकारी गलत पाई जाती है, तो मेरी छात्रवृत्ति रद्द की जा सकती है।</label>
-
-                      <div class="invalid-feedback">घोषणा (Declaration)</div>
-
-                    </div>
-                  </div>
-
-                  
-                         
-                </div> -->
-
-
-                <!-- <div class="row mt-3"> 
-                       
-                  <div class="d-flex">
-                      <div class="ms-auto">
-                        <a href="javascript:void(0);" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#addRecommendedByModal">+ सिफारिशकर्ता विवरण जोड़ें</a>
-                      </div>
-                    </div>
-                </div> -->
 
                 <div class="row mt-5">
 
@@ -558,11 +413,10 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       <table class="table table-bordered" id="RecommendedByTable">
                         <thead class="table-light">
                           <tr>
-                            <th width="5%">#</th>
                             <th width="20%">सिफारिशकर्ता का नाम</th>
                             <th width="20%">सिफारिशकर्ता का मोबाईल नंबर</th>
                             <th width="20%">सिफारिशकर्ता का ई-मेल</th>
-                            <th width="25%">सिफारिशकर्ता का पता</th>
+                            <th width="35%">सिफारिशकर्ता का पता</th>
                             <th width="5%">क्रियाएँ</th>
                           </tr>
                         </thead>
@@ -571,14 +425,14 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                            <?php
                           $i=1;
                           foreach($scholarship->scholarship_recommendations as $recommendations){
+                            $rbrowID = round(microtime(true) * 1000) + rand(0, 9999);
                             ?>
-                            <tr>	
-                              <td><?php echo $i; ?></td>	
+                            <tr id="row_<?php echo $rbrowID;?>">	
                               <td><?php echo trim($recommendations->name); ?></td>
                               <td><?php echo trim($recommendations->mobile_number); ?></td>
                               <td><?php echo trim($recommendations->email); ?></td>		
                               <td><?php echo trim($recommendations->address); ?></td>                              
-                              <td>&nbsp;</td>
+                              <td><a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteRb(<?php echo $rbrowID;?>);"><i class="bi bi-trash"></i></a></td>
                             </tr>
                           <?php  
                           $i++;
@@ -596,7 +450,8 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                   <div class="col-md-12 form-group">
                     <h4> दस्तावेज़ों की सूची (List of Required Documents - Upload or Attach)</h4>
                     <ul style="list-style: none;">
-                      <li>☑ पासपोर्ट साइज फोटो, ☑ आधार कार्ड की कॉपी, ☑ मार्कशीट्स (10वीं/12वीं/UG/PG), ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
+                      <li><b>☑ मार्कशीट्स </b> - (10वीं (दसवीं), 12वीं (बारहवीं), डिप्लोमा, स्नातक (डिग्री), स्नातकोत्तर (पीजी), आई.टी.आई., पॉलीटेक्निक), ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
+                      <li>☑ पासपोर्ट साइज फोटो, ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो)</li>
                       <li>☑ बैंक पासबुक की कॉपी, ☑ निवास प्रमाण पत्र, ☑ स्कूल/कॉलेज बोनाफाइड सर्टिफिकेट</li>
                       <li>☑ आपका हस्ताक्षर, पिता / माता का हस्ताक्षर, स्कूल / कॉलेज प्राचार्य का हस्ताक्षर, सिफारिशकर्ता सम्मति पत्र, सिफारिशकर्ता का हस्ताक्षर, </li>
                       <li>☑ कोई अन्य प्रासंगिक दस्तावेज़</li>
@@ -620,15 +475,13 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                 <hr />
 
                 <div class="row mt-3">
-
-                  <div class="card shadow-sm mt-4">
-                    <div class="card-header">Documents</div>
-                    <div class="card-body">
-                      <div class="table-responsive">
+                  <h4> दस्तावेज़ों की सूची (List of Required Documents)</h4>
+                  <div class="table-responsive">
                           <table class="table table-bordered table-striped align-middle">
                           <thead>
                             <tr>
                               <th>#</th>
+                              <th>File Name</th>
                               <th>Original File Name</th>
                               <th>Type</th>
                               <th>Size (MB)</th>
@@ -641,25 +494,22 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                               $i=0; 
                               foreach ($scholarship->scholarship_documents as $doc): 
                                 $i++; 
-                                $attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($doc->file_name);
-				                        $attachedFilePath = '/uploads/scholarships/'.trim($doc->file_name);
                             ?>
                               <tr>
                                 <td><?= $i ?></td>
                                 <td>
-                                  <img src="<?php echo $attachedFilePath; ?>" height="100px" width="">
-                                  <?php 
-                                
-                                //echo $doc->original_file_name ?? $doc->file_name; ?></td>
-                                <td><?= h($doc->file_type ?? '') ?></td>
-                                <td><?= number_format(((float)($doc->file_size ?? 0)) / (1024*1024), 2) ?> MB</td>
+                                  <a href="<?php echo trim($doc->public_url); ?>" target="_blank">
+                                    <img src="<?php echo trim($doc->public_url); ?>" height="100px" width="">
+                                  </a>
+                                </td>
+                                <td><?php echo $doc->original_file_name; ?></td>
+                                <td><?php echo $doc->file_type ?? ''; ?></td>
+                                <td><?php echo number_format(((float)($doc->file_size ?? 0)) / (1024*1024), 2) ?> MB</td>
                                 <td>
-                                  <?= $this->Html->link('<i class="bi bi-box-arrow-up-right"></i> View', '/admin/scholarships/view-document/' . (int)$doc->id, ['escape' => false, 'class' => 'btn btn-sm btn-info', 'target' => '_blank']) ?>
-                                  <?php if (!empty($canEdit)): ?>
-                                    <?php //echo $this->Form->postLink('<i class="bi bi-trash"></i> Delete', ['action' => 'deleteDocument', (int)$scholarship->id, (int)$doc->id], ['class' => 'btn btn-sm btn-danger', 'escapeTitle' => false, 'confirm' => 'Delete this document?']); ?>
-                                  <?php else: ?>
-                                    <!-- <button class="btn btn-sm btn-danger" disabled title="Not allowed"><i class="bi bi-trash"></i> Delete</button> -->
-                                  <?php endif; ?>
+                                  <?php echo $this->Html->link('<i class="bi bi-box-arrow-up-right"></i>', trim($doc->public_url), ['escape' => false, 'class' => 'btn btn-sm btn-info', 'target' => '_blank']); ?>
+                                  &nbsp;
+                                  <a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteDocument(<?php echo $doc->scholarship_id; ?>, <?php echo $doc->id; ?>);"><i class="bi bi-trash"></i></a>
+                                  
                                 </td>
                               </tr>
                             <?php endforeach; else: ?>
@@ -668,10 +518,6 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                           </tbody>
                         </table>
                       </div>
-
-                      
-                    </div>
-                  </div>
 
                 </div>
 
@@ -732,8 +578,9 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
         <div class="row mb-3">          
             <div class="input-group">
-              <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('school_standard',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"शिक्षा स्तर (Class / Course):",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"शिक्षा स्तर (Current Class / Course):", 'id'=>"ed_school_standard"]);?>
+              <span class="input-group-text"><i class="bi bi-person"></i></span>              
+              <?php echo $this->Form->input('education_level', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$education_level,'empty'=>' -- शिक्षा स्तर (Class / Course) -- ','id'=>'ed_education_level','required'=>true, 'value'=>$userData['education_level'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"शिक्षा स्तर (Class / Course)"));  ?>
+
               <div class="invalid-feedback">
                 शिक्षा स्तर (Class / Course)
               </div>
@@ -743,8 +590,33 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
         <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
-              <?php echo $this->Form->input('exam_details',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा का नाम ?", 'id'=>"ed_exam_details"]);?>
-              <div class="invalid-feedback">परीक्षा का नाम.</div>
+              <?php echo $this->Form->input('course_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परीक्षा का नाम(Course Name)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"परीक्षा का नाम(Course Name) ?", 'id'=>"ed_course_name"]);?>
+              <div class="invalid-feedback">परीक्षा का नाम(Course Name).</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              
+              <?php echo $this->Form->input('study_mode', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$study_mode,'empty'=>' -- अध्ययन पद्धति (Study Mode) चुने -- ','id'=>'ed_study_mode','required'=>true, 'value'=>$userData['study_mode'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"अध्ययन पद्धति(Study Mode)"));  ?>
+              <div class="invalid-feedback">अध्ययन पद्धति(Study Mode) चुने.</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('pasing_year',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उत्तीर्ण वर्ष (Pasing Year)",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"उत्तीर्ण वर्ष (Pasing Year) ?", 'id'=>"ed_pasing_year"]);?>
+              <div class="invalid-feedback">उत्तीर्ण वर्ष (Pasing Year)</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('semester', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$semester,'empty'=>' -- सेमेस्टर (Semester) चुने -- ','id'=>'ed_semester','required'=>false, 'value'=>$userData['semester'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"सेमेस्टर (Semester) चुने"));  ?>
+              
             </div>          
         </div>
 
@@ -850,10 +722,6 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
 
 
-<!-- SweetAlert2 START -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
 
 <!-- Datepicker START -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">

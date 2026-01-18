@@ -28,15 +28,27 @@ use Cake\Event\EventInterface;
 use Cake\Utility\Inflector;
 use Cake\Datasource\Exception\RecordNotFoundException;
 
+use App\Model\Table\ScholarshipDocumentsTable;
+use App\Model\Table\ScholarshipEducationsTable;
+use App\Model\Table\ScholarshipRecommendationsTable;
+
+use App\Service\MinioService;
+
 class ScholarshipsController extends AppController
 {
     use MailerAwareTrait;
 	//Declare properties explicitly
     protected \App\Model\Table\UserDetailsTable $UserDetails;
     protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
+    protected ScholarshipDocumentsTable $ScholarshipDocuments;
+	protected ScholarshipEducationsTable $ScholarshipEducations;
+	protected ScholarshipRecommendationsTable $ScholarshipRecommendations;
 	
 	public function initialize(): void{
         parent::initialize();
+        $this->ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
+		$this->ScholarshipEducations = $this->fetchTable('ScholarshipEducations');
+		$this->ScholarshipRecommendations = $this->fetchTable('ScholarshipRecommendations');
 		// Users is automatically available in UsersController
         $this->UserDetails = $this->fetchTable('UserDetails');
         $this->FamilyMembers = $this->fetchTable('FamilyMembers'); 
@@ -46,6 +58,7 @@ class ScholarshipsController extends AppController
 		parent::beforeFilter($event);
 		
 	}
+
     public function index(){
         $this->set("pageTitle","Scholarships");
         $this->set('menu', 'scholarships');
@@ -86,56 +99,27 @@ class ScholarshipsController extends AppController
         $this->set('menu', 'admin');
         $this->set('submenu', 'scholarships');
 
-        $Scholarships = $this->fetchTable('Scholarships');
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
+        $scholarshipsTable = $this->fetchTable('Scholarships');
+        $scholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
 
-        $scholarship = $Scholarships->find()
+        $scholarship = $scholarshipsTable->find()
             ->where(['Scholarships.id' => (int)$id])
             ->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])
             ->firstOrFail();
-
+        //print_r($scholarship); exit;
         $isApproved = ((int)($scholarship->status ?? 0) === 1);
         $canEdit = ((int)($scholarship->status ?? 0) === 2); // Under Review
 
 		if ($this->request->is(['patch','post','put'])) {
 			//echo Time::now(); exit;
+            $minio = new MinioService();
+			//print_r($data); exit;
 			$data = $this->request->getData();
 			//print_r($data); exit;
 			if(!empty($data)) {				
 				$flag=true;
 				$msg='';
 				//echo Time::now(); exit;
-				if(isset($data['documents']) && !empty($data['documents'])){											
-					$uploadedFiles = $data['documents'];
-					//print_r($uploadedFiles); exit; //echo '<br>';					
-					$dirTemp = WWW_ROOT.'uploads'.DS.'temp';
-					$dirScholarships = WWW_ROOT.'uploads'.DS.'scholarships';
-					if(!is_dir(dirname($dirScholarships))) {
-						mkdir(dirname($dirScholarships), 0755, true);
-					}
-					$savedFiles = [];
-					foreach ($uploadedFiles as $file) {
-						//print_r($file);
-						if($file && !$file->getError()) {
-							$microTime = microtime(true);
-							$microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
-							$timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
-
-							$originalName = $file->getClientFilename();
-							$safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-
-							$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
-							$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
-							$fileType = $file->getClientMediaType();
-							$fileSize = $file->getSize();
-							$file->moveTo($dirTemp.DS.$filename);			
-							$savedFiles[] = ['original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
-						}
-						
-					}
-					//print_r($savedFiles); exit;
-				}
-
 				$scholarshipData = $data;
 				//print_r($scholarshipData); exit;
 				if(!empty($scholarshipData)) {
@@ -177,8 +161,39 @@ class ScholarshipsController extends AppController
 						unset($scholarshipData['rbs']);
 					}
 
+                    // Document upload START
+                    $savedFiles = [];
+					if(isset($scholarshipData['documents']) && !empty($scholarshipData['documents'])){											
+						$uploadedFiles = $scholarshipData['documents'];	
+						foreach ($uploadedFiles as $file) {
+							//print_r($file);
+							if($file && !$file->getError()) {
+								$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'scholarships'
+								);
+								//echo $publicUrl; exit;
+								$filename = basename($publicUrl);
+								$originalName = $file->getClientFilename();
+								//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+								$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+								$fileType = $file->getClientMediaType();
+								$fileSize = $file->getSize();
+								//$file->moveTo($dirTemp.DS.$filename);			
+								$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+							}
+							
+						}
+						//print_r($savedFiles); exit;						
+						$scholarshipData['scholarship_documents'] = $savedFiles;
+                        unset($scholarshipData['documents']);
+					}
+					//print_r($scholarshipData); exit;
+                    // Document upload END
+
 					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
-					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations']]);
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations', 'ScholarshipDocuments']]);
 					$scholarship->status = 2;				
 					$scholarship->is_deleted = 0;
 					//$user->created = Time::now();
@@ -186,40 +201,14 @@ class ScholarshipsController extends AppController
 					if ($this->Scholarships->save($scholarship)) {
 						//print_r($scholarship); exit;
 						$scholarshipId = $scholarship->id;						
-						
-						if(!empty($savedFiles)) {
-							//print_r($savedFiles); exit;						
-							foreach($savedFiles as $savedFile){
-								$filename = $savedFile['file_name'];
-								$sourcePath = $dirTemp.DS.$filename ;
-								$targetPath = $dirScholarships.DS.$filename;
-								if(file_exists($sourcePath)){
-									//mkdir($targetDir, 0775, true);
-									if(copy($sourcePath, $targetPath)) {
-										$document = $this->ScholarshipDocuments->newEmptyEntity(); // adjust for your model association
-										$document->scholarship_id = $scholarshipId; // If applicable
-										$document->original_file_name = $savedFile['original_file_name'];
-										$document->file_name = $savedFile['file_name'];
-										$document->file_type = $savedFile['file_type'];
-										$document->file_title = $savedFile['file_title'];
-										$document->file_size = $savedFile['file_size'];
-									
-										$this->ScholarshipDocuments->save($document);
-										unlink($sourcePath); // Delete original
-									}
-									
-								}
-							}					
-						}									
-						$session->write('Scholarship.unique_id', $scholarship->unique_id);
 						// Send Email Notification to Member and Admin
-						try {
-							
-							//$this->getMailer('User')->send('scholarship', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
-							//$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $savedFiles, $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+						try {							
+							$this->getMailer('User')->send('scholarship', [$scholarship]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship]);
 							
 						} catch (\Exception $e) {
-							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+                            //$msg ='Email could not be sent: '.$e->getMessage();	
+                            //$this->Message($msg,0);						
 						}
 						$msg ='स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है ।';
 						$this->Message($msg);
@@ -237,224 +226,81 @@ class ScholarshipsController extends AppController
         $this->set(compact('scholarship', 'statusOptions', 'isApproved', 'canEdit'));	
 	}
 
+    
 
-    /* public function edit($id = null)
-    {
-        $this->set("pageTitle","Edit Scholarship");
-        $this->set('menu', 'admin');
-        $this->set('submenu', 'scholarships');
-
-        $Scholarships = $this->fetchTable('Scholarships');
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
-
-        $scholarship = $Scholarships->find()
-            ->where(['Scholarships.id' => (int)$id])
-            ->contain(['ScholarshipDocuments'])
-            ->firstOrFail();
-
-        $isApproved = ((int)($scholarship->status ?? 0) === 1);
-        $canEdit = ((int)($scholarship->status ?? 0) === 2); // Under Review
-
-        // Predefined document categories for identification
-        $docCategories = [
-            'पासपोर्ट साइज फोटो',
-            'आधार कार्ड की कॉपी',
-            'मार्कशीट्स (10वीं/12वीं/UG/PG)',
-            'आय प्रमाण पत्र',
-            'जाति प्रमाण पत्र (यदि लागू हो)',
-            'बैंक पासबुक की कॉपी',
-            'निवास प्रमाण पत्र',
-            'स्कूल/कॉलेज बोनाफाइड सर्टिफिकेट',
-            'आपका हस्ताक्षर',
-            'पिता / माता का हस्ताक्षर',
-            'स्कूल / कॉलेज प्राचार्य का हस्ताक्षर',
-            'सिफारिशकर्ता 1 का हस्ताक्षर',
-            'सिफारिशकर्ता 2 का हस्ताक्षर',
-            'कोई अन्य प्रासंगिक दस्तावेज़'
-        ];
-
-        if ($this->request->is(['patch','post','put'])) {
-            if (!$canEdit) {
-                $this->Message('Only Under Review scholarships can be edited.', 0);
-                return $this->redirect(['action' => 'index']);
-            }
-
-            $data = $this->request->getData();
-            if (empty($data['unique_id'])) {
-                $data['unique_id'] = $scholarship->unique_id;
-            }
-
-            // Normalize date_of_birth to Y-m-d if provided as string
-            if (!empty($data['date_of_birth']) && is_string($data['date_of_birth'])) {
-                $dt = \DateTime::createFromFormat('Y-m-d', $data['date_of_birth']) ?: \DateTime::createFromFormat('d-m-Y', $data['date_of_birth']);
-                if ($dt) { $data['date_of_birth'] = $dt->format('Y-m-d'); }
-            }
-
-            $scholarship = $Scholarships->patchEntity($scholarship, $data);
-
-            $uploadDir = WWW_ROOT . 'uploads' . DS . 'scholarships' . DS;
-            if (!is_dir($uploadDir)) { @mkdir($uploadDir, 0755, true); }
-
-            $newDocs = (array)($this->request->getData('new_documents') ?? []);
-            $toSaveDocs = [];
-            foreach ($newDocs as $file) {
-                if (!$file || $file->getError()) { continue; }
-                // Enforce 2 MB per-file size limit
-                $size = (int)($file->getSize() ?? 0);
-                if ($size > (2 * 1024 * 1024)) {
-                    $this->Message('File "' . h($file->getClientFilename()) . '" exceeds the 2 MB limit and was skipped.', 0);
-                    continue;
-                }
-                $originalName = $file->getClientFilename();
-                $safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-                $timestamp = (string)round(microtime(true) * 1000000);
-                $newName = $timestamp . '_' . uniqid() . '_' . $safeName;
-                $targetPath = $uploadDir . $newName;
-                try {
-                    $file->moveTo($targetPath);
-                    $doc = $ScholarshipDocuments->newEmptyEntity();
-                    $doc->scholarship_id = (int)$scholarship->id;
-                    $doc->original_file_name = $originalName;
-                    $doc->file_name = $newName;
-                    $doc->file_type = $file->getClientMediaType();
-                    $doc->file_title = pathinfo($originalName, PATHINFO_FILENAME);
-                    $doc->file_size = (string)$file->getSize();
-                    $toSaveDocs[] = $doc;
-                } catch (\Throwable $e) {
-                    $this->Message('File upload failed: ' . $e->getMessage(), 0);
-                }
-            }
-
-            if ($Scholarships->save($scholarship)) {
-                foreach ($toSaveDocs as $doc) { $ScholarshipDocuments->save($doc); }
-                $this->Message('Scholarship has been saved.', 1);
-                return $this->redirect(['action' => 'index']);
-            }
-            $this->Message('Scholarship could not be saved. Please try again.', 0);
-        }
-
-        $statusOptions = [1 => 'Approved', 2 => 'Under Review', 3 => 'Rejected', 4 => 'Pending'];
-        $this->set(compact('scholarship', 'statusOptions', 'isApproved', 'canEdit', 'docCategories'));
-    } */
-
-    public function delete($id = null)
-    {
-        $this->request->allowMethod(['post','delete']);
-        $Scholarships = $this->fetchTable('Scholarships');
-        $sch = $Scholarships->get((int)$id);
+    public function delete($id = null){
+        $scholarshipsTable = $this->fetchTable('Scholarships');
+        $sch = $scholarshipsTable->get((int)$id);
         if ((int)($sch->status ?? 0) === 1) {
             $this->Message('Approved scholarship cannot be deleted.', 0);
             return $this->redirect(['action' => 'index']);
         }
         $sch->is_deleted = 1;
-        if ($Scholarships->save($sch)) {
-            $this->Message('Scholarship deleted successfully.', 1);
+        if ($scholarshipsTable->save($sch)) {
+            $this->Message('Scholarship deleted successfully.');
         } else {
             $this->Message('Scholarship could not be deleted. Please try again.', 0);
         }
         return $this->redirect(['action' => 'index']);
     }
 
-    public function deleteDocument($scholarshipId, $docId)
-    {
-        $this->request->allowMethod(['post','delete']);
-        $Scholarships = $this->fetchTable('Scholarships');
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
-
-        $sch = $Scholarships->get((int)$scholarshipId);
-        $canEdit = ((int)($sch->status ?? 0) === 2);
-        if (!$canEdit) {
-            $this->Message('Documents can be changed only when status is Under Review.', 0);
-            return $this->redirect(['action' => 'edit', $scholarshipId]);
+    public function deletepermanant($id = null){
+        $minio = new MinioService();
+        $scholarshipsTable = $this->fetchTable('Scholarships');
+        $scholarship = $scholarshipsTable->find()
+            ->where(['Scholarships.id' => (int)$id])
+            ->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])
+            ->firstOrFail();
+        //print_r($scholarship); exit;
+        // Prevent delete if approved
+        if ((int)($scholarship->status ?? 0) === 1) {
+            $this->Message('Approved scholarship cannot be deleted.', 0);
+            return $this->redirect(['action' => 'index']);
         }
+        // DELETE MINIO STORAGE FILES FIRST
+        if (!empty($scholarship->scholarship_documents)) {            
+            foreach($scholarship->scholarship_documents as $doc){
+                $path = 'scholarships/'.$doc->file_name; 
+                if($minio->exists('paliwal', $path)) {
+                    $minio->delete('paliwal', $path);
+                    
+                }
+            }
+        }
+        // NOW DELETE MAIN RECORD → ASSOCIATIONS AUTO DELETE
+        if ($scholarshipsTable->delete($scholarship)) {
+            
+            $this->Message('Scholarship permanently deleted successfully. All details have been permanently deleted.');
+        } else {
+            $this->Message('Scholarship could not be deleted. Please try again.', 0);
+        }
+        return $this->redirect(['action' => 'index']);
+    }
+
+    public function deletedocument($scholarshipId, $docId){
+       $Scholarships = $this->fetchTable('Scholarships');
+        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
 
         $doc = $ScholarshipDocuments->find()
             ->where(['id' => (int)$docId, 'scholarship_id' => (int)$scholarshipId])
             ->firstOrFail();
-
-        $filePath = WWW_ROOT . 'uploads' . DS . 'scholarships' . DS . $doc->file_name;
+        //print_r($doc); exit;
+        $minio = new MinioService();
+        $path = 'scholarships/'.$doc->file_name;
+        
         if ($ScholarshipDocuments->delete($doc)) {
-            if (is_file($filePath)) { @unlink($filePath); }
-            $this->Message('Document deleted.', 1);
+            		
+            if ($minio->exists('paliwal', $path)) {
+                $result = $minio->delete('paliwal', $path);
+            }            
+            $this->Message('Document deleted Successfully.');
         } else {
             $this->Message('Document could not be deleted.', 0);
         }
         return $this->redirect(['action' => 'edit', $scholarshipId]);
     }
 
-    public function updateDocument($scholarshipId, $docId)
-    {
-        $this->request->allowMethod(['post','put']);
-        $Scholarships = $this->fetchTable('Scholarships');
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
-
-        $sch = $Scholarships->get((int)$scholarshipId);
-        $canEdit = ((int)($sch->status ?? 0) === 2);
-        if (!$canEdit) {
-            $this->Message('Documents can be edited only when status is Under Review.', 0);
-            return $this->redirect(['action' => 'edit', $scholarshipId]);
-        }
-
-        $doc = $ScholarshipDocuments->find()
-            ->where(['id' => (int)$docId, 'scholarship_id' => (int)$scholarshipId])
-            ->firstOrFail();
-
-        $newTitle = trim((string)($this->request->getData('file_title') ?? ''));
-        if ($newTitle === '') {
-            $this->Message('Document title cannot be empty.', 0);
-            return $this->redirect(['action' => 'edit', $scholarshipId]);
-        }
-
-        $doc->file_title = $newTitle;
-        if ($ScholarshipDocuments->save($doc)) {
-            $this->Message('Document updated successfully.', 1);
-        } else {
-            $this->Message('Failed to update document.', 0);
-        }
-        return $this->redirect(['action' => 'edit', $scholarshipId]);
-    }
-
-    public function viewDocument($id)
-    {
-        $ScholarshipDocuments = $this->fetchTable('ScholarshipDocuments');
-        try {
-            $doc = $ScholarshipDocuments->get((int)$id);
-        } catch (RecordNotFoundException $e) {
-            $this->Message('Document not found.', 0);
-            $fallback = ['prefix' => 'Admin', 'controller' => 'Scholarships', 'action' => 'index'];
-            $ref = $this->referer($fallback, true);
-            return $this->redirect($ref ?: $fallback);
-        }
-
-        $filePath = WWW_ROOT . 'uploads' . DS . 'scholarships' . DS . ($doc->file_name ?? '');
-        if (!$doc || !is_file($filePath)) {
-            $this->Message('File not found on server.', 0);
-            $fallback = ['prefix' => 'Admin', 'controller' => 'Scholarships', 'action' => 'index'];
-            $ref = $this->referer($fallback, true);
-            return $this->redirect($ref ?: $fallback);
-        }
-
-        $forceDownload = (bool)$this->request->getQuery('download');
-        $response = $this->response->withFile(
-            $filePath,
-            [
-                'download' => $forceDownload,
-                'name' => $doc->original_file_name ?: $doc->file_name,
-            ]
-        );
-
-        $mime = (string)($doc->file_type ?? '');
-        if ($mime === '') {
-            // Best-effort detection
-            $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-            $map = [
-                'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif',
-                'pdf' => 'application/pdf', 'webp' => 'image/webp'
-            ];
-            $mime = $map[$ext] ?? 'application/octet-stream';
-        }
-        return $response->withHeader('Content-Type', $mime);
-    }
+    
 }
 
 ?>
