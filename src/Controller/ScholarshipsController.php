@@ -161,9 +161,8 @@ class ScholarshipsController extends AppController
 						try {
 							
 							$this->getMailer('User')->send('scholarship', [$scholarship]); 
-							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship]);   
-							//$this->getMailer('User')->send('scholarship', [$scholarship, $scholarshipData['scholarship_documents'], $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]); 
-							//$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship, $scholarshipData['scholarship_documents'], $scholarshipData['scholarship_educations'], $scholarshipData['scholarship_recommendations']]);           
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship]);  
+							         
 							
 						} catch (\Exception $e) {
 							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
@@ -458,14 +457,12 @@ class ScholarshipsController extends AppController
 			$summary .= '<thead><tr> 
 						<th width="5%">क्र.सं.</th> 
 		 				<th width="10%">शिक्षा स्तर</th>
-						<th width="10%">परीक्षा का नाम</th> 
+						<th width="15%">परीक्षा का नाम</th> 
                         <th width="10%">अध्ययन पद्धति</th>
 						<th width="10%">उत्तीर्ण वर्ष</th>
                         <th width="10%">सेमेस्टर</th>						
-						<th width="10%">परीक्षा में प्राप्त अंक</th>
-						<th width="10%">बोर्ड / विश्वविद्यालय का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का पता</th>
+						<th width="10%">परीक्षा में प्राप्त अंक (%)</th>
+						<th width="30%">बोर्ड / विश्वविद्यालय, स्कूल/कॉलेज का नाम पता</th>						
 						</tr></thead>'; 
 			$summary .= '<tbody>';
 			$i=1;
@@ -483,16 +480,10 @@ class ScholarshipsController extends AppController
 				$summary .= '<td>'.trim($education->semester).' 
 				</td>';
 				
-				$summary .= '<td>'.trim($education->marks_percentage).' 
+				$summary .= '<td>'.trim($education->marks_percentage).'% 
 				</td>';
-				$summary .= '<td>'.trim($education->board_university_name).' 
+				$summary .= '<td>'.trim($education->board_university_name).', <br> '.trim($education->school_college_name).', <br>'.trim($education->school_college_address).'
 				</td>';
-				$summary .= '<td>'.trim($education->school_college_name).' 
-				</td>';
-				$summary .= '<td>'.trim($education->school_college_address).' 
-				</td>';
-				
-
 				$summary .= '</tr>';
 				$i++;
 			}

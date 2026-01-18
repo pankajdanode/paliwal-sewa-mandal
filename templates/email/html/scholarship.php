@@ -68,14 +68,12 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                     <tr>
                         <th width="5%">क्र.सं.</th>
                         <th width="10%">शिक्षा स्तर</th>
-						<th width="10%">परीक्षा का नाम</th> 
+						<th width="15%">परीक्षा का नाम</th> 
                         <th width="10%">अध्ययन पद्धति</th>
 						<th width="10%">उत्तीर्ण वर्ष</th>
                         <th width="10%">सेमेस्टर</th>						
-						<th width="10%">परीक्षा में प्राप्त अंक</th>
-						<th width="10%">बोर्ड / विश्वविद्यालय का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का नाम</th>
-						<th width="15%">स्कूल/कॉलेज का पता</th>
+						<th width="10%">प्राप्त अंक(%)</th>
+						<th width="30%">बोर्ड/विश्वविद्यालय, स्कूल/कॉलेज का नाम पता</th>
                        
                     </tr>
                 </thead>
@@ -91,10 +89,13 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                         <td valign="top"><?php echo trim($education->study_mode); ?></td>
                         <td valign="top"><?php echo trim($education->pasing_year); ?></td>
                         <td valign="top"><?php echo trim($education->semester); ?></td>
-                        <td valign="top"><?php echo trim($education->marks_percentage); ?></td>
-                        <td valign="top"><?php echo trim($education->board_university_name); ?></td>
-                        <td valign="top"><?php echo trim($education->school_college_name); ?></td>
-                        <td valign="top"><?php echo trim($education->school_college_address); ?></td>                        
+                        <td valign="top"><?php echo trim($education->marks_percentage); ?>%</td>
+                        <td valign="top">
+                            <?php echo trim($education->board_university_name); ?>,<br>
+                            <?php echo trim($education->school_college_name); ?>,<br>
+                            <?php echo trim($education->school_college_address); ?>
+
+                        </td>                     
                                         
                     </tr>
                     <?php $i++;}?>

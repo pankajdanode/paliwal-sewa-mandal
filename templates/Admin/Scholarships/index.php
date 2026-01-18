@@ -51,14 +51,14 @@ $userData = $session->read('User'); //print_r($userData); exit;
       <table class="table table-bordered table-striped table-hover align-middle">
         <thead class="table-primary">
           <tr>
-            <th width="6%"><?= $this->Paginator->sort('Scholarships.id', 'S.N') ?></th>
-            <th width="14%"><?= $this->Paginator->sort('Scholarships.unique_id', 'Unique ID') ?></th>
+            <th width="5%"><?= $this->Paginator->sort('Scholarships.id', 'S.N') ?></th>
+            <th width="15%"><?= $this->Paginator->sort('Scholarships.unique_id', 'Unique ID') ?></th>
             <th width="20%"><?= $this->Paginator->sort('Scholarships.student_name', 'Student Name') ?></th>
-            <th width="18%"><?= $this->Paginator->sort('Scholarships.email', 'Email') ?></th>
-            <th width="12%"><?= $this->Paginator->sort('Scholarships.mobile', 'Mobile') ?></th>
+            <th width="20%"><?= $this->Paginator->sort('Scholarships.email', 'Email') ?></th>
+            <th width="10%"><?= $this->Paginator->sort('Scholarships.mobile', 'Mobile') ?></th>
             <th width="10%"><?= $this->Paginator->sort('Scholarships.status', 'Status') ?></th>
-            <th width="12%"><?= $this->Paginator->sort('Scholarships.created', 'Created') ?></th>
-            <th width="8%">Actions</th>
+            <th width="15%"><?= $this->Paginator->sort('Scholarships.created', 'Created') ?></th>
+            <th width="5%">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -68,11 +68,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
               $uniqueID = $s->unique_id; 
               $isApproved = ((int)($s->status ?? 0)===1);
 
-              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>',['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit']));
+              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i> Edit',['action' => 'edit', $sid], ['class' => 'dropdown-item', 'title'=>'Edit']));
 
-              $download = htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i>', '/scholarships/download/'.$uniqueID, ['class' => 'btn btn-sm btn-success']));
+              $download = htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Download' , '/scholarships/download/'.$uniqueID, ['class' => 'dropdown-item']));
 
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$sid.');']));
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i> Delete', 'javascript:void(0);', ['class' => 'dropdown-item text-danger', 'onclick'=>'deleteScholarship('.$sid.');']));
+
+              $deletePermanant = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i> Delete Permanantly', 'javascript:void(0);', ['class' => 'dropdown-item text-danger', 'onclick'=>'deleteScholarshipPermanant('.$sid.');']));
             ?>
               <tr>
                 <td><?= h($sid) ?></td>
@@ -82,7 +84,20 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <td><?= h($s->mobile ?? '') ?></td>
                 <td><?= h(($statusMap[$s->status] ?? '')) ?></td>
                 <td><?= $s->created ? $s->created->format('d-M-Y H:i') : '' ?></td>
-                <td> <?php echo $download.' '.$edit;?>
+                <td align="center"> 
+                  <div class="dropdown">
+                    <button class="btn btn-light btn-sm" data-bs-toggle="dropdown">
+                      <i class="bi bi-gear"></i>
+                    </button>
+
+                    <ul class="dropdown-menu">
+                      <li><?php echo $download;?></li>
+                      <li><?php echo $edit;?></li>
+                      <li><?php echo $delete;?></li>
+                      <li><?php echo $deletePermanant;?></li>
+                    </ul>
+                  </div>
+                  <?php //echo $download.' '.$edit;?>
                 <!--  
                 <?php // echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $sid], ['class' => 'btn btn-sm btn-warning', 'title'=>'Edit'])) ?>
                   <?php //if ($isApproved): ?>
@@ -114,4 +129,5 @@ $userData = $session->read('User'); //print_r($userData); exit;
     </div>
   </div>
 </section>
+
 

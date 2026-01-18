@@ -238,7 +238,7 @@ $semester = Configure::read('semester');
                               <td><?php echo trim($education->study_mode); ?></td>
                               <td><?php echo trim($education->pasing_year); ?></td>
                               <td><?php echo trim($education->semester); ?></td>                              
-                              <td><?php echo trim($education->marks_percentage); ?></td>		
+                              <td><?php echo trim($education->marks_percentage); ?>%</td>		
                               <td><?php echo trim($education->board_university_name); ?></td>
                               <td><?php echo trim($education->school_college_name); ?></td>
                               <td><?php echo trim($education->school_college_address); ?></td>
@@ -475,11 +475,8 @@ $semester = Configure::read('semester');
                 <hr />
 
                 <div class="row mt-3">
-
-                  <div class="card shadow-sm mt-4">
-                    <div class="card-header">Documents</div>
-                    <div class="card-body">
-                      <div class="table-responsive">
+                  <h4> दस्तावेज़ों की सूची (List of Required Documents)</h4>
+                  <div class="table-responsive">
                           <table class="table table-bordered table-striped align-middle">
                           <thead>
                             <tr>
@@ -509,7 +506,10 @@ $semester = Configure::read('semester');
                                 <td><?php echo $doc->file_type ?? ''; ?></td>
                                 <td><?php echo number_format(((float)($doc->file_size ?? 0)) / (1024*1024), 2) ?> MB</td>
                                 <td>
-                                  <?php echo $this->Html->link('<i class="bi bi-box-arrow-up-right"></i> View', trim($doc->public_url), ['escape' => false, 'class' => 'btn btn-sm btn-info', 'target' => '_blank']); ?>
+                                  <?php echo $this->Html->link('<i class="bi bi-box-arrow-up-right"></i>', trim($doc->public_url), ['escape' => false, 'class' => 'btn btn-sm btn-info', 'target' => '_blank']); ?>
+                                  &nbsp;
+                                  <a href="javascript:void(0);" class="btn btn-sm btn-danger" onclick="confirmDeleteDocument(<?php echo $doc->scholarship_id; ?>, <?php echo $doc->id; ?>);"><i class="bi bi-trash"></i></a>
+                                  
                                 </td>
                               </tr>
                             <?php endforeach; else: ?>
@@ -518,10 +518,6 @@ $semester = Configure::read('semester');
                           </tbody>
                         </table>
                       </div>
-
-                      
-                    </div>
-                  </div>
 
                 </div>
 
@@ -726,10 +722,6 @@ $semester = Configure::read('semester');
 
 
 
-<!-- SweetAlert2 START -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
 
 <!-- Datepicker START -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">

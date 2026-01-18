@@ -568,3 +568,69 @@ function confirmDeleteRb(memberID) {
     }
   });
 }
+
+function deleteScholarship(scholarshipID) {
+  alert(scholarshipID);return false;
+  Swal.fire({
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस स्कॉलरशिप आवेदन को हटाना चाहते हैं? ',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // perform delete action Redirect to CakePHP delete route (use POST-safe method if needed)
+      window.location.href = '/admin/scholarships/delete/'+scholarshipID;
+    }
+  });
+}
+
+function deleteScholarshipPermanant(scholarshipID) {
+  alert(scholarshipID); return false;
+  Swal.fire({
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस स्कॉलरशिप आवेदन को हमेशा के लिये हटाना चाहते हैं? ',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // perform delete action Redirect to CakePHP delete route (use POST-safe method if needed)
+      window.location.href = '/admin/scholarships/deletepermanant/'+scholarshipID;
+    }
+  });
+}
+
+function confirmDeleteDocument(scholarshipID, docID) {
+  //alert(scholarshipID); alert(docID);  return false;
+  Swal.fire({
+    title: 'क्या आप सुनिश्चित हैं?',
+    text: 'क्या आप इस दस्तावेज़ों को हटाना चाहते हैं? ',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'हाँ, हटाएं!',
+    cancelButtonText: 'रद्द करें',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // perform delete action Redirect to CakePHP delete route (use POST-safe method if needed)
+      window.location.href = '/admin/scholarships/deletedocument/'+scholarshipID+'/'+docID;
+    }
+  });
+}
