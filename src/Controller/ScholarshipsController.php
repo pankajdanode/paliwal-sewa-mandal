@@ -338,7 +338,7 @@ class ScholarshipsController extends AppController
 
 	public function download($uniqueID=null){
 		
-		//Configure::write('debug', 2);
+		Configure::write('debug', 2);
 		$this->autoRender = false;
 		//echo 'downloadparichaypatra'; exit; 
 		$this->set("pageTitle","Download Parichay Patra");
@@ -348,6 +348,10 @@ class ScholarshipsController extends AppController
         $userData = $session->read('Scholarship');
 		if(isset($uniqueID) && $uniqueID !=null){
 			$uniqueID = $uniqueID;
+			if(isset($userData) && !empty($userData)){
+				$session->delete('Scholarship');
+			}
+			
 		}elseif(isset($userData['unique_id']) && $userData['unique_id'] !=''){
 			$uniqueID = $userData['unique_id'];
 		}
