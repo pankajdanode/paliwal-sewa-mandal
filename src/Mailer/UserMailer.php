@@ -61,7 +61,7 @@ class UserMailer extends Mailer
     public function scholarshiptoadmin($scholarship){
         $this
             ->setTo(Configure::read('SERVER_ADMIN'))
-            //->setCc(Configure::read('ADMIN_EMAIL_CC'))
+            ->setCc(Configure::read('ADMIN_EMAIL_CC'))
             ->setFrom([Configure::read('SERVER_ADMIN') => Configure::read('SITENAME')])
             ->setSubject('पालीवाल सेवा मंडल में आपका स्वागत है')
             ->setEmailFormat('html')
