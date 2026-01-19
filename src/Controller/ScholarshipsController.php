@@ -539,13 +539,21 @@ class ScholarshipsController extends AppController
 			$summary .= '<tbody>';
 			$i=1;
 			foreach($scholarship->scholarship_documents as $documents){
-				$publicUrl = trim($documents->public_url);
-				//$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
-				//$attachedFile = Configure::read('SITEURL').'uploads/scholarships/'.trim($documents->file_name);
-				//$attachedFilePath = WWW_ROOT.'uploads/scholarships/'.trim($documents->file_name);
+				$publicUrl = trim($documents->public_url);				
 				$summary .= '<tr>';	
-				$summary .= '<td>'.$i.'</td>';	
-				$summary .= '<td><img src="'.$publicUrl.'" height="100px" width=""></td>';		
+				$summary .= '<td>'.$i.'</td>';
+				$summary .= '<td><a href="'.$publicUrl.'" target="_blank" title="'.$documents->original_file_name.'">'; 	
+				//$headers = get_headers($publicUrl, 1);
+                //$contentType = $headers["Content-Type"] ?? '';
+				$ext = strtolower(pathinfo($publicUrl, PATHINFO_EXTENSION));
+                //if ($contentType == 'application/pdf') {
+				if ($ext === 'pdf') {
+                    $summary .=  $documents->original_file_name;
+                }else{
+                  $summary .= '<img src="'.trim($publicUrl).'" height="100px" width="">';
+                }				
+				$summary .= '<a></td>'; 
+				//$summary .= '<td><img src="'.$publicUrl.'" height="100px" width=""></td>';		
 				$summary .= '<td><a href="'.$publicUrl.'" target="_blank">'.trim($documents->original_file_name).' </a> 
 				</td>'; 
 				$summary .= '</tr>';

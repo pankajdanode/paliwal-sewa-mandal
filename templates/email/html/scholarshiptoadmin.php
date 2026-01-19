@@ -174,7 +174,18 @@ $dobUser = $scholarship->date_of_birth ? $scholarship->date_of_birth->format('l,
                     <tr>
                         <td valign="top"><?php echo $i; ?></td>
                         <td valign="top">
-                           <img src="<?php echo $publicUrl; ?>" height="100px" width="">
+                           <!-- <img src="<?php //echo $publicUrl; ?>" height="100px" width=""> -->
+                           <a href="<?php echo trim($publicUrl); ?>" target="_blank">
+                            <?php 
+                            $ext = strtolower(pathinfo($publicUrl, PATHINFO_EXTENSION));
+                            
+				            if ($ext === 'pdf') {
+                                echo $document->original_file_name;
+                            }else{
+                            ?>
+                                <img src="<?php echo trim($document->public_url); ?>" height="100px" width="">
+                            <?php }?>
+                            </a>
                                                      
                         </td>
                         <td valign="top">

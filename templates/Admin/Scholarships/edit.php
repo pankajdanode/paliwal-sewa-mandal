@@ -499,7 +499,15 @@ $semester = Configure::read('semester');
                                 <td><?= $i ?></td>
                                 <td>
                                   <a href="<?php echo trim($doc->public_url); ?>" target="_blank">
+                                    <?php 
+                                    $headers = get_headers($doc->public_url, 1);
+                                    $contentType = $headers["Content-Type"] ?? '';
+                                    if ($contentType == 'application/pdf') {
+                                        echo '<i class="bi bi-file-pdf text-danger"></i> '.$doc->original_file_name;
+                                    }else{
+                                    ?>
                                     <img src="<?php echo trim($doc->public_url); ?>" height="100px" width="">
+                                    <?php }?>
                                   </a>
                                 </td>
                                 <td><?php echo $doc->original_file_name; ?></td>
