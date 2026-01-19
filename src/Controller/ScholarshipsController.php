@@ -338,7 +338,7 @@ class ScholarshipsController extends AppController
 
 	public function download($uniqueID=null){
 		
-		Configure::write('debug', 2);
+		//Configure::write('debug', 2);
 		$this->autoRender = false;
 		//echo 'downloadparichaypatra'; exit; 
 		$this->set("pageTitle","Download Parichay Patra");
