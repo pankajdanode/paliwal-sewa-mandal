@@ -374,31 +374,31 @@ class ScholarshipsController extends AppController
 		$summary .= '<table style=" width: 100%; margin-bottom: 20px; padding: 8px; background: #EEEEEE; border-left: 4px solid rgb(2, 39, 54); ">';
 		$summary .= '<tr><td colspan="2" style="margin-top:20px;"><h3>आवेदक की व्यक्तिगत जानकारी(Personal Details)</h3></td></tr>';
 		$summary .= '<tr> 
-		 	<td><b>पूरा नाम (Full Name)</b> - '.trim($scholarship->student_name).' </td>
-			<td><b>पिता / माता का नाम</b> - '.trim($scholarship->parents_name).'</td> 
+		 	<td><b>पूरा नाम (Full Name)</b> - '.trim($scholarship->student_name ?? '').' </td>
+			<td><b>पिता / माता का नाम</b> - '.trim($scholarship->parents_name ?? '').'</td> 
 			</tr>';
 		$summary .= '<tr> 
-		 	<td><b>आप कौन हैं</b> - '.trim($scholarship->gender).' </td>
-			<td><b>रक्त समूह</b> - '.trim($scholarship->blood_group).'</td> 
+		 	<td><b>आप कौन हैं</b> - '.trim($scholarship->gender ?? '').' </td>
+			<td><b>रक्त समूह</b> - '.trim($scholarship->blood_group ?? '').'</td> 
 			</tr>';
 
 		$summary .= '<tr> 
-		 	<td><b>आयु</b> - '.trim($scholarship->age).' </td>
-			<td><b>जन्म तिथि</b> - '.trim($dobUser).'</td> 
+		 	<td><b>आयु</b> - '.trim($scholarship->age ?? '').' </td>
+			<td><b>जन्म तिथि</b> - '.trim($dobUser ?? '').'</td> 
 			</tr>';
 			
 		$summary .= '<tr> 		 	
-			<td><b>गोत्र</b> - '.trim($scholarship->gotra).', <b>उपजाती </b> - '.trim($scholarship->upjati).' </td> 
-			<td><b>राजस्थान  का  मूल गाव</b> - '.trim($scholarship->marwad_gaon).' </td>
+			<td><b>गोत्र</b> - '.trim($scholarship->gotra ?? '').', <b>उपजाती </b> - '.trim($scholarship->upjati ?? '').' </td> 
+			<td><b>राजस्थान  का  मूल गाव</b> - '.trim($scholarship->marwad_gaon ?? '').' </td>
 			</tr>';
 		$summary .= '<tr><td colspan="2"><h3>संपर्क विवरण (Contact Details)</h3></td></tr>';
 		$summary .= '<tr> 
-		 	<td colspan="2"><b>पूरा पता (Full Address):</b> - '.trim($scholarship->student_address).' </td>
+		 	<td colspan="2"><b>पूरा पता (Full Address):</b> - '.trim($scholarship->student_address ?? '').' </td>
 			
 			</tr>';
 		$summary .= '<tr> 
-		 	<td><b>ई-मेल</b> - '.trim($scholarship->email).'</td> 
-			<td><b>मोबाईल नंबर</b> - '.trim($scholarship->mobile).' </td> 
+		 	<td><b>ई-मेल</b> - '.trim($scholarship->email ?? '').'</td> 
+			<td><b>मोबाईल नंबर</b> - '.trim($scholarship->mobile ?? '').' </td> 
 			</tr>';
 
 		//$summary .= '<tr><td colspan="2"><h3>शैक्षणिक विवरण (Educational Details)</h3></td></tr>';
@@ -417,25 +417,25 @@ class ScholarshipsController extends AppController
 
 		$summary .= '<tr><td colspan="2"><h3>परिवारिक विवरण (Family Details)</h3></td></tr>';
 		$summary .= '<tr> 
-		 	<td><b>पिता / माता का पेशा </b> - '.trim($scholarship->income_source).' </td>
-			<td><b>वार्षिक पारिवारिक आय</b> - '.trim($scholarship->annual_income).'</td> 
+		 	<td><b>पिता / माता का पेशा </b> - '.trim($scholarship->income_source ?? '').' </td>
+			<td><b>वार्षिक पारिवारिक आय</b> - '.trim($scholarship->annual_income ?? '').'</td> 
 			</tr>';
 		$summary .= '<tr> 
-		 	<td><b>परिवार के अन्य व्यक्तीयो कि आय</b> - '.trim($scholarship->other_family_members_income).' </td>
+		 	<td><b>परिवार के अन्य व्यक्तीयो कि आय</b> - '.trim($scholarship->other_family_members_income ?? '').' </td>
 			<td>&nbsp;</td> 
 			</tr>';
 
 		$summary .= '<tr><td colspan="2"><h3>बैंक विवरण (Bank Details)</h3></td></tr>';
 		$summary .= '<tr> 
-		 	<td><b>खाता धारक का नाम</b> - '.trim($scholarship->bank_account_name).' </td>
-			<td><b>बैंक का नाम</b> - '.trim($scholarship->bank_name).'</td> 
+		 	<td><b>खाता धारक का नाम</b> - '.trim($scholarship->bank_account_name ?? '').' </td>
+			<td><b>बैंक का नाम</b> - '.trim($scholarship->bank_name ?? '').'</td> 
 			</tr>';
 		$summary .= '<tr> 
-		 	<td><b>खाता संख्या</b> - '.trim($scholarship->bank_account_number).' </td>
-			<td><b>IFSC कोड</b> - '.trim($scholarship->bank_ifsc_code).'</td> 
+		 	<td><b>खाता संख्या</b> - '.trim($scholarship->bank_account_number ?? '').' </td>
+			<td><b>IFSC कोड</b> - '.trim($scholarship->bank_ifsc_code ?? '').'</td> 
 			</tr>';
 		$summary .= '<tr> 
-		 	<td><b>शाखा का नाम, पता</b> - '.trim($scholarship->bank_branch_address).' </td>
+		 	<td><b>शाखा का नाम, पता</b> - '.trim($scholarship->bank_branch_address ?? '').' </td>
 			<td>&nbsp;</td> 
 			</tr>';
 
@@ -473,20 +473,20 @@ class ScholarshipsController extends AppController
 			foreach($scholarship->scholarship_educations as $education){
 				$summary .= '<tr>';	
 				$summary .= '<td>'.$i.'</td>';			
-				$summary .= '<td>'.trim($education->education_level).' 
+				$summary .= '<td>'.trim($education->education_level ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($education->course_name).' 
+				$summary .= '<td>'.trim($education->course_name ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($education->study_mode).' 
+				$summary .= '<td>'.trim($education->study_mode ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($education->pasing_year).' 
+				$summary .= '<td>'.trim($education->pasing_year ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($education->semester).' 
+				$summary .= '<td>'.trim($education->semester ?? '').' 
 				</td>';
 				
-				$summary .= '<td>'.trim($education->marks_percentage).'% 
+				$summary .= '<td>'.trim($education->marks_percentage ?? '').'% 
 				</td>';
-				$summary .= '<td>'.trim($education->board_university_name).', <br> '.trim($education->school_college_name).', <br>'.trim($education->school_college_address).'
+				$summary .= '<td>'.trim($education->board_university_name ?? '').', <br> '.trim($education->school_college_name ?? '').', <br>'.trim($education->school_college_address ?? '').'
 				</td>';
 				$summary .= '</tr>';
 				$i++;
@@ -510,13 +510,13 @@ class ScholarshipsController extends AppController
 			foreach($scholarship->scholarship_recommendations as $recommendations){
 				$summary .= '<tr>';	
 				$summary .= '<td>'.$i.'</td>';			
-				$summary .= '<td>'.trim($recommendations->name).' 
+				$summary .= '<td>'.trim($recommendations->name ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($recommendations->mobile_number).' 
+				$summary .= '<td>'.trim($recommendations->mobile_number ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($recommendations->email).' 
+				$summary .= '<td>'.trim($recommendations->email ?? '').' 
 				</td>';
-				$summary .= '<td>'.trim($recommendations->address).' 
+				$summary .= '<td>'.trim($recommendations->address ?? '').' 
 				</td>';
 				
 
