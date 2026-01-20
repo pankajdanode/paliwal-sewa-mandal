@@ -29,9 +29,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
               $this->Html->link(
                   '<i class="bi bi-plus"></i> Add',
                   'parichay-online-registration',
-                  ['class' => 'btn btn-lg btn-primary', 'target'=>'_blank']
+                  ['class' => 'btn btn-sm btn-primary', 'target'=>'_blank']
               )
-          ); ?>
+          ); ?> &nbsp;
+
+          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
+
         </div>
       </div>
     </div>
