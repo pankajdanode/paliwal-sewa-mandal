@@ -34,6 +34,9 @@ use App\Model\Table\ScholarshipRecommendationsTable;
 
 use App\Service\MinioService;
 
+use PhpOffice\PhpSpreadsheet\RichText\RichText;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+
 class ScholarshipsController extends AppController
 {
     use MailerAwareTrait;
@@ -225,6 +228,271 @@ class ScholarshipsController extends AppController
         $statusOptions = [1 => 'Approved', 2 => 'Under Review', 3 => 'Rejected', 4 => 'Pending'];
         $this->set(compact('scholarship', 'statusOptions', 'isApproved', 'canEdit'));	
 	}
+
+    public function export(string $format = 'csv'){    
+
+        $scholarshipsTable = $this->fetchTable('Scholarships');
+        $scholarship = $scholarshipsTable->find()
+            ->where(['Scholarships.is_deleted' => 0])
+            ->order(['Scholarships.created' => 'DESC'])
+            ->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])
+            ->enableHydration(false)
+            ->enableBufferedResults(false);
+        //print_r($scholarship); exit;
+
+        $headers = ['unique_id','student_name','parents_name','email','mobile','student_address','gender','date_of_birth','age','blood_group','gotra','upjati','marwad_gaon','income_source','annual_income','other_family_members_income','bank_account_name','bank_account_number','bank_ifsc_code','bank_branch_address','Educational Details', 'List of Required Documents', 'Recommended By Details'];
+
+        if (strtolower($format) === 'xlsx') {
+            if (!class_exists('PhpOffice\\PhpSpreadsheet\\Spreadsheet')) {
+                $this->Message('XLSX export requires phpoffice/phpspreadsheet. Falling back to CSV.', 1);
+                $format = 'csv';
+            }
+        }  
+        
+        // XLSX path
+        if (strtolower($format) === 'xlsx') {
+            $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+            $sheet = $spreadsheet->getActiveSheet();
+            $col = 1; $row = 1;
+            $sheet->getStyle('A:Z')->getAlignment()->setWrapText(true);
+            foreach (range('A', 'Z') as $columnID) {
+                $sheet->getColumnDimension($columnID)->setAutoSize(true);
+            }
+
+            $sheet->getStyle('A1:Z1')->getFont()->setBold(true);
+            $sheet->freezePane('A2');
+
+            foreach ($headers as $h) {
+                $sheet->setCellValue(\PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $row, $h);
+                $col++;
+            }
+
+            $sheet->getColumnDimension('U')->setWidth(60);   // your education column
+            $sheet->getColumnDimension('V')->setWidth(60);   // your documents column
+            $sheet->getColumnDimension('W')->setWidth(60);   // your recomendations column  
+            $sheet->getStyle('U')->getAlignment()->setWrapText(true);    
+            $sheet->getStyle('V')->getAlignment()->setWrapText(true);
+            $sheet->getStyle('W')->getAlignment()->setWrapText(true);      
+
+            foreach ($scholarship as $c) {
+                $row++; $col = 1;
+                //print_r($c); exit;    
+                //$richText = new RichText(); 
+                //$richText = new \PhpOffice\PhpSpreadsheet\RichText\RichText();       
+                //$richText->createTextRun();    
+                $educations ='';
+                $documents ='';   
+                $recommendations ='';    
+
+                if (!empty($c['scholarship_educations'])) {
+
+                    $i = 1;
+                    $lines = [];
+
+                    foreach ($c['scholarship_educations'] as $se) {
+
+                        $lines[] =
+                            $i . ") " .
+                            ($se['education_level'] ?? '').', '.
+                            ($se['course_name'] ?? '').', '.
+                            ($se['study_mode'] ?? '').', '.
+                            ($se['pasing_year'] ?? '').', '.
+                            ($se['semester'] ?? '').', '.
+                            ($se['marks_percentage'] ?? '').'%, '.
+                            ($se['board_university_name'] ?? '').', '.
+                            ($se['school_college_name'] ?? '').', '.
+                            ($se['school_college_address'] ?? '');
+
+                        $i++;
+                    }
+
+                    $educations = implode("\n", $lines);   // ✅ pure multiline text
+                }
+
+
+                if(isset($c['scholarship_documents']) && !empty($c['scholarship_documents'])){
+                    $j=1;
+                    $linesd = [];
+                    foreach($c['scholarship_documents'] as $sd){
+                        $linesd[] =
+                            $j . ") " .
+                            ($sd['public_url'] ?? '');                            ;
+
+                        $j++;
+
+                    }
+                    $documents = implode("\n", $linesd);
+
+                }
+
+                
+
+                if(isset($c['scholarship_recommendations']) && !empty($c['scholarship_recommendations'])){
+                    $k=1;
+                    $liner = [];
+                    foreach($c['scholarship_recommendations'] as $sr){
+
+                        $recommendations .='';
+                        $liner[] =
+                            $k . ") " .
+                            ($sr['name'] ?? '').', '.
+                            ($sr['mobile_number'] ?? '').', '.
+                            ($sr['email'] ?? '').', '.
+                            ($sr['address'] ?? '');
+
+                        $k++;
+                    }
+                    $recommendations = implode("\n", $liner);
+
+                } 
+
+                foreach ([
+                    (string)($c['unique_id'] ?? ''),
+                    (string)($c['student_name'] ?? ''),
+                    (string)($c['parents_name'] ?? ''),
+                    (string)($c['email'] ?? ''),
+                    (string)($c['mobile'] ?? ''),
+                    (string)($c['student_address'] ?? ''),
+                    (string)($c['gender'] ?? ''),
+                    (string)($c['date_of_birth'] ?? ''),
+                    (string)($c['age'] ?? ''),
+                    (string)($c['blood_group'] ?? ''),
+                    (string)($c['gotra'] ?? ''),
+                    (string)($c['upjati'] ?? ''),
+                    (string)($c['marwad_gaon'] ?? ''),
+                    (string)($c['income_source'] ?? ''),
+                    (string)($c['annual_income'] ?? ''),
+                    (string)($c['other_family_members_income'] ?? ''),
+                    (string)($c['bank_account_name'] ?? ''),
+                    (string)($c['bank_account_number'] ?? ''),
+                    (string)($c['bank_ifsc_code'] ?? ''),
+                    (string)($c['bank_branch_address'] ?? ''),                    
+                    $educations,
+                    $documents,
+                    $recommendations,                    
+                    
+                ] as $val) {
+                    //$sheet->setCellValue(\PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $row, (string)$val);
+                    $cell = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($col) . $row;
+
+                    $sheet->setCellValue($cell, $val);
+                    $sheet->getRowDimension($row)->setRowHeight(-1);    
+                    $siteURL = Configure::read('SITEURL');
+                    
+                    if ($col == 1 && !empty($c['unique_id'])) {
+
+                        $downloadurl = $siteURL.'scholarships/download/'.$c['unique_id'];
+
+                        $sheet->getCell($cell)
+                            ->getHyperlink()
+                            ->setUrl($downloadurl);
+
+                        // Optional blue link style
+                        $sheet->getStyle($cell)->applyFromArray([
+                            'font' => [
+                                'color' => ['rgb' => '0000FF'],
+                                'underline' => true,
+                            ],
+                        ]);
+                    }
+
+                    $col++;
+                }
+            }
+
+            $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+            ob_start();
+            $writer->save('php://output');
+            $xlsxData = ob_get_clean();
+            $filename = 'scholarships_' . date('Ymd_His') . '.xlsx';
+            return $this->response
+                ->withType('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                ->withDownload($filename)
+                ->withStringBody($xlsxData);
+        }
+
+        /*
+        if ($format === 'csv') {
+            $out = fopen('php://temp', 'r+');
+            fputcsv($out, $headers, ',', '"', '\\');
+            foreach ($scholarship as $c) {
+                //print_r($c); exit;                
+                $educations ='';
+                $documents ='';   
+                $recommendations ='';             
+
+                if(isset($c['scholarship_educations']) && !empty($c['scholarship_educations'])){
+                    $i=1;
+                    foreach($c['scholarship_educations'] as $se){
+                        $educations .= $i;
+                        $educations .= $se['education_level'].', '.$se['course_name'].', '.', '.$se['study_mode'].', '.', '.$se['pasing_year'].', '.', '.$se['semester'].', '.', '.$se['marks_percentage'].'% board_university_name, '.', '.$se['school_college_name'].', '.', '.$se['school_college_address'].'\n ';
+
+                        $i++;
+
+                    }
+
+                }
+
+                if(isset($c['scholarship_documents']) && !empty($c['scholarship_documents'])){
+                    $j=1;
+                    foreach($c['scholarship_documents'] as $sd){
+                        $documents .=$j; 
+
+                        $j++;
+
+                    }
+
+                }
+
+                if(isset($c['scholarship_recommendations']) && !empty($c['scholarship_recommendations'])){
+                    $k=1;
+                    foreach($c['scholarship_recommendations'] as $sr){
+
+                        $recommendations .='';
+
+                        $k++;
+                    }
+
+                }
+
+                fputcsv($out, [
+                    $c['unique_id'] ?? '',
+                    $c['student_name'] ?? '',
+                    $c['parents_name'] ?? '',
+                    $c['email'] ?? '',
+                    $c['mobile'] ?? '',
+                    $c['student_address'] ?? '',
+                    $c['gender'] ?? '',
+                    $c['date_of_birth'] ?? '',
+                    $c['age'] ?? '',
+                    $c['blood_group'] ?? '',
+                    $c['gotra'] ?? '',
+                    $c['upjati'] ?? '',
+                    $c['marwad_gaon'] ?? '',
+                    $c['income_source'] ?? '',
+                    $c['annual_income'] ?? '',
+                    $c['other_family_members_income'] ?? '',
+                    $c['bank_account_name'] ?? '',
+                    $c['bank_account_number'] ?? '',
+                    $c['bank_ifsc_code'] ?? '',
+                    $c['bank_branch_address'] ?? '',
+                    $educations,
+                    $documents,
+                    $recommendations,
+                    
+                ], ',', '"', '\\');
+            }
+            rewind($out);
+            $csv = stream_get_contents($out);
+            fclose($out);
+            $filename = 'scholarships_' . date('Ymd_His') . '.csv';
+            return $this->response
+                ->withType('csv')
+                ->withDownload($filename)
+                ->withStringBody($csv);
+        }
+        */
+    }
 
     
 
