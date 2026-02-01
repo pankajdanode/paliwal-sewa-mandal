@@ -123,7 +123,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <?php endforeach; ?>
             <?php else: ?>
             <tr>
-              <td colspan="6" class="text-center">No records found.</td>
+              <td colspan="7" class="text-center">No records found.</td>
             </tr>
             <?php endif; ?>
           </tbody>

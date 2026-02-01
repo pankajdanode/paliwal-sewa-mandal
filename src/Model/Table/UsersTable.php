@@ -25,6 +25,12 @@ class UsersTable extends Table
             'cascadeCallbacks' => true
         ]);
 
+        $this->hasOne('FamilyHeads', [
+            'foreignKey' => 'user_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
+
         $this->hasMany('FamilyMembers', [
             'foreignKey' => 'user_id',
             'dependent' => true,

@@ -19,11 +19,14 @@ use App\Service\MinioService;
 use PhpOffice\PhpSpreadsheet\RichText\RichText;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 
+use Cake\Log\Log;
+
 class UsersController extends AppController
 {
 	use MailerAwareTrait;
 	//Declare properties explicitly
 	protected \App\Model\Table\UserDetailsTable $UserDetails;
+	protected \App\Model\Table\FamilyHeadsTable $FamilyHeads;
 	protected \App\Model\Table\FamilyMembersTable $FamilyMembers;
 	protected \App\Model\Table\ScholarshipsTable $Scholarships;
 	protected \App\Model\Table\NewsTable $News;
@@ -33,6 +36,7 @@ class UsersController extends AppController
 		parent::initialize();
 		// Users is automatically available in UsersController
 		$this->UserDetails = $this->fetchTable('UserDetails');
+		$this->FamilyHeads = $this->fetchTable('FamilyHeads');
 		$this->FamilyMembers = $this->fetchTable('FamilyMembers');
 		//$this->viewBuilder()->setLayout('admin');       
 		$this->Scholarships = $this->fetchTable('Scholarships');
@@ -98,6 +102,91 @@ class UsersController extends AppController
 		]);
 
 		$this->set(compact('users', 'search'));
+
+	}
+
+	public function families()
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Families - Parichay Patra List");
+		$this->set('menu', 'families');
+		$this->set('submenu', '');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
+		//print_r($user); exit;
+
+		$search = $this->request->getQuery('search');
+
+		$query = $this->FamilyHeads->find()
+			->where(['FamilyHeads.is_deleted' => 0]) // join user_details
+			//->contain(['UserDetails']) // join user_details
+			->order(['FamilyHeads.id' => 'DESC']);
+
+		if (!empty($search)) {
+			$query->where([
+				'OR' => [
+					'FamilyHeads.full_name LIKE' => '%' . $search . '%',
+					'FamilyHeads.email LIKE' => '%' . $search . '%',
+					//'FamilyHeads.full_name LIKE' => '%' . $search . '%',
+					//'FamilyHeads.gotra LIKE' => '%' . $search . '%',
+					//'FamilyHeads.upjati LIKE' => '%' . $search . '%',
+
+				]
+			]);
+		}
+
+		$familyheads = $this->paginate($query, [
+			'limit' => 50,
+			'sortableFields' => ['FamilyHeads.id', 'FamilyHeads.unique_id', 'FamilyHeads.email', 'FamilyHeads.mobile', 'FamilyHeads.full_name',  'FamilyHeads.created']
+		]);
+
+		$this->set(compact('familyheads', 'search'));
+
+	}
+
+	
+
+	public function addFamilyHead()
+	{
+		$this->request->allowMethod(['post']);
+		$this->autoRender = false;
+
+		//Log::debug($this->request->getData()); //exit; // 🔍 log POST
+		//print_r($this->request->getData()); exit;
+
+		$data = $this->request->getData();
+    	//$data['user_id'] = 0;
+		$data['is_deleted'] = 0;
+
+		$familyHead = $this->FamilyHeads->newEmptyEntity();
+		$familyHead = $this->FamilyHeads->patchEntity($familyHead, $data);
+
+		if ($this->FamilyHeads->save($familyHead)) {
+			return $this->response->withType('application/json')
+				->withStringBody(json_encode(['status'=>1,'message'=>'Family head has been saved successfully.']));
+		}
+
+		//Log::error($familyHead->getErrors()); // 🔥 log errors
+
+		return $this->response->withStatus(422)->withType('application/json')
+			->withStringBody(json_encode([
+				'status'=>0,
+				'message'=>'Validation failed',
+				'errors'=>$familyHead->getErrors()
+			]));
+	}
+
+
+
+
+	public function view_family_members($id = null)
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Falimy Head View");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		$user = $this->Users->get($id);
 
 	}
 

@@ -45,11 +45,7 @@ if (isset($userData['type']) && $userData['type'] !='') {
   <!-- Main CSS File -->  
   <?php echo $this->Html->css('/invent/assets/css/main.css'); ?>
 
-  <?php
-    // Load jQuery
-    echo $this->Html->script('https://code.jquery.com/jquery-3.6.0.min.js');
-  ?>
- 
+  
     
 </head>
 
@@ -80,24 +76,17 @@ if (isset($userData['type']) && $userData['type'] !='') {
 
   <!-- Vendor JS Files -->
   <?php 
-  echo $this->Html->script('/invent/assets/vendor/bootstrap/js/bootstrap.bundle.min.js');
-  echo $this->Html->script('/invent/assets/vendor/php-email-form/validate.js');
+  echo $this->Html->script('/invent/assets/vendor/bootstrap/js/bootstrap.bundle.min.js');  
   echo $this->Html->script('/invent/assets/vendor/aos/aos.js');
   echo $this->Html->script('/invent/assets/vendor/glightbox/js/glightbox.min.js');
   echo $this->Html->script('/invent/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js');
   echo $this->Html->script('/invent/assets/vendor/isotope-layout/isotope.pkgd.min.js');
   echo $this->Html->script('/invent/assets/vendor/swiper/swiper-bundle.min.js');
-
   ?>
  
 
-  <!-- Main JS File -->
-   <?php echo $this->Html->script('/invent/assets/js/main.js'); ?>
-
-<!-- SweetAlert2 START -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
+<!-- Main JS File -->
+<?php echo $this->Html->script('/invent/assets/js/main.js'); ?>
 
 <?php echo $this->Html->script('/js/common.js'); ?>
 
