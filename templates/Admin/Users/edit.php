@@ -645,7 +645,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <?php 
-                echo $this->Form->control('dob', ['type' => 'date', 'class' => 'form-control', 'value' => $fm->dob?->format('Y-m-d')]);
+                echo $this->Form->control('dob', ['type' => 'date', 'class' => 'form-control', 'escape' => false,'label'=>false, 'value' => $fm->dob?->format('Y-m-d')]);
                 //echo $this->Form->input('dob',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"जन्म तिथि * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"dateofbirth", 'value' => $fm->dob]);?>
                 <div class="invalid-feedback">जन्म तिथि.</div>
               </div>
