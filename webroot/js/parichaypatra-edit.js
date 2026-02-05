@@ -1,14 +1,14 @@
 
 
-  flatpickr("#dateofbirth", {
+  /* flatpickr("#dateofbirth", {
     dateFormat: "d-m-Y", // Example format: 2025-05-20
     maxDate: "today"
-  }); 
+  }); */
 
-  flatpickr("#user_dateofbirth", {
+  /* flatpickr("#user_dateofbirth", {
     dateFormat: "d-m-Y", // Example format: 2025-05-20
     maxDate: "today"
-  });
+  }); */
   
   (() => {
     'use strict';
