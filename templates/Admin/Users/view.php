@@ -6,40 +6,53 @@ $userData = $session->read('User'); //print_r($userData); exit;
 ?>
 
 <!-- Page Title -->
-
 <div class="page-title">
-
-   <!--<nav class="breadcrumbs">
+  <nav class="breadcrumbs">
     <div class="container">
-      <ol>
-        <li><?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-        <li class="current">Members</li>
-      </ol>
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <ol class="mb-0">
+            <li>
+              <?= htmlspecialchars_decode(
+                  $this->Html->link(
+                      '<i class="tm-icon zmdi zmdi-home"></i> Home',
+                      '/',
+                      ['title'=>'Home']
+                  )
+              ); ?>
+            </li>
+            <li class="current"><b>Parichay Patra - सदस्य विवरण</b></li>
+          </ol>
+        </div>
+        <div class="col-md-4 text-end">
+          &nbsp;
+
+          <?php //echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Back To List', ['action' => 'members'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
+
+          <?= $this->Html->link('<i class="bi bi-arrow-left"></i> वापस', ['action' => 'members'], ['class' => 'btn btn-sm btn-secondary', 'escape' => false]) ?> &nbsp;
+          <?= $this->Html->link('<i class="bi bi-pencil"></i> संपादित करें', ['action' => 'edit', $user->id], ['class' => 'btn btn-sm btn-warning', 'escape' => false]) ?> &nbsp;
+          <?= $this->Html->link('<i class="bi bi-trash"></i> हटाएँ', 'javascript:void(0);', ['class' => 'btn  btn-sm btn-danger', 'escape' => false, 'onclick' => 'confirmdelete(' . (int)$user->id . ');']) ?>
+          <?php //echo $this->Form->create(null, ['url' => ['action' => 'delete', $user->id], 'id' => 'delete-form-' . (int)$user->id, 'style' => 'display:none']) . $this->Form->end() ?>
+
+        </div>
+      </div>
     </div>
-  </nav> -->
+  </nav>
 </div>
+
 
 <!-- End Page Title -->
 
 
-<section class="section light-background">
+<section class="section">
 
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <h2>सदस्य विवरण</h2>
-       
-  </div>
-  <!-- End Section Title -->       
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100"> 
+   <div class="container" data-aos="fade-up" data-aos-delay="100"> 
     <div class="row d-flex justify-content-center">
       <div class="col-lg-10">
         <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?>
         <div class="d-flex justify-content-end mb-3 gap-2">
-          <?= $this->Html->link('<i class="bi bi-arrow-left"></i> वापस', ['action' => 'members'], ['class' => 'btn btn-secondary', 'escape' => false]) ?>
-          <?= $this->Html->link('<i class="bi bi-pencil"></i> संपादित करें', ['action' => 'edit', $user->id], ['class' => 'btn btn-warning', 'escape' => false]) ?>
-          <?= $this->Html->link('<i class="bi bi-trash"></i> हटाएँ', 'javascript:void(0);', ['class' => 'btn btn-danger', 'escape' => false, 'onclick' => 'confirmdelete(' . (int)$user->id . ');']) ?>
-          <?= $this->Form->create(null, ['url' => ['action' => 'delete', $user->id], 'id' => 'delete-form-' . (int)$user->id, 'style' => 'display:none']) . $this->Form->end() ?>
+          
+          
         </div>
         <div class="card shadow-sm">
           <div class="card-body">

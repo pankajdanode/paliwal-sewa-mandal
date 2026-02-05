@@ -102,7 +102,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <?php if ($users->count()): ?>
             <?php foreach ($users as $user): 
               $userID = $user->id;
-              $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $userID], ['class' => 'btn btn-sm btn-info']));
+              $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $user->unique_id], ['class' => 'btn btn-sm btn-info']));
               $edit ='';
               //$edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $userID], ['class' => 'btn btn-sm btn-warning'])); 
               $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$userID.');']));
@@ -110,8 +110,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
             ?>
             <tr>
               <td><?= h($user->id) ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($user->unique_id, ['action' => 'view', $userID], ['class' => 'btn btn-sm btn-primary'])); ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($user->user_detail->full_name, ['action' => 'view', $userID], ['class' => ''])); ?> </td>
+              <td><?php echo htmlspecialchars_decode($this->Html->link($user->unique_id, ['action' => 'view', $user->unique_id], ['class' => 'btn btn-sm btn-primary'])); ?></td>
+              <td><?php echo htmlspecialchars_decode($this->Html->link($user->user_detail->full_name, ['action' => 'view', $user->unique_id], ['class' => ''])); ?> </td>
               <td><?= h($user->username) ?></td>
               <td><?= h($user->user_detail->mobile ?? '') ?></td>
                               
