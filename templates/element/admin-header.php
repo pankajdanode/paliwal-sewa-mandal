@@ -40,7 +40,12 @@ if($this->getRequest()->getParam('submenu')){
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Dashboard','/admin/users/dashboard',['title'=>'Dashboard','class'=>($menu == 'dashboard' ? 'active' : '')])); ?>
                 </li>
-                
+                <li class="active">
+                    <?php 
+                    echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')]));
+                    //echo htmlspecialchars_decode($this->Html->link('Families','/admin/users/families',['title'=>'Families','class'=>($menu == 'families' ? 'active' : '')])); ?>
+                </li>
+
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')])); ?>
                 </li>

@@ -1,0 +1,60 @@
+<?php 
+declare(strict_types=1);
+namespace App\Model\Table;
+
+use Cake\ORM\Table;
+
+use Cake\Event\EventInterface;
+use Cake\Datasource\EntityInterface;
+use Cake\Validation\Validator;
+
+class FamilyHeadsTable extends Table
+{
+    public function initialize(array $config): void
+    {
+        parent::initialize($config);
+
+        $this->setTable('family_heads');
+        $this->setPrimaryKey('id');
+
+        $this->addBehavior('Timestamp');
+
+        /*$this->belongsTo('Users', [
+            'foreignKey' => 'user_id'
+        ]);*/
+
+        $this->hasMany('FamilyMembers', [
+            'foreignKey' => 'family_head_id',
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
+        
+    }
+
+    public function beforeSave(EventInterface $event, EntityInterface $entity, \ArrayObject $options): void{
+        if ($entity->isNew() && empty($entity->unique_id)) {
+            $entity->unique_id = $this->generateMemberId();
+        }
+    }
+
+    private function generateMemberId(): string{
+        // Example: MEM20250615XYZ123
+        $prefix = 'PSM';
+        $datePart = date('dmY');
+        $random = substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890'), 0, 6);
+
+        // Final ID like MEM20250615XZ3B8Q
+        return $prefix . $datePart . $random;
+    }
+
+    public function validationDefault(Validator $validator): Validator
+    {
+        return $validator
+            ->notEmptyString('full_name')
+            ->notEmptyString('email')
+            ->notEmptyString('mobile');
+    }
+}
+
+
+?>
