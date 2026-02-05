@@ -1,275 +1,595 @@
-<?php
+<?php 
 use Cake\Core\Configure;
 
 $session = $this->getRequest()->getSession();
-$userData = $session->read('User'); //print_r($userData); exit;
-// Options used in create page as well
-$gender = Configure::read('gender');
-$statesHindi = Configure::read('states');
-$gotraHindi = Configure::read('gotras');
-$upjatisHindi = Configure::read('upjatis');
-$bloodGroups = Configure::read('blood_groups');
-$reletionHindi = Configure::read('reletions');
-$marital_statuses = Configure::read('marital_statuses');
+
+$gender = Configure::read('gender'); //print_r($gender); exit;
+$statesHindi = Configure::read('states'); //print_r($statesHindi); exit;
+$gotraHindi = Configure::read('gotras'); //print_r($gotraHindi); exit; upjatis
+$upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
+$reletionHindi = Configure::read('reletions'); //print_r($reletionHindi); exit;
+$marital_statuses = Configure::read('marital_statuses'); 
+//print_r($marital_statuses); exit; 
+$marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
+$bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
+
 ?>
 
 <!-- Page Title -->
-
-<div class="page-title">
-
-   <!--<nav class="breadcrumbs">
-    <div class="container">
-      <ol>
-        <li><?php //echo htmlspecialchars_decode($this->Html->link('<i class="tm-icon zmdi zmdi-home"></i> Home','/',['title'=>'Home','class'=>''])); ?></li>
-        <li class="current">Members</li>
-      </ol>
-    </div>
-  </nav> -->
-</div>
-
-<!-- End Page Title -->
-
-
-<section class="section light-background">
-
-  <!-- Section Title -->
-  <div class="container section-title" data-aos="fade-up">
-    <h2>सदस्य संपादन</h2>
-       
-  </div>
-  <!-- End Section Title -->       
-
-  <div class="container" data-aos="fade-up" data-aos-delay="100"> 
-    <div class="row d-flex justify-content-center">
-      <div class="col-lg-8">
-        <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?>
-        <?= $this->Form->create($user, ['class' => 'card p-3 shadow-sm']) ?>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <?= $this->Form->control('username', ['label' => 'ई-मेल', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-6">
-              <?= $this->Form->control('user_detail.mobile', ['label' => 'मोबाईल नंबर', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-8">
-              <?= $this->Form->control('user_detail.full_name', ['label' => 'परिवार प्रमुख का नाम', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.gender', ['type' => 'select', 'options' => $gender, 'empty' => ' -- आप कौन हैं -- ', 'label' => 'आप कौन हैं', 'class' => 'form-select']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.dob', ['label' => 'जन्म तिथि', 'type' => 'date', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.age', ['label' => 'आयु', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'रक्त समूह चुनें', 'label' => 'रक्त समूह', 'class' => 'form-select']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => ' -- गोत्र चुनें -- ', 'label' => 'गोत्र', 'class' => 'form-select', 'id' => 'gotra']) ?>
-            </div>
-            <div class="col-md-4">
-              <?php
-                $currentGotra = $user->user_detail->gotra ?? null;
-                $upjatiOptions = $currentGotra && isset($upjatisHindi[$currentGotra]) ? $upjatisHindi[$currentGotra] : [];
-              ?>
-              <?= $this->Form->control('user_detail.upjati', ['type' => 'select', 'options' => $upjatiOptions, 'empty' => ' -- उपजाती चुनें -- ', 'label' => 'उपजाती', 'class' => 'form-select', 'id' => 'upjati']) ?>
-            </div>
-            <div class="col-md-4">
-              <?= $this->Form->control('user_detail.marwad_gaon', ['label' => 'राजस्थान  का  मूल गाव', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-3">
-              <?= $this->Form->control('user_detail.state', ['type' => 'select', 'options' => $statesHindi, 'empty' => ' -- राज्य चुनें -- ', 'label' => 'राज्य', 'class' => 'form-select']) ?>
-            </div>
-            <div class="col-md-3">
-              <?= $this->Form->control('user_detail.district', ['label' => 'जिला', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-3">
-              <?= $this->Form->control('user_detail.sub_district', ['label' => 'तहसील / तालुका / प्रखंड', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-3">
-              <?= $this->Form->control('user_detail.pincode', ['label' => 'पिन कोड (डाक-कोड)', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-12">
-              <?= $this->Form->control('user_detail.address', ['label' => 'पूर्ण डाक पता', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-6">
-              <?= $this->Form->control('user_detail.education', ['label' => 'शिक्षा', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-6">
-              <?= $this->Form->control('user_detail.employment', ['label' => 'रोज़गार / व्यवसाय विवरण', 'class' => 'form-control']) ?>
-            </div>
-            <div class="col-md-12">
-              <?= $this->Form->control('user_detail.aboutme', ['label' => 'व्यक्तित्व के बारे में', 'type' => 'textarea', 'rows' => 3, 'class' => 'form-control']) ?>
-            </div>
-          </div>
-          <div class="mt-3 d-flex justify-content-end gap-2">
-            <?= $this->Html->link('रद्द करें', ['action' => 'members'], ['class' => 'btn btn-secondary']) ?>
-            <?= $this->Form->button('<i class="bi bi-check2"></i> सहेजें', ['escapeTitle' => false, 'class' => 'btn btn-primary']) ?>
-          </div>
-        <?= $this->Form->end() ?>
-
-          <div class="card mt-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-              <strong>परिवार के सदस्य</strong>
-              <a href="javascript:void(0);" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addFMModal">+ परिवार के सदस्य जोड़ें</a>
-            </div>
-            <div class="card-body">
-              <div class="table-responsive">
-                <table class="table table-bordered table-striped align-middle">
-                  <thead>
-                    <tr>
-                      <th>परिवार प्रमुख से संबंध</th>
-                      <th>नाम एवं अन्य जानकारी</th>
-                      <th>वैवाहिक स्थिति</th>
-                      <th>वैवाहिक विवरण</th>
-                      <th>क्रियाएँ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  <?php if (!empty($user->family_members)): ?>
-                  <?php foreach ($user->family_members as $fm): ?>
-                    <tr>
-                      <td><?= h($fm->reletion_with_family_head ?? '') ?></td>
-                      <td>
-                        <div><strong>नाम:</strong> <?= h($fm->full_name ?? '') ?></div>
-                        <div><?= h($fm->gender ?? '') ?>, <strong>आयु:</strong> <?= h($fm->age ?? '') ?>, <strong>रक्त समूह:</strong> <?= h($fm->blood_group ?? '') ?></div>
-                        <div><strong>जन्म तिथि:</strong> <?= $fm->dob?->format('d-M-Y') ?></div>
-                        <div><strong>उच्च शिक्षा:</strong> <?= h($fm->education ?? '') ?></div>
-                        <div><strong>रोज़गार/व्यवसाय:</strong> <?= h($fm->employment ?? '') ?></div>
-                        <div><strong>वर्तमान पता:</strong> <?= h($fm->present_address ?? '') ?></div>
-                        <div><strong>व्यक्तित्व के बारे में:</strong> <?= nl2br(h($fm->aboutme ?? '')) ?></div>
-                      </td>
-                      <td><?= h($fm->marital_status ?? '') ?></td>
-                      <td>
-                        <?php if (($fm->marital_status ?? '') === 'विवाहित'): ?>
-                          <div><strong>नाम:</strong> <?= h($fm->marital_full_name ?? '') ?></div>
-                          <div><strong>पता:</strong> <?= nl2br(h($fm->marital_full_address ?? '')) ?></div>
-                          <div><strong>गोत्र:</strong> <?= h($fm->marital_gotra ?? '') ?>, <strong>उपजाती:</strong> <?= h($fm->marital_upjati ?? '') ?></div>
-                          <div><strong>नगर/शहर:</strong> <?= h($fm->marital_city ?? '') ?>, <strong>राज्य:</strong> <?= h($fm->marital_state ?? '') ?></div>
-                          <div><strong>मोबाईल नंबर:</strong> <?= h($fm->marital_mobile ?? '') ?></div>
-                        <?php elseif (($fm->marital_status ?? '') === 'अन्य(विधवा/विधुर)'): ?>
-                          <div><strong>स्वर्गवासी पती/पत्नी:</strong> <?= h($fm->late_husband_wife ?? '') ?></div>
-                        <?php endif; ?>
-                      </td>
-                      <td class="text-nowrap">
-                        <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-warning', 'data-bs-toggle' => 'modal', 'data-bs-target' => '#editFMModal-' . (int)$fm->id])) ?>
-                        <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick' => 'confirmDeleteFamilyMember(' . (int)$fm->id . ');'])) ?>
-                        <?= $this->Form->create(null, ['url' => ['action' => 'deleteFamilyMember', $user->id, $fm->id], 'id' => 'delete-fm-form-' . (int)$fm->id, 'style' => 'display:none']) . $this->Form->end() ?>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                  <?php else: ?>
-                    <tr>
-                      <td colspan="5" class="text-center">कोई परिवार सदस्य नहीं मिले।</td>
-                    </tr>
-                  <?php endif; ?>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-      </div>
-    </div>
-  </div>
+    <div class="page-title">
       
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-arrow-left"></i> वापस',['action' => 'members'],['title'=>'वापस','class'=>''])); ?></li>
+            <li class="current">Parichay Patra - सदस्य संपादन</li>
+          </ol>
+        </div>
+      </nav>
+    </div><!-- End Page Title -->
 
-</section>
+    <!-- Contact Section -->
+<section id="contact" class="contact section">
 
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>परिचय पत्र - सदस्य संपादन</h2>
+        
+      </div><!-- End Section Title -->
 
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-
-
-
-<!-- SweetAlert2 START -->
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
-
-<!-- Add Family Member Modal -->
-<div class="modal fade" id="addFMModal" tabindex="-1" aria-labelledby="addFMLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <?= $this->Form->create(null, ['url' => ['action' => 'addFamilyMember', $user->id], 'class' => 'modal-content']) ?>
-      <div class="modal-header">
-        <h5 class="modal-title" id="addFMLabel">परिवार सदस्य जोड़ें</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <div class="row g-3">
-          <div class="col-md-6">
-            <?= $this->Form->control('reletion_with_family_head', ['type' => 'select', 'options' => $reletionHindi, 'empty' => ' -- परिवार प्रमुख से संबंध चुनें -- ', 'label' => 'परिवार प्रमुख से संबंध', 'class' => 'form-select']) ?>
-          </div>
-          <div class="col-md-6">
-            <?= $this->Form->control('full_name', ['label' => 'पूरा नाम', 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('gender', ['type' => 'select', 'options' => $gender, 'empty' => ' -- आप कौन हैं -- ', 'label' => 'आप कौन हैं', 'class' => 'form-select']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('age', ['label' => 'आयु', 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('dob', ['label' => 'जन्म तिथि', 'type' => 'date', 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('blood_group', ['type' => 'select', 'options' => $bloodGroups, 'empty' => 'रक्त समूह चुनें', 'label' => 'रक्त समूह', 'class' => 'form-select']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('education', ['label' => 'उच्च शिक्षा', 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-4">
-            <?= $this->Form->control('employment', ['label' => 'रोज़गार / व्यवसाय विवरण', 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-12">
-            <?= $this->Form->control('present_address', ['label' => 'वर्तमान पता', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-12">
-            <?= $this->Form->control('aboutme', ['label' => 'व्यक्तित्व के बारे में', 'type' => 'textarea', 'rows' => 2, 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-6">
-            <?= $this->Form->control('marital_status', ['type' => 'select', 'options' => $marital_statuses, 'empty' => ' -- वैवाहिक स्थिति चुनें -- ', 'label' => 'वैवाहिक स्थिति', 'class' => 'form-select', 'id' => 'addfm_marital_status']) ?>
-          </div>
-          <div class="col-md-12" id="addfm_lateDiv" style="display:none;">
-            <?= $this->Form->control('late_husband_wife', ['label' => 'स्वर्गवासी पती/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
-          </div>
-          <div class="col-md-12" id="addfm_ifMarried" style="display:none;">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <?= $this->Form->control('marital_full_name', ['label' => 'पति/पत्नी का नाम', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
-              </div>
-              <div class="col-md-6">
-                <?= $this->Form->control('marital_full_address', ['label' => 'ससुराल/मायका पूर्ण डाक पता', 'type' => 'textarea', 'rows' => 1, 'class' => 'form-control']) ?>
-              </div>
-              <div class="col-md-6">
-                <?= $this->Form->control('marital_gotra', ['type' => 'select', 'options' => $gotraHindi, 'empty' => ' -- गोत्र चुनें -- ', 'label' => 'पति/पत्नी का गोत्र', 'class' => 'form-select', 'id' => 'addfm_marital_gotra']) ?>
-              </div>
-              <div class="col-md-6">
-                <?= $this->Form->control('marital_upjati', ['type' => 'select', 'options' => [], 'empty' => ' -- उपजाती चुनें -- ', 'label' => 'पति/पत्नी की उपजाती', 'class' => 'form-select', 'id' => 'addfm_marital_upjati']) ?>
-              </div>
-              <div class="col-md-4">
-                <?= $this->Form->control('marital_city', ['label' => 'नगर/शहर', 'class' => 'form-control']) ?>
-              </div>
-              <div class="col-md-4">
-                <?= $this->Form->control('marital_state', ['type' => 'select', 'options' => $statesHindi, 'empty' => ' -- राज्य चुनें -- ', 'label' => 'राज्य', 'class' => 'form-select']) ?>
-              </div>
-              <div class="col-md-4">
-                <?= $this->Form->control('marital_mobile', ['label' => 'मोबाईल नंबर', 'class' => 'form-control']) ?>
-              </div>
-            </div>
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-6">
+             <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
           </div>
         </div>
+
+        <div class="row">
+          <div class="col-lg-12">
+            
+            <div class="form-wrapper" data-aos="fade-up" data-aos-delay="400">
+
+             
+ 	
+ 	            <?php echo $this->Form->create($user,['id'=>'registerform','class'=>'needs-validation', 'name'=>'registerform', 'novalidate'=>'novalidate']);?>
+
+              
+                <div class="row">
+
+                  <div class="col-md-4 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      
+                      <?php echo $this->Form->input('user_detail.full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार प्रमुख का नाम*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">
+                        परिवार प्रमुख का नाम.
+                      </div>
+
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 form-group">   
+
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      
+                      <?php echo $this->Form->input('username',['type'=>"email",'templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control', 'placeholder'=>"ई-मेल*",'escape' => false,'label'=>false,'required'=>true]);?>
+                      <div class="invalid-feedback">
+                        ई-मेल.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-phone"></i></span>
+                      
+                      <?php echo $this->Form->input('user_detail.mobile',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"मोबाईल नंबर*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">
+                        मोबाईल नंबर.
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row mt-3">
+
+                  
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-list"></i></span>                      
+
+                      <?php echo $this->Form->input('user_detail.gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>' -- आप कौन हैं -- ','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"आप कौन हैं",'required'=>true));  ?>
+                      <div class="invalid-feedback">
+                        आप कौन हैं.
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="col-md-3 form-group">            
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php 
+                      $dob = $user->user_detail->dob; echo $dob;
+                      echo $this->Form->input('user_detail.dob',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"जन्म तिथि * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"user_dateofbirth"]);?>
+                      <div class="invalid-feedback">जन्म तिथि.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3 form-group">
+                      <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <?php echo $this->Form->input('user_detail.age',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"आयु*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"age" ]);?>
+                        <div class="invalid-feedback">आयु.</div>
+                      </div>   
+                    
+                  </div>
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>                  
+
+                      <?php echo $this->Form->input('user_detail.blood_group', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$bloodGroups,'empty'=>'रक्त समूह','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Blood Group",'required'=>true, 'id'=>"blood_group"));  ?>
+                      <div class="invalid-feedback"> रक्त समूह. </div>
+
+                    </div>    
+                  
+                  </div>
+
+
+                </div>
+                  
+                
+
+                <div class="row mt-3">
+                 
+                  <div class="col-md-4 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-list"></i></span>
+                      
+                      <?php 
+                      echo $this->Form->input('user_detail.gotra', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gotraHindi,'empty'=>' -- गोत्र चुनें* -- ','id'=>'Gotra','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"गोत्र",'required'=>true));
+                      ?>
+                      <div class="invalid-feedback">गोत्र.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-list"></i></span>   
+                      
+                      <?php 
+                      $upjati = $user->user_detail->gotra;
+                      echo $this->Form->input('user_detail.upjati', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$upjatisHindi[$upjati],'empty'=>' -- उपजाती चुनें* -- ','id'=>'upjati','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"उपजाती",'required'=>true));
+                      ?>
+                      <div class="invalid-feedback">उपजाती</div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="col-md-4 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-list"></i></span>     
+                      <?php echo $this->Form->input('user_detail.marwad_gaon',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"राजस्थान  का  मूल गाव*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">राजस्थान  का  मूल गाव </div>
+
+                    </div>
+
+                  </div>
+
+                  
+
+                </div>
+
+                <div class="row mt-3">
+                  <h5>पूर्ण डाक पता </h5>
+                </div>
+                
+                <div class="row">
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
+
+                      <?php echo $this->Form->input('user_detail.state', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$statesHindi,'empty'=>' -- राज्य चुनें* -- ','id'=>'State','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"राज्य",'required'=>true));  ?>                     
+                      <div class="invalid-feedback">राज्य</div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                      
+                      <?php echo $this->Form->input('user_detail.district',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"जिला*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">जिला</div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
+
+                      <?php echo $this->Form->input('user_detail.sub_district',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"तहसील / तालुका / प्रखंड",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">तहसील / तालुका / प्रखंड</div>
+
+                    </div>
+
+                  </div>
+
+                 
+
+                  <div class="col-md-3 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
+
+                      <?php echo $this->Form->input('user_detail.pincode',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पिन कोड (डाक-कोड)*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">पिन कोड (डाक-कोड) </div>
+
+                    </div>
+
+                  </div>
+                  
+
+
+                </div>
+
+                <div class="row mt-3">
+                  
+
+                  <div class="col-md-6 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-envelope"></i></span>                      
+
+                      <?php echo $this->Form->input('user_detail.address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पूर्ण डाक पता*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100]);?>
+                      <div class="invalid-feedback">पूर्ण डाक पता</div>
+
+                    </div>
+
+                  </div>
+
+
+                </div>
+
+                <div class="row mt-3">
+          
+                  <div class="col-md-6 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php echo $this->Form->input('user_detail.education',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"शिक्षा*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"education"]);?>
+                      <div class="invalid-feedback">शिक्षा.</div>
+
+                    </div>
+                  </div>
+                
+              
+                  <div class="col-md-6 form-group">
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-person"></i></span>
+                      <?php echo $this->Form->input('user_detail.employment',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"रोज़गार / व्यवसाय विवरण * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"employment" ]);?>
+                      <div class="invalid-feedback">रोज़गार / व्यवसाय विवरण.</div>
+
+                    </div>
+                  </div>
+                
+                </div>
+
+                <div class="row mt-3">
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
+                    <?php echo $this->Form->input('user_detail.aboutme',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"व्यक्तित्व के बारे में ?",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Himself / Herself ?", 'id'=>"aboutme", 'style'=>"min-height: 80px !important;"]);?>
+                  
+                  </div>          
+                </div>
+
+                <div class="row mt-3">
+                  
+                  
+                  <div class="text-center">
+                    
+                    <?php //echo htmlspecialchars_decode($this->Html->link('Clear All','javascript:void(0);',['title'=>'Clear All Parichay','class'=>'btn btn-lg btn-primary btn-info btn-float', 'onclick'=>"confirmClearAll();"])); ?> &nbsp; &nbsp;
+                    <?php echo $this->Form->button(__('Save'),['class'=>'btn btn-login btn-danger btn-float']); ?>
+                  </div>
+
+                </div>
+
+                <!-- </form> -->
+                <?php echo $this->Form->end(); ?>
+
+                <div class="row mt-3"> 
+                       
+                  <div class="d-flex">
+                      <div class="ms-auto">
+                        <a href="javascript:void(0);" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#addFamilyMemberModal">+ परिवार के सदस्य जोड़ें</a>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+
+                  <div class="col-md-12">
+                    <h5>परिवार के सदस्य </h5>
+                    
+                    <div class="table-responsive">
+                      <table class="table table-bordered" id="memberTable">
+                        <thead class="table-light">
+                          <tr>
+                            <th width="10%">परिवार प्रमुख से संबंध</th>
+                            <th width="30%">नाम एवं अन्य जानकारी</th>
+                            <th width="10%">वैवाहिक स्थिति</th>
+                            <th width="40%">वैवाहिक विवरण</th>
+                            <th width="10%">क्रियाएँ</th>
+                          </tr>
+                        </thead>
+                        <tbody id="memberTableBody">
+                          <!-- Rows will be added here -->
+                           <?php if (!empty($user->family_members)): ?>
+                            <?php foreach ($user->family_members as $fm): ?>
+                              <tr>
+                                <td><?= h($fm->reletion_with_family_head ?? '') ?></td>
+                                <td>
+                                  <div><strong>नाम:</strong> <?= h($fm->full_name ?? '') ?></div>
+                                  <div><?= h($fm->gender ?? '') ?>, <strong>आयु:</strong> <?= h($fm->age ?? '') ?>, <strong>रक्त समूह:</strong> <?= h($fm->blood_group ?? '') ?></div>
+                                  <div><strong>जन्म तिथि:</strong> <?= $fm->dob?->format('d-M-Y') ?></div>
+                                  <div><strong>उच्च शिक्षा:</strong> <?= h($fm->education ?? '') ?></div>
+                                  <div><strong>रोज़गार/व्यवसाय:</strong> <?= h($fm->employment ?? '') ?></div>
+                                  <div><strong>वर्तमान पता:</strong> <?= h($fm->present_address ?? '') ?></div>
+                                  <div><strong>व्यक्तित्व के बारे में:</strong> <?= nl2br(h($fm->aboutme ?? '')) ?></div>
+                                </td>
+                                <td><?= h($fm->marital_status ?? '') ?></td>
+                                <td>
+                                  <?php if (($fm->marital_status ?? '') === 'विवाहित'): ?>
+                                    <div><strong>नाम:</strong> <?= h($fm->marital_full_name ?? '') ?></div>
+                                    <div><strong>पता:</strong> <?= nl2br(h($fm->marital_full_address ?? '')) ?></div>
+                                    <div><strong>गोत्र:</strong> <?= h($fm->marital_gotra ?? '') ?>, <strong>उपजाती:</strong> <?= h($fm->marital_upjati ?? '') ?></div>
+                                    <div><strong>नगर/शहर:</strong> <?= h($fm->marital_city ?? '') ?>, <strong>राज्य:</strong> <?= h($fm->marital_state ?? '') ?></div>
+                                    <div><strong>मोबाईल नंबर:</strong> <?= h($fm->marital_mobile ?? '') ?></div>
+                                  <?php elseif (($fm->marital_status ?? '') === 'अन्य(विधवा/विधुर)'): ?>
+                                    <div><strong>स्वर्गवासी पती/पत्नी:</strong> <?= h($fm->late_husband_wife ?? '') ?></div>
+                                  <?php endif; ?>
+                                </td>
+                                <td class="text-nowrap">
+                                  <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-warning', 'data-bs-toggle' => 'modal', 'data-bs-target' => '#editFMModal-' . (int)$fm->id])) ?>
+                                  <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick' => 'confirmDeleteFamilyMember(' . (int)$fm->id . ');'])) ?>
+                                  <?= $this->Form->create(null, ['url' => ['action' => 'deleteFamilyMember', $user->id, $fm->id], 'id' => 'delete-fm-form-' . (int)$fm->id, 'style' => 'display:none']) . $this->Form->end() ?>
+                                </td>
+                              </tr>
+                            <?php endforeach; ?>
+                            <?php else: ?>
+                              <tr>
+                                <td colspan="5" class="text-center">कोई परिवार सदस्य नहीं मिले।</td>
+                              </tr>
+                            <?php endif; ?>
+                          
+                        </tbody>
+                      </table>
+                    </div>
+
+                  </div>
+                </div>
+
+
+                
+
+              
+            </div>
+          </div>
+
+        </div>
+
       </div>
+</section><!-- /Contact Section -->
+
+
+<!-- Modal with Add Family Member Form STARTS -->
+<div class="modal fade" id="addFamilyMemberModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content needs-validation" name="addfamilyform" id="addfamilyform" novalidate>
+    <?php //echo $this->Form->create(null,['url' => ['action' => 'addFamilyMember'],'type'=>'file','id'=>'addfamilyform','class'=>'modal-content needs-validation', 'name'=>'addfamilyform','novalidate'=>'novalidate']);?>
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">परिवार के सदस्य जोड़ें</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row mb-3">
+          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('full_name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"पूरा नाम*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_full_name"]);?>
+              <div class="invalid-feedback">
+                पूरा नाम.
+              </div>
+
+            </div>
+          
+        </div>
+
+        
+
+        <div class="row mb-3">  
+            
+            <div class="col-sm-6">
+
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <?php echo $this->Form->input('gender', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gender,'empty'=>'आप कौन हैं','id'=>'Gender','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"आप कौन हैं",'required'=>true, 'id'=>"fm_gender"));  ?>
+                <div class="invalid-feedback"> आप कौन हैं. </div>
+              </div> 
+            </div>  
+
+            <div class="col-sm-6">
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <?php echo $this->Form->input('age',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"आयु*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_age" ]);?>
+                <div class="invalid-feedback">आयु.</div>
+              </div>
+            </div>
+
+        </div>
+
+        <div class="row mb-3">  
+
+            <div class="col-sm-6">            
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <?php echo $this->Form->input('dob',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"जन्म तिथि * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"dateofbirth"]);?>
+                <div class="invalid-feedback">जन्म तिथि.</div>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>                  
+
+                  <?php echo $this->Form->input('blood_group', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$bloodGroups,'empty'=>'रक्त समूह','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"Blood Group",'required'=>true, 'id'=>"fm_blood_group"));  ?>
+                  <div class="invalid-feedback"> रक्त समूह. </div>
+
+                </div>    
+              
+            </div>
+
+        </div>       
+
+        <div class="row mb-3">
+          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('education',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"उच्च शिक्षा*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_education"]);?>
+              <div class="invalid-feedback">उच्च शिक्षा.</div>
+
+            </div>
+          
+        </div>
+
+        <div class="row mb-3">
+          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('employment',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"रोज़गार / व्यवसाय विवरण * ",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_employment" ]);?>
+              <div class="invalid-feedback">रोज़गार / व्यवसाय विवरण.</div>
+
+            </div>
+          
+        </div>
+
+        <div class="row mb-3">
+            <div class="input-group">
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="copyAddress" onchange="copyMainAddress();">
+                <label class="form-check-label" for="copyAddress">Same as Main Address</label>
+              </div>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('present_address',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"वर्तमान पता*",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'id'=>"fm_present_address"]);?>
+              <div class="invalid-feedback"> वर्तमान पता.</div>
+            </div>          
+        </div>
+
+        <div class="row mb-3">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
+              <?php echo $this->Form->input('aboutme',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"व्यक्तित्व के बारे में ?",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Himself / Herself ?", 'id'=>"fm_aboutme"]);?>
+             
+            </div>          
+        </div>
+
+
+        <div class="row mb-3">          
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+             
+              <?php echo $this->Form->input('reletion_with_family_head', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$reletionHindi,'empty'=>' -- परिवार प्रमुख से संबंध चुनें * -- ', 'data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"परिवार मुखिया से संबंध",'required'=>true, 'id'=>"fm_reletion_with_family_head"));  ?>     
+              <div class="invalid-feedback">परिवार प्रमुख से संबंध.</div> 
+            </div>          
+        </div>
+
+        <div class="row mb-3">
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_status', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$marital_statuses,'empty'=>' -- वैवाहिक स्थिति * -- ','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"वैवाहिक स्थिति",'required'=>true, 'id'=>"fm_marital_status", 'onchange'=>"toggleDivIfMarried();"));  ?>
+              <div class="invalid-feedback">वैवाहिक स्थिति.</div>
+            </div>
+        </div>
+
+        <div class="row mb-3" id="latePatiPatniDiv" style="display:none;">
+
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>                
+                <?php echo $this->Form->input('late_husband_wife',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"स्वर्गवासी पती/पत्नी का नाम दर्ज करें",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"स्वर्गवासी पती/पत्नी का नाम", 'id'=>"fm_late_husband_wife"]);?>
+            </div>
+
+            <hr class="mt-3" />
+        </div>
+
+        <div class="row mb-3" id="ifMarried" style="display:none;">
+
+            <h6 class="mb-3"> <b> अगर विवाहित हैं, तो वैवाहिक विवरण दर्ज करें</b></h6>
+
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>                
+                <?php echo $this->Form->input('marital_full_name',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>1, 'placeholder'=>"",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_name"]);?>
+            </div>
+
+            <div class="input-group mt-3">
+                <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
+                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"About Yourself ?", 'id'=>"fm_marital_full_address"]);?>
+              
+            </div>
+
+           <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-list"></i></span>
+                      
+              <?php echo $this->Form->input('marital_gotra', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$gotraHindi,'empty'=>' -- गोत्र चुनें* -- ','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"गोत्र",'required'=>false,'id'=>'fm_marital_gotra'));?>
+            </div> 
+            
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-list"></i></span>   
+                      
+              <?php echo $this->Form->input('marital_upjati', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>[],'empty'=>' -- उपजाती चुनें* -- ','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"उपजाती",'required'=>false,'id'=>'fm_marital_upjati')); ?>
+            </div>
+
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_city',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"नगर / शहर",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_city"]);?>
+              
+            </div>
+
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_state', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$statesHindi,'empty'=>' -- राज्य चुनें* -- ','id'=>'State','data-toggle'=>"tooltip", 'data-placement'=>"top", 'title'=>"राज्य",'required'=>false, 'id'=>"fm_marital_state"));  ?>   
+            </div>
+             
+            <div class="input-group mt-3">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <?php echo $this->Form->input('marital_mobile',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"मोबाईल नंबर",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'id'=>"fm_marital_mobile"]);?>
+              
+            </div>
+
+            <hr class="mt-3" />
+        </div>
+
+      </div>
+
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">रद्द करें</button>
-        <button type="submit" class="btn btn-primary">सहेजें</button>
+        <button type="submit" class="btn btn-primary">सबमिट करें</button>
       </div>
-    <?= $this->Form->end() ?>
+    </form>
   </div>
-  </div>
+</div>
+<!-- Modal with Add Family Member Form END -->
 
-<!-- Edit Family Member Modals -->
+<!-- Edit Family Member Modals START -->
 <?php foreach ($user->family_members as $fm): ?>
 <div class="modal fade" id="editFMModal-<?= (int)$fm->id ?>" tabindex="-1" aria-labelledby="editFMLabel-<?= (int)$fm->id ?>" aria-hidden="true">
   <div class="modal-dialog modal-lg">
@@ -353,133 +673,28 @@ $marital_statuses = Configure::read('marital_statuses');
 </div>
 <?php endforeach; ?>
 
-<script type="text/javascript">
-  // SweetAlert delete for family members
-  function confirmDeleteFamilyMember(memberID) {
-    Swal.fire({
-      title: 'क्या आप सुनिश्चित हैं?',
-      text: 'क्या आप इस परिवार के सदस्य को हटाना चाहते हैं? यह क्रिया वापस नहीं की जा सकती।',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonText: 'हाँ, हटाएँ',
-      cancelButtonText: 'रद्द करें',
-      customClass: {
-        confirmButton: 'btn btn-danger me-2',
-        cancelButton: 'btn btn-secondary'
-      },
-      buttonsStyling: false
-    }).then((result) => {
-      if (result.isConfirmed) {
-        const form = document.getElementById('delete-fm-form-' + memberID);
-        if (form) form.submit();
-      }
-    });
-  }
+<!-- Edit Family Member Modals START -->
 
-  // Toggle marital sections for Add modal
-  const addStatus = document.getElementById('addfm_marital_status');
-  const addIfMarried = document.getElementById('addfm_ifMarried');
-  const addLateDiv = document.getElementById('addfm_lateDiv');
-  function toggleAddMarital() {
-    const v = addStatus ? addStatus.value : '';
-    if (!addIfMarried || !addLateDiv) return;
-    addIfMarried.style.display = (v === 'विवाहित') ? 'block' : 'none';
-    addLateDiv.style.display = (v === 'अन्य(विधवा/विधुर)') ? 'block' : 'none';
-  }
-  if (addStatus) { addStatus.addEventListener('change', toggleAddMarital); toggleAddMarital(); }
 
-  // Dynamic upjati for Add modal marital gotra
-  const upjatisMap = <?= json_encode($upjatisHindi) ?>;
-  const addMaritalGotra = document.getElementById('addfm_marital_gotra');
-  const addMaritalUpjati = document.getElementById('addfm_marital_upjati');
-  function populateAddMaritalUpjati() {
-    if (!addMaritalGotra || !addMaritalUpjati) return;
-    const g = addMaritalGotra.value;
-    const opts = (g && upjatisMap[g]) ? upjatisMap[g] : {};
-    while (addMaritalUpjati.firstChild) addMaritalUpjati.removeChild(addMaritalUpjati.firstChild);
-    const empty = document.createElement('option'); empty.value = ''; empty.textContent = ' -- उपजाती चुनें -- '; addMaritalUpjati.appendChild(empty);
-    Object.keys(opts).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = opts[k]; addMaritalUpjati.appendChild(o); });
-  }
-  if (addMaritalGotra) { addMaritalGotra.addEventListener('change', populateAddMaritalUpjati); populateAddMaritalUpjati(); }
 
-  // Toggle marital sections and dynamic upjati for each Edit modal
-  <?php foreach ($user->family_members as $fm): $fid = (int)$fm->id; ?>
-  (function(){
-    const statusEl = document.getElementById('editfm_<?= $fid ?>_marital_status');
-    const marriedEl = document.getElementById('editfm_<?= $fid ?>_ifMarried');
-    const lateEl = document.getElementById('editfm_<?= $fid ?>_lateDiv');
-    function toggle() {
-      const v = statusEl ? statusEl.value : '';
-      if (!marriedEl || !lateEl) return;
-      marriedEl.style.display = (v === 'विवाहित') ? 'block' : 'none';
-      lateEl.style.display = (v === 'अन्य(विधवा/विधुर)') ? 'block' : 'none';
-    }
-    if (statusEl) { statusEl.addEventListener('change', toggle); toggle(); }
 
-    const gotraEl = document.getElementById('editfm_<?= $fid ?>_marital_gotra');
-    const upjatiEl = document.getElementById('editfm_<?= $fid ?>_marital_upjati');
-    function populate() {
-      if (!gotraEl || !upjatiEl) return;
-      const g = gotraEl.value; const opts = (g && upjatisMap[g]) ? upjatisMap[g] : {};
-      while (upjatiEl.firstChild) upjatiEl.removeChild(upjatiEl.firstChild);
-      const empty = document.createElement('option'); empty.value = ''; empty.textContent = ' -- उपजाती चुनें -- '; upjatiEl.appendChild(empty);
-      Object.keys(opts).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = opts[k]; upjatiEl.appendChild(o); });
-      // Set current value
-      <?php if (!empty($fm->marital_upjati)): ?>
-      upjatiEl.value = <?= json_encode($fm->marital_upjati) ?>;
-      <?php endif; ?>
-    }
-    if (gotraEl) { gotraEl.addEventListener('change', populate); populate(); }
-  })();
-  <?php endforeach; ?>
-</script>
+<!-- SweetAlert2 START -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- SweetAlert2 END -->
+
+<!-- Datepicker START -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<!-- Datepicker END -->
 
 <script type="text/javascript">
-   
-  (() => {
-    'use strict';    
-      
-  
-
-  })();
-
-
+const upjatis = <?php echo json_encode($upjatisHindi);?>;
+const marital_titles = <?php echo json_encode($marital_titles);?>;
 </script>
 
-<script type="text/javascript">
-   
-  (() => {
-    'use strict';
-    // Dynamically populate Upjati based on selected Gotra
-    const upjatis = <?= json_encode($upjatisHindi) ?>;
-    const gotraEl = document.getElementById('gotra');
-    const upjatiEl = document.getElementById('upjati');
-    function populateUpjati() {
-      if (!gotraEl || !upjatiEl) return;
-      const g = gotraEl.value;
-      const opts = (g && upjatis[g]) ? upjatis[g] : {};
-      // Clear existing
-      while (upjatiEl.firstChild) upjatiEl.removeChild(upjatiEl.firstChild);
-      const empty = document.createElement('option');
-      empty.value = '';
-      empty.textContent = 'Select Upjati';
-      upjatiEl.appendChild(empty);
-      Object.keys(opts).forEach(key => {
-        const opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = opts[key];
-        upjatiEl.appendChild(opt);
-      });
-      // Try to retain previous value if exists
-      if (upjatiEl.dataset.current) {
-        upjatiEl.value = upjatiEl.dataset.current;
-      }
-    }
-    if (upjatiEl) {
-      upjatiEl.dataset.current = upjatiEl.value;
-    }
-    if (gotraEl) {
-      gotraEl.addEventListener('change', populateUpjati);
-    }
-  })();
-</script>
+<?php echo $this->Html->script('/js/parichaypatra-edit.js'); ?>
+
+
+
+

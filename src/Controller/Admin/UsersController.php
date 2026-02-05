@@ -105,7 +105,7 @@ class UsersController extends AppController
 
 	}
 
-	public function families()
+	/* public function families()
 	{
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Families - Parichay Patra List");
@@ -144,10 +144,10 @@ class UsersController extends AppController
 		$this->set(compact('familyheads', 'search'));
 
 	}
-
+	*/
 	
 
-	public function addFamilyHead()
+	/*public function addFamilyHead()
 	{
 		$this->request->allowMethod(['post']);
 		$this->autoRender = false;
@@ -175,7 +175,7 @@ class UsersController extends AppController
 				'message'=>'Validation failed',
 				'errors'=>$familyHead->getErrors()
 			]));
-	}
+	}*/
 
 
 
@@ -192,13 +192,15 @@ class UsersController extends AppController
 
 
 
-	public function view($id = null)
+	public function view($uniqueID = null)
 	{
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Members View");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		$user = $this->Users->get($id);
+		$user = $this->Users->find()->where(['Users.unique_id' => $uniqueID])->contain(['UserDetails', 'FamilyMembers'])->first(); 
+		//$user = $this->Users->get($id);
+		$this->set(compact('user'));
 
 	}
 
@@ -209,7 +211,38 @@ class UsersController extends AppController
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
 
-		$user = $this->Users->get($id);
+		//$user = $this->Users->get($id);
+		$user = $this->Users->find()->where(['Users.id' => $id])->contain(['UserDetails', 'FamilyMembers'])->first(); 
+
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$flag=true;
+			$msg='';
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {				
+				//$user = $this->Users->patchEntity($user, $data);
+				if (!empty($data['user_detail']['dob'])) {
+					$dob = \DateTime::createFromFormat('d-m-Y', $data['user_detail']['dob']);
+					if($dob){
+						$data['user_detail']['dob'] = $dob->format('Y-m-d');
+					}
+				}
+				$user = $this->Users->patchEntity($user, $data, [
+					'associated' => ['UserDetails']
+				]);
+				if ($this->Users->save($user)) {					
+					$msg = 'Parichay Patra has been saved successfully.';
+					$this->Message($msg);
+					return $this->redirect(['action' => 'members']);
+				}
+				$msg = 'Email could not been saved successfully. Please try again.';
+				$this->Message($msg,0);								
+			}	
+			$msg = 'Parichay Patra could not been saved successfully. Please try again.';
+			$this->Message($msg,1);	
+		}
+
+		$this->set(compact('user'));
 	}
 
 	/* public function delete($id = null){        
