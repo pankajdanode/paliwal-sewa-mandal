@@ -3,6 +3,8 @@ use Cake\Core\Configure;
 
 $session = $this->getRequest()->getSession();
 $userData = $session->read('User'); //print_r($userData); exit;
+
+$add = $this->Html->link('<i class="bi bi-plus"></i> Add New', 'javascript:void(0)',['class' => 'btn btn-sm btn-primary ajax-modal', 'data-url' => $this->Url->build(['action' => 'add']), 'data-title' => 'Add Member', 'escape' => false]);
 ?>
 
 <!-- Page Title -->
@@ -25,15 +27,17 @@ $userData = $session->read('User'); //print_r($userData); exit;
           </ol>
         </div>
         <div class="col-md-4 text-end">
-          <?= htmlspecialchars_decode(
+          <?php 
+          echo $add;
+          /*echo htmlspecialchars_decode(
               $this->Html->link(
                   '<i class="bi bi-plus"></i> Add',
                   'parichay-online-registration',
                   ['class' => 'btn btn-sm btn-primary', 'target'=>'_blank']
               )
-          ); ?> &nbsp;
+          );*/ ?> &nbsp;
 
-          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
+          <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])); ?>
 
         </div>
       </div>
@@ -101,17 +105,21 @@ $userData = $session->read('User'); //print_r($userData); exit;
           <tbody>
             <?php if ($users->count()): ?>
             <?php foreach ($users as $user): 
-              $userID = $user->id;
-              $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $user->unique_id], ['class' => 'btn btn-sm btn-info']));
-              $edit ='';
-              //$edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $userID], ['class' => 'btn btn-sm btn-warning'])); 
+              $userID = $user->id;              
+              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-sm btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $userID]), 'data-title' => 'View - '.$user->user_detail->full_name, 'escape' => false]);
+              
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>','javascript:void(0)', ['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $userID]), 'data-title' => 'Edit Family Head', 'escape' => false]);
               $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$userID.');']));
              
             ?>
             <tr>
               <td><?= h($user->id) ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($user->unique_id, ['action' => 'view', $user->unique_id], ['class' => 'btn btn-sm btn-primary'])); ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($user->user_detail->full_name, ['action' => 'view', $user->unique_id], ['class' => ''])); ?> </td>
+              <td><?php 
+              echo $this->Html->link($user->unique_id, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $userID]), 'data-title' => 'View - '.$user->user_detail->full_name, 'escape' => false]);
+              //echo htmlspecialchars_decode($this->Html->link($user->unique_id, ['action' => 'view', $user->unique_id], ['class' => 'btn btn-sm btn-primary'])); ?></td>
+              <td><?php 
+              echo $this->Html->link($user->user_detail->full_name, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $userID]), 'data-title' => 'View - '.$user->user_detail->full_name, 'escape' => false]);
+              //echo htmlspecialchars_decode($this->Html->link($user->user_detail->full_name, ['action' => 'view', $user->unique_id], ['class' => ''])); ?> </td>
               <td><?= h($user->username) ?></td>
               <td><?= h($user->user_detail->mobile ?? '') ?></td>
                               
@@ -149,7 +157,25 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
 
+<!-- Ajax Edit Modal START -->
+<div class="modal fade" id="ajaxModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="ajaxModalTitle"></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="ajaxModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
+
+<!-- Ajax Edit Modal START -->
 
 
 <!-- SweetAlert2 START -->
@@ -160,12 +186,34 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 <script type="text/javascript">
    
-  (() => {
-    'use strict';    
-      
-  
+document.addEventListener('click', async function (e) {
+    const btn = e.target.closest('.ajax-modal');
+    if (!btn) return;
 
-  })();
+    const url = btn.dataset.url;
+    //const url = btn.getAttribute('href');
+    const title = btn.dataset.title || '';
+    const modalEl = document.getElementById('ajaxModal');
+    const modalTitleEl = document.getElementById('ajaxModalTitle');
+    const modalBody = document.getElementById('ajaxModalBody');
+
+    //Set title dynamically
+    modalTitleEl.textContent = title;
+
+    modalBody.innerHTML = `<div class="text-center py-5">
+        <div class="spinner-border"></div>
+    </div>`;
+
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+
+    const res = await fetch(url, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+
+    modalBody.innerHTML = await res.text();
+});
+
 
 function confirmdelete(userID) {
   Swal.fire({
