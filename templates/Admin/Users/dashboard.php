@@ -37,12 +37,12 @@ $userData = $session->read('User'); //print_r($userData); exit;
           <!-- Basic Plan -->
           <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
             <div class="pricing-card">
-              <h3>Total Members</h3>
+              <h3>Parichay Patras</h3>
               <div class="price">                
-                <span class="amount"><?php echo $countMembers;?></span>
+                <span class="amount"><?php echo $countFamilyHeads;?></span>
               </div>
               <?php echo htmlspecialchars_decode($this->Html->link(' Manage
-                <i class="bi bi-arrow-right"></i>','/admin/users/members',['title'=>'Dashboard','class'=>'btn btn-primary'])); ?>
+                <i class="bi bi-arrow-right"></i>','/admin/family-heads/',['title'=>'Parichay Patras','class'=>'btn btn-primary'])); ?>
 
             </div>
           </div>

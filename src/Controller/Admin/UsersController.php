@@ -61,8 +61,9 @@ class UsersController extends AppController
 		$countMembers = $this->Users->find()->where(['Users.type' => 2])->count();
 		$countScholarships = $this->Scholarships->find()->where(['Scholarships.is_deleted' => 0])->count();
 		$countNews = $this->News->find()->where(['News.deleted_at IS' => null])->count();
+		$countFamilyHeads = $this->FamilyHeads->find()->where(['FamilyHeads.is_deleted' => 0])->count();
 		//print_r($user); exit;
-		$this->set(compact('countMembers','countScholarships', 'countNews'));
+		$this->set(compact('countMembers','countScholarships', 'countNews','countFamilyHeads'));
 	}
 
 	public function members()
@@ -189,11 +190,6 @@ class UsersController extends AppController
 		$user = $this->Users->get($id);
 
 	}
-
-
-
-	
-
 	
 
 	public function add(){
@@ -213,7 +209,7 @@ class UsersController extends AppController
 					return $this->response->withType('application/json')
 						->withStringBody(json_encode([
 							'status' => 'success',
-							'message' => 'User added successfully'
+							'message' => 'Family Head added successfully.'
 						]));
 				}
 			}

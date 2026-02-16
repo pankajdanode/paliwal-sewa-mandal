@@ -85,10 +85,20 @@ if (isset($userData['type']) && $userData['type'] !='') {
   ?>
  
 
+ <!-- SweetAlert2 START -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- SweetAlert2 END -->
+<!-- Axios -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!-- JustValidate -->
+<script src="https://cdn.jsdelivr.net/npm/just-validate@latest/dist/just-validate.production.min.js"></script>
 <!-- Main JS File -->
-<?php echo $this->Html->script('/invent/assets/js/main.js'); ?>
-
-<?php echo $this->Html->script('/js/common.js'); ?>
+<?php 
+echo $this->Html->script('/invent/assets/js/main.js'); 
+echo $this->Html->script('/js/common.js'); 
+echo $this->Html->script('/js/ajax-form-manager.js'); 
+?>
 
   
 
