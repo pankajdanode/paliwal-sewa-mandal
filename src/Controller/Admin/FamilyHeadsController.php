@@ -131,71 +131,256 @@ class FamilyHeadsController extends AppController
 		$this->set(compact('familyhead'));
 	}
 
-	public function edit($userID=null){		
+	public function edit($id=null){		
 		$session = $this->request->getSession();
-		$this->set("pageTitle", "Members Edit");
+		$this->set("pageTitle", "Family Head Edit");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
 
-		//$user = $this->Users->get($id);
-		$user = $this->Users->find()->where(['Users.id' => $userID])->contain(['UserDetails', 'FamilyMembers'])->first();
+		//$familyhead = $this->FamilyHeads->newEmptyEntity();
+		$familyhead = $this->FamilyHeads->find()->where(['FamilyHeads.id' => $id])->contain(['FamilyMembers'])->first();
 
 		if ($this->request->is(['patch', 'post', 'put'])) {
-			$user = $this->Users->patchEntity($user, $this->request->getData());
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data['dob'])) {
+					$dob = \DateTime::createFromFormat('d-m-Y', $data['dob']);
+					if($dob){
+						$data['dob'] = $dob->format('Y-m-d');
+					}
+			}
+			//print_r($data); exit;
+			$flag=true;
+			$msg='';
 
-			if ($this->Users->save($user)) {
+			$familyhead = $this->FamilyHeads->patchEntity($familyhead, $data);
+			//$familyhead->created_by_id = $userID;
+			//$familyhead->is_deleted = 0;
+
+			if ($this->FamilyHeads->save($familyhead)) {
 				if ($this->request->is('ajax')) {
 					return $this->response->withType('application/json')
 						->withStringBody(json_encode([
 							'status' => 'success',
-							'message' => 'User added successfully'
+							'message' => 'Family Head updated successfully.'
 						]));
 				}
 			}
+
+			$this->response = $this->response->withStatus(422);
 		}
 
 		// IMPORTANT for modal
 		$this->viewBuilder()->setLayout('ajax');
-		$this->set(compact('user'));
+		$this->set(compact('familyhead'));
 	}
 
 	
 
-	public function view($userID=null){	
+	public function view($headID=null){	
 		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Family Head Details");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$user = $this->Users->get($id);
+		//$familyHead = $this->FamilyHeads->find()->where(['FamilyHeads.id' => $headID])->contain(['FamilyMembers'])->first();	
+		$familyHead = $this->FamilyHeads
+		->find()
+		->where(['FamilyHeads.id' => $headID])
+		->contain([
+			'FamilyMembers' => function ($q) {
+				return $q->where(['FamilyMembers.is_deleted' => 0]);
+			}
+		])
+		->first();
+		// IMPORTANT for modal		
+		$this->set(compact('familyHead'));
+	}
+
+	public function delete($id){
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+
+		$this->autoRender = false; // VERY IMPORTANT
+
+		try {
+
+			$familyhead = $this->FamilyHeads->get($id);
+
+			$familyhead->is_deleted = 1;
+
+			if ($this->FamilyHeads->save($familyhead)) {
+
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Family deleted successfully'
+					]));
+			}
+
+			throw new \Exception('Unable to delete record');
+
+		} catch (\Exception $e) {
+
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+
+	/* Family Member Funcations START */ 
+	public function addFamilyMember($familyHeadID=null){
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Members Edit");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		//$user = $this->Users->get($id);
-		$user = $this->Users->find()->where(['Users.id' => $userID])->contain(['UserDetails', 'FamilyMembers'])->first();	
-		// IMPORTANT for modal		
-		$this->set(compact('user'));
-	}
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
 
+		$familyhead = $this->FamilyHeads->find()->where(['FamilyHeads.id' => $familyHeadID])->first();
 
-	public function delete($id = null){
-		
-		$user = $this->Users->get($id);
-		if ($this->Users->delete($user)) {
-			
-			$this->Message('User has been deleted successfully.');
-		} else {
-			
-			$this->Message('User could not been deleted successfully.',0);
+		$familymember = $this->FamilyMembers->newEmptyEntity();
+
+		if($this->request->is('post')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data['dob'])) {
+					$dob = \DateTime::createFromFormat('d-m-Y', $data['dob']);
+					if($dob){
+						$data['dob'] = $dob->format('Y-m-d');
+					}
+			}
+			//print_r($data); exit;
+			$flag=true;
+			$msg='';
+
+			$familymember = $this->FamilyMembers->patchEntity($familymember, $data);
+			$familymember->family_head_id = $familyHeadID;
+			//$familymember->created_by_id = $userID;
+			//$familymember->is_deleted = 0;
+
+			if ($this->FamilyMembers->save($familymember)) {
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Member added successfully.'
+						]));
+				}
+			}
+
+			$this->response = $this->response->withStatus(422);
 		}
-		return $this->redirect(['action' => 'members']);
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familymember','familyhead'));
 	}
+
+	public function editFamilyMember($id=null){		
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Family Head Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+
+		//$familyhead = $this->FamilyHeads->newEmptyEntity();
+		$familymember = $this->FamilyMembers->find()->where(['FamilyMembers.id' => $id])->first();
+
+		$familyhead = $this->FamilyHeads->find()->where(['FamilyHeads.id' => $familymember->family_head_id])->first();
+
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data['dob'])) {
+					$dob = \DateTime::createFromFormat('d-m-Y', $data['dob']);
+					if($dob){
+						$data['dob'] = $dob->format('Y-m-d');
+					}
+			}
+			//print_r($data); exit;
+			$flag=true;
+			$msg='';
+
+			$familymember = $this->FamilyHeads->patchEntity($familymember, $data);
+			//$familymember->created_by_id = $userID;
+			//$familymember->is_deleted = 0;
+
+			if ($this->FamilyMembers->save($familymember)) {
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Member updated successfully.'
+						]));
+				}
+			}
+
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familymember','familyhead'));
+	}
+
+	
+
+	public function viewFamilyMember($headID=null){
+		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Family Head Details");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$user = $this->Users->get($id);
+		$FamilyMembers = $this->FamilyMembers->find()->where(['FamilyMembers.id' => $headID])->first();	
+		// IMPORTANT for modal		
+		$this->set(compact('FamilyMembers'));
+	}
+
+	public function deleteFamilyMember($id){
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		try {
+			$familyMember = $this->FamilyMembers->get($id);
+			$familyMember->is_deleted = 1;
+			if ($this->FamilyMembers->save($familyMember)) {
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Family deleted successfully'
+					]));
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	/* Family Member Funcations END */ 
+	
 
 	public function export(string $format = 'csv'){
 	
-        $users = $this->Users->find()
-            ->where(['Users.type' => 2])
-            ->order(['Users.created' => 'DESC'])
-            ->contain(['UserDetails', 'FamilyMembers'])
+        $familyhead = $this->FamilyHeads->find()
+            ->where(['FamilyHeads.is_deleted' => 0])
+            ->order(['FamilyHeads.created' => 'DESC'])
+            ->contain(['FamilyMembers'])
             ->enableHydration(false)
             ->enableBufferedResults(false);
-        //print_r($users); exit;
+        //print_r($familyhead); exit;
 
         $headers = ['unique_id','email','full_name','mobile','gender','dob','age','blood_group','gotra','upjati','marwad_gaon','state','district','sub_district','pincode','address','education','employment','aboutme','Family Members'];
 
@@ -231,7 +416,7 @@ class FamilyHeadsController extends AppController
             //$sheet->getStyle('V')->getAlignment()->setWrapText(true);
             //$sheet->getStyle('W')->getAlignment()->setWrapText(true);      
 
-            foreach ($users as $c) {
+            foreach ($familyhead as $c) {
                 $row++; $col = 1;
                 //print_r($c); exit;                  
                 $familymembers ='';                 
@@ -270,24 +455,24 @@ class FamilyHeadsController extends AppController
 				
                 foreach ([
                     (string)($c['unique_id'] ?? ''),
-                    (string)($c['username'] ?? ''),
-                    (string)($c['user_detail']['full_name'] ?? ''),
-                    (string)($c['user_detail']['mobile'] ?? ''),
-                    (string)($c['user_detail']['gender'] ?? ''),
-                    (string)($c['user_detail']['dob'] ?? ''),
-                    (string)($c['user_detail']['age'] ?? ''),
-                    (string)($c['user_detail']['blood_group'] ?? ''),
-                    (string)($c['user_detail']['gotra'] ?? ''),
-                    (string)($c['user_detail']['upjati'] ?? ''),
-                    (string)($c['user_detail']['marwad_gaon'] ?? ''),
-                    (string)($c['user_detail']['state'] ?? ''),
-                    (string)($c['user_detail']['district'] ?? ''),
-                    (string)($c['user_detail']['sub_district'] ?? ''),
-                    (string)($c['user_detail']['pincode'] ?? ''),
-                    (string)($c['user_detail']['address'] ?? ''),
-                    (string)($c['user_detail']['education'] ?? ''),
-                    (string)($c['user_detail']['employment'] ?? ''),
-                    (string)($c['user_detail']['aboutme'] ?? ''),                  
+                    (string)($c['email'] ?? ''),
+                    (string)($c['full_name'] ?? ''),
+                    (string)($c['mobile'] ?? ''),
+                    (string)($c['gender'] ?? ''),
+                    (string)($c['dob'] ?? ''),
+                    (string)($c['age'] ?? ''),
+                    (string)($c['blood_group'] ?? ''),
+                    (string)($c['gotra'] ?? ''),
+                    (string)($c['upjati'] ?? ''),
+                    (string)($c['marwad_gaon'] ?? ''),
+                    (string)($c['state'] ?? ''),
+                    (string)($c['district'] ?? ''),
+                    (string)($c['sub_district'] ?? ''),
+                    (string)($c['pincode'] ?? ''),
+                    (string)($c['address'] ?? ''),
+                    (string)($c['education'] ?? ''),
+                    (string)($c['employment'] ?? ''),
+                    (string)($c['aboutme'] ?? ''),                  
                     $familymembers,                 
                     
                 ] as $val) {

@@ -13,7 +13,7 @@ window.FormValidators['family-head'] = function (validator) {
         .addField('#mobile', [
             { rule: 'required', errorMessage: 'मोबाईल नंबर आवश्यक है' }
         ])
-        .addField('#Gender', [
+        .addField('#gender', [
             { rule: 'required', errorMessage: 'आप कौन हैं आवश्यक है' }
         ])
         .addField('#dateofbirth', [
@@ -25,13 +25,13 @@ window.FormValidators['family-head'] = function (validator) {
         .addField('#blood_group', [
             { rule: 'required', errorMessage: 'समूह आवश्यक है' }
         ])
-        .addField('#Gotra', [
+        .addField('#gotra', [
             { rule: 'required', errorMessage: 'गोत्र आवश्यक है' }
         ])
-        /*.addField('#upjati', [
+        .addField('#upjati', [
             { rule: 'required', errorMessage: 'उपजाती आवश्यक है' }
-        ])*/
-        .addField('#State', [
+        ])
+        .addField('#state', [
             { rule: 'required', errorMessage: 'राज्य चुनें' }
         ])
         .addField('#district', [

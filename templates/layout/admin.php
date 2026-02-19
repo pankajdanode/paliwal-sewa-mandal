@@ -97,7 +97,12 @@ if (isset($userData['type']) && $userData['type'] !='') {
 <?php 
 echo $this->Html->script('/invent/assets/js/main.js'); 
 echo $this->Html->script('/js/common.js'); 
+
+/* Ajax Loaded Model forms and behaviours START */
 echo $this->Html->script('/js/ajax-form-manager.js'); 
+echo $this->Html->script('/js/modal-behaviors.js'); 
+/* Ajax Loaded Model forms and behaviours END */
+
 ?>
 
   

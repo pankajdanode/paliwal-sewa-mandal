@@ -103,9 +103,14 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
             <?php foreach ($familyheads as $familyhead): 
               $familyheadID = $familyhead->id;              
               $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-sm btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $familyheadID]), 'data-title' => 'View - '.$familyhead->full_name, 'escape' => false]);
+
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $familyheadID]), 'data-title' => 'Edit Family Head', 'data-form' => 'familyHead','escape' => false]);
               
-              $edit = $this->Html->link('<i class="bi bi-pencil"></i>','javascript:void(0)', ['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $familyheadID]), 'data-title' => 'Edit Family Head', 'escape' => false]);
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$familyheadID.');']));
+              $addfamilymember = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addFamilyMember', $familyheadID]), 'data-title' => 'Add Family Member - '.$familyhead->full_name, 'data-form' => 'familyMember','escape' => false]); 
+             
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $familyheadID]), 'data-title'=>"Delete Family Head", 'data-text'=>"This record will be permanently deleted"]));
+               
+              
              
             ?>
             <tr>
@@ -127,7 +132,7 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
                               
               <td><?= $familyhead->created->format('d-M-Y H:i') ?></td>
               <td>
-                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> 
+                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$addfamilymember.'&nbsp;'.$delete;?> 
               </td>
             </tr>
             <?php endforeach; ?>
@@ -159,261 +164,7 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
 
 
 
-<!-- Ajax Edit Modal START -->
-<!-- <div class="modal fade" id="ajaxModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="ajaxModalTitle"></h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body" id="ajaxModalBody">
-                <div class="text-center py-5">
-                    <div class="spinner-border"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div> -->
+<?php echo $this->Html->script('/js/validations/add-edit-family-head.js'); ?>
+<?php echo $this->Html->script('/js/validations/add-edit-family-member.js'); ?>
 
-
-<!-- Ajax Edit Modal ENDS -->
-
-<?php echo $this->Html->script('/js/validations/add-family-head.js'); ?>
-
-<script type="text/javascript">
-
- /* 
-window.FormValidations = {
-
-  familyHead: function (validator) {
-    validator
-      .addField('#full_name', [
-          { rule: 'required', errorMessage: 'परिवार प्रमुख का नाम आवश्यक है' }
-      ])
-      .addField('#email', [
-          { rule: 'required', errorMessage: 'ई-मेल आवश्यक है' },
-          { rule: 'email', errorMessage: 'मान्य ई-मेल दर्ज करें' }
-      ])
-      .addField('#mobile', [{ rule: 'required' }])
-      .onSuccess(() => {});
-  },
-
- userEdit: function (validator) {
-    validator
-      .addField('#name', [{ rule: 'required' }])
-      .addField('#role', [{ rule: 'required' }]);
-  }
-
-}; */
-  
-/*
-document.addEventListener('click', async function (e) {
-    const btn = e.target.closest('.ajax-modal');
-    if (!btn) return;
-
-    const modalEl = document.getElementById('ajaxModal');
-    const modalBody = document.getElementById('ajaxModalBody');
-    const modalTitle = document.getElementById('ajaxModalTitle');
-
-    modalTitle.textContent = btn.dataset.title || 'Form';
-
-    modalBody.innerHTML = `
-        <div class="text-center py-5">
-            <div class="spinner-border"></div>
-        </div>
-    `;
-
-    const modal = new bootstrap.Modal(modalEl);
-    modal.show();
-
-    const res = await fetch(btn.dataset.url, {
-        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-    });
-
-    modalBody.innerHTML = await res.text();
-
-    // 🔥 re-bind dropdown logic
-    initGotraUpjati();
-
-    // VERY IMPORTANT
-    initFamilyHeadForm();   // <-- re-init JS AFTER HTML loads
-});
-
-function initGotraUpjati() {
-
-    const gotraSelect = document.getElementById('Gotra');
-    const upjatiSelect = document.getElementById('upjati');
-    const dataEl = document.getElementById('upjati-data');
-
-    if (!gotraSelect || !upjatiSelect || !dataEl) return;
-
-    const upjatis = JSON.parse(dataEl.dataset.upjatis);
-
-    gotraSelect.addEventListener('change', function () {
-        const gotraId = this.value;
-
-        // Clear options
-        upjatiSelect.innerHTML =
-            '<option value=""> -- उपजाती चुनें* -- </option>';
-
-        if (upjatis[gotraId]) {
-            Object.keys(upjatis[gotraId]).forEach(key => {
-                const option = document.createElement('option');
-                option.value = key;
-                option.textContent = upjatis[gotraId][key];
-                upjatiSelect.appendChild(option);
-            });
-        }
-    });
-}
-
-function initFamilyHeadForm() {
-
-    const form = document.getElementById('addFamilyHeadForm');
-    if (!form) return;
-
-    //Destroy previous validation if exists
-    if (window.familyHeadValidation) {
-        window.familyHeadValidation.destroy();
-    }
-
-    // Init validation
-    window.familyHeadValidation = new JustValidate('#addFamilyHeadForm', {
-        errorFieldCssClass: 'is-invalid',
-        successFieldCssClass: 'is-valid',
-        errorLabelCssClass: 'text-danger',
-    });
-
-    window.familyHeadValidation
-        .addField('#full_name', [
-            { rule: 'required', errorMessage: 'परिवार प्रमुख का नाम आवश्यक है' }
-        ])
-        .addField('#email', [
-            { rule: 'required', errorMessage: 'ई-मेल आवश्यक है' },
-            { rule: 'email', errorMessage: 'मान्य ई-मेल दर्ज करें' }
-        ])
-        .addField('#mobile', [
-            { rule: 'required', errorMessage: 'मोबाईल नंबर आवश्यक है' }
-        ])
-        .addField('#Gender', [
-            { rule: 'required', errorMessage: 'आप कौन हैं आवश्यक है' }
-        ])
-        .addField('#dateofbirth', [
-            { rule: 'required', errorMessage: 'जन्म तिथि आवश्यक है' }
-        ])
-        .addField('#age', [
-            { rule: 'required', errorMessage: 'आयु आवश्यक है' }
-        ])
-        .addField('#blood_group', [
-            { rule: 'required', errorMessage: 'समूह आवश्यक है' }
-        ])
-        .addField('#Gotra', [
-            { rule: 'required', errorMessage: 'गोत्र आवश्यक है' }
-        ])
-        .addField('#upjati', [
-            { rule: 'required', errorMessage: 'उपजाती आवश्यक है' }
-        ])
-        .addField('#State', [
-            { rule: 'required', errorMessage: 'राज्य चुनें' }
-        ])
-        .addField('#district', [
-            { rule: 'required', errorMessage: 'जिला आवश्यक है' }
-        ])
-        .addField('#sub_district', [
-            { rule: 'required', errorMessage: 'तहसील / तालुका / प्रखंड आवश्यक है' }
-        ])
-        .addField('#pincode', [
-            { rule: 'required', errorMessage: 'पिन कोड (डाक-कोड) आवश्यक है' }
-        ])
-        .addField('#address', [
-            { rule: 'required', errorMessage: 'पूर्ण डाक पता आवश्यक है' }
-        ])
-        .addField('#education', [
-            { rule: 'required', errorMessage: 'शिक्षा आवश्यक है' }
-        ])
-        .addField('#employment', [
-            { rule: 'required', errorMessage: 'रोज़गार / व्यवसाय विवरण आवश्यक है' }
-        ])
-        .addField('#aboutme', [
-            { rule: 'required', errorMessage: 'व्यक्तित्व के बारे में आवश्यक है' }
-        ])
-        .onSuccess(() => {
-            console.log('FORM VALIDATED, SUBMITTING...');
-            submitAddForm(document.getElementById('addFamilyHeadForm'));
-        });
-}
-
-async function submitAddForm(form) {
-    const modalBody = document.getElementById('ajaxModalBody');
-
-    const formData = new FormData(form);
-
-    const res = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    });
-
-    if (res.headers.get('content-type')?.includes('application/json')) {
-        const data = await res.json();
-
-        // ✅ SUCCESS HANDLING
-        if (data.status === 'success') {
-
-            // 🔔 SweetAlert success
-            Swal.fire({
-                icon: 'success',
-                title: 'Success',
-                text: data.message,
-                timer: 1500,
-                showConfirmButton: false
-            }).then(() => {
-                // ✅ Close modal
-                const modalEl = document.getElementById('ajaxModal');
-                bootstrap.Modal.getInstance(modalEl).hide();
-
-                // ✅ Refresh page
-                location.reload();
-            });
-        }
-    } else {
-        // Validation errors (HTML)
-        modalBody.innerHTML = await res.text();
-
-        // 🔁 Re-bind JS after error
-        initGotraUpjati();
-        initFamilyHeadForm();
-    }
-}
-
-
-
-function confirmdelete(userID) {
-  Swal.fire({
-    title: 'Are you sure?',
-    text: 'Delete this member? This action cannot be undone.',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Yes, delete',
-    cancelButtonText: 'Cancel',
-    customClass: {
-      confirmButton: 'btn btn-danger me-2',
-      cancelButton: 'btn btn-secondary'
-    },
-    buttonsStyling: false
-  }).then((result) => {
-    if (result.isConfirmed) {
-      window.location.href = `/admin/users/delete/`+userID;
-      //const form = document.getElementById('delete-form-' + userID);
-      //if (form) form.submit();
-    }
-  });
-}
-
-*/
-
-</script>
 
