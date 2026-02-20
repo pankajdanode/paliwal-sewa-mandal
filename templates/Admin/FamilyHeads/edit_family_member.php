@@ -6,7 +6,7 @@ $session = $this->getRequest()->getSession();
 $gender = Configure::read('gender'); //print_r($gender); exit;
 $statesHindi = Configure::read('states'); //print_r($statesHindi); exit;
 $gotraHindi = Configure::read('gotras'); //print_r($gotraHindi); exit; upjatis
-$upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
+$upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); //exit;
 $reletionHindi = Configure::read('reletions'); //print_r($reletionHindi); exit;
 $marital_statuses = Configure::read('marital_statuses'); 
 //print_r($marital_statuses); exit; 
@@ -14,6 +14,16 @@ $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
 $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
 $dob = !empty($familymember->dob) ? date('Y-m-d', strtotime($familymember->dob)) : null;
+
+$gotra = $familymember->marital_gotra;
+$upjati = $familymember->marital_upjati;
+$upjatiSelected = [];
+
+// check only gotra exists
+if (!empty($gotra) && array_key_exists($gotra, $upjatisHindi)) {
+    // get all upjatis of that gotra (for dropdown)
+    $upjatiSelected = $upjatisHindi[$gotra];
+}
 
 ?>
 <!-- Modal with Add Family Member Form STARTS -->
@@ -170,7 +180,7 @@ $dob = !empty($familymember->dob) ? date('Y-m-d', strtotime($familymember->dob))
 
             <div class="input-group mt-3">
                 <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
-                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top",'title'=>"About Yourself ?", 'id'=>"marital_full_address"]);?>
+                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top",'title'=>"ससुराल/मायका पूर्ण डाक पता", 'id'=>"marital_full_address"]);?>
               
             </div>
 
@@ -201,7 +211,7 @@ $dob = !empty($familymember->dob) ? date('Y-m-d', strtotime($familymember->dob))
               
               <span class="input-group-text"><i class="bi bi-list"></i></span>   
                       
-              <?php echo $this->Form->input('marital_upjati', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$upjatisHindi[$familymember->marital_gotra],'empty'=>' -- उपजाती चुनें* -- ', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"उपजाती",'required'=>false,'id'=>'fm_upjati')); ?>
+              <?php echo $this->Form->input('marital_upjati', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$upjatiSelected,'empty'=>' -- उपजाती चुनें* -- ', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"उपजाती",'required'=>false,'id'=>'fm_upjati')); ?>
             </div>
 
             <div class="input-group mt-3">

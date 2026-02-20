@@ -163,7 +163,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
             <div class="input-group mt-3">
                 <span class="input-group-text"><i class="bi bi-chat-dots"></i></span>              
-                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top",'title'=>"About Yourself ?", 'id'=>"marital_full_address"]);?>
+                <?php echo $this->Form->input('marital_full_address',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"ससुराल/मायका पूर्ण डाक पता.",'escape' => false,'label'=>false,'required'=>false, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top",'title'=>"ससुराल/मायका पूर्ण डाक पता", 'id'=>"marital_full_address"]);?>
               
             </div>
 

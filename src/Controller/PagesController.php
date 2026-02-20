@@ -23,6 +23,7 @@ use Cake\Http\Response;
 use Cake\View\Exception\MissingTemplateException;
 use Cake\Event\EventInterface;
 use Cake\ORM\TableRegistry;
+use Cake\Mailer\MailerAwareTrait;
 
 /**
  * Static content controller
@@ -33,12 +34,17 @@ use Cake\ORM\TableRegistry;
  */
 class PagesController extends AppController
 {
-	public function initialize(): void
-	{
+	use MailerAwareTrait;
+	//Declare properties explicitly
+	//protected \App\Model\Table\UsersTable $Users;
+
+	public function initialize(): void{
 		parent::initialize();
+		//$this->Users = $this->fetchTable('Users');
+		
 	}
-	public function beforeFilter(EventInterface $event): void
-	{
+
+	public function beforeFilter(EventInterface $event): void {
 		parent::beforeFilter($event);
 		$this->Authentication->addUnauthenticatedActions(['launch', 'index', 'aboutus', 'aboutmaharaja', 'gotras', 'aarti', 'disinguishedpaliwaal', 'headoffice', 'advisorycommittee', 'allpresidents', 'varshikahwal', 'sanvidhan', 'blockmembers', 'ourcoordinators', 'aboutparichaysammelan', 'parichaysammelangallery', 'photos', 'videos', 'medianews', 'newsgallery', 'medianews_new', 'portfolio', 'team', 'howitworks', 'terms', 'faq', 'pricing', 'privacy', 'contactus', 'thankyou', 'allinone', 'phpinfo']);
 

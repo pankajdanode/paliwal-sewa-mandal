@@ -40,6 +40,7 @@ class FamilyHeadsController extends AppController
 	public function beforeFilter(EventInterface $event): void
 	{
 		parent::beforeFilter($event);
+		$this->Authentication->addUnauthenticatedActions(['add','edit','addFamilyMember','editFamilyMember']);
 
 	}
 
@@ -235,6 +236,7 @@ class FamilyHeadsController extends AppController
 
 
 	/* Family Member Funcations START */ 
+
 	public function addFamilyMember($familyHeadID=null){
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Members Edit");
@@ -263,7 +265,7 @@ class FamilyHeadsController extends AppController
 			$familymember = $this->FamilyMembers->patchEntity($familymember, $data);
 			$familymember->family_head_id = $familyHeadID;
 			//$familymember->created_by_id = $userID;
-			//$familymember->is_deleted = 0;
+			$familymember->is_deleted = 0;
 
 			if ($this->FamilyMembers->save($familymember)) {
 				if ($this->request->is('ajax')) {
@@ -331,14 +333,14 @@ class FamilyHeadsController extends AppController
 
 	
 
-	public function viewFamilyMember($headID=null){
+	public function viewFamilyMember($id=null){
 		$this->viewBuilder()->setLayout('ajax');
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Family Head Details");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
 		//$user = $this->Users->get($id);
-		$FamilyMembers = $this->FamilyMembers->find()->where(['FamilyMembers.id' => $headID])->first();	
+		$FamilyMembers = $this->FamilyMembers->find()->where(['FamilyMembers.id' => $id])->first();	
 		// IMPORTANT for modal		
 		$this->set(compact('FamilyMembers'));
 	}

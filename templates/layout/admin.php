@@ -85,7 +85,7 @@ if (isset($userData['type']) && $userData['type'] !='') {
   ?>
  
 
- <!-- SweetAlert2 START -->
+<!-- SweetAlert2 START -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- SweetAlert2 END -->
