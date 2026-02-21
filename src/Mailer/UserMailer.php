@@ -23,7 +23,7 @@ class UserMailer extends Mailer
 
     public function parichay($user){
         $this
-            ->setTo($user->username)
+            ->setTo($user->email)
             ->setFrom([Configure::read('SERVER_ADMIN') => Configure::read('SITENAME')])
             ->setSubject('पालीवाल सेवा मंडल में आपका स्वागत है')
             ->setEmailFormat('html')

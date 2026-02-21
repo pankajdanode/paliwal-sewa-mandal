@@ -63,6 +63,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/register/*', ['controller' => 'Pages', 'action' => 'register']);
         $builder->connect('/aboutus', ['controller' => 'Pages', 'action' => 'aboutus']);
         /* Parichay Patra START */
+        $builder->connect('/parichaypatra', ['controller' => 'Parichaypatra', 'action' => 'index']);
         $builder->connect('/parichay-online-registration', ['controller' => 'Users', 'action' => 'registerMember']);
         $builder->connect('/family-members', ['controller' => 'Users', 'action' => 'familyMembers']);
         $builder->connect('/add-family-member', ['controller' => 'Users', 'action' => 'addFamilyMember']);

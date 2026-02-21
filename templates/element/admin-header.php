@@ -46,7 +46,7 @@ if($this->getRequest()->getParam('submenu')){
                 </li> -->
 
                 <li class="active">
-                    <?php echo htmlspecialchars_decode($this->Html->link('Members','/admin/users/members',['title'=>'Members','class'=>($menu == 'members' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('Parichay Patra','/admin/family-heads/',['title'=>'Parichay Patra','class'=>($menu == 'familyheads' ? 'active' : '')])); ?>
                 </li>
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Scholarships','/admin/scholarships/',['title'=>'Scholarships','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>

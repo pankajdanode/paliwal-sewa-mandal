@@ -61,8 +61,9 @@ class UsersController extends AppController
 		$countMembers = $this->Users->find()->where(['Users.type' => 2])->count();
 		$countScholarships = $this->Scholarships->find()->where(['Scholarships.is_deleted' => 0])->count();
 		$countNews = $this->News->find()->where(['News.deleted_at IS' => null])->count();
+		$countFamilyHeads = $this->FamilyHeads->find()->where(['FamilyHeads.is_deleted' => 0])->count();
 		//print_r($user); exit;
-		$this->set(compact('countMembers','countScholarships', 'countNews'));
+		$this->set(compact('countMembers','countScholarships', 'countNews','countFamilyHeads'));
 	}
 
 	public function members()
@@ -189,22 +190,68 @@ class UsersController extends AppController
 		$user = $this->Users->get($id);
 
 	}
+	
 
-
-
-	public function view($uniqueID = null)
-	{
+	public function add(){
 		$session = $this->request->getSession();
-		$this->set("pageTitle", "Members View");
+		$this->set("pageTitle", "Members Edit");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		$user = $this->Users->find()->where(['Users.unique_id' => $uniqueID])->contain(['UserDetails', 'FamilyMembers'])->first(); 
-		//$user = $this->Users->get($id);
-		$this->set(compact('user'));
 
+		//$user = $this->Users->get($id);
+		$user = $this->Users->find()->where(['Users.id' => $userID])->contain(['UserDetails', 'FamilyMembers'])->first();
+
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$user = $this->Users->patchEntity($user, $this->request->getData());
+
+			if ($this->Users->save($user)) {
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head added successfully.'
+						]));
+				}
+			}
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('user'));
 	}
 
-	public function edit($id = null)
+	public function edit($userID=null){
+		//$this->request->allowMethod(['get','patch', 'post', 'put']);
+
+		
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+
+		//$user = $this->Users->get($id);
+		$user = $this->Users->find()->where(['Users.id' => $userID])->contain(['UserDetails', 'FamilyMembers'])->first();
+
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$user = $this->Users->patchEntity($user, $this->request->getData());
+
+			if ($this->Users->save($user)) {
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'User added successfully'
+						]));
+				}
+			}
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('user'));
+	}
+
+	/*public function edit($id = null)
 	{
 		$session = $this->request->getSession();
 		$this->set("pageTitle", "Members Edit");
@@ -243,23 +290,33 @@ class UsersController extends AppController
 		}
 
 		$this->set(compact('user'));
+	}*/
+
+	public function view($userID=null){	
+		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$user = $this->Users->get($id);
+		$user = $this->Users->find()->where(['Users.id' => $userID])->contain(['UserDetails', 'FamilyMembers'])->first();	
+		// IMPORTANT for modal		
+		$this->set(compact('user'));
 	}
 
-	/* public function delete($id = null){        
-        $entity = $this->News->get($id);	
-		if($entity){
-			//print_r($entity); exit;
-			$entity->deleted_at = FrozenTime::now();
-        	if($this->News->save($entity)) {
-				$this->Message('News has been deleted successfully.');
-			} else {
-				$this->Message('News could not been deleted successfully.',0);
-			}
-		}else{
-			$this->Message('News could not been found.',0);
-		}
-		return $this->redirect(['action' => 'index', $id]);
-    }*/
+	/*public function view($uniqueID = null)
+	{
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members View");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		$user = $this->Users->find()->where(['Users.unique_id' => $uniqueID])->contain(['UserDetails', 'FamilyMembers'])->first(); 
+		//$user = $this->Users->get($id);
+		$this->set(compact('user'));
+
+	} */
+
+	
 
 	public function delete($id = null)
 	{

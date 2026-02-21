@@ -3,7 +3,7 @@
 use Cake\Core\Configure;
 //print_r($user); exit;
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
-$dobUser = $user->user_detail->dob ? $user->user_detail->dob->format('l, d F Y') : '';
+$dobUser = $user->dob ? $user->dob->format('l, d F Y') : '';
 ?>
 
  <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" width="1000" style="margin: auto;" class="email-container">
@@ -13,7 +13,7 @@ $dobUser = $user->user_detail->dob ? $user->user_detail->dob->format('l, d F Y')
             <tr>
                 <td bgcolor="#ffffff" style="padding: 30px 20px 30px 10px;; font-family: verdana; font-size: 14px; line-height: 20px; color: #555555;">
                     
-                <p style="color:#3482ad; font-size:19px;">प्रिय <?php echo ucfirst(trim($user->user_detail->full_name)); ?> जी,</p>
+                <p style="color:#3482ad; font-size:19px;">प्रिय <?php echo ucfirst(trim($user->full_name)); ?> जी,</p>
                 
                 <p>हम आपका <b>परिचय पत्र (Parichay Patra)</b> जमा करने के लिए धन्यवाद करते हैं। आपकी जानकारी सफलतापूर्वक प्राप्त हो गई है और समीक्षा प्रक्रिया में है । </p>
 
@@ -29,40 +29,40 @@ $dobUser = $user->user_detail->dob ? $user->user_detail->dob->format('l, d F Y')
                 <h3>सदस्यता का विवरण : </h3>
 
                 <ul>
-                    <li>सदस्य पहचान क्रमांक : <strong><?php echo ucfirst(trim($user->unique_id)); ?></li>
-                    <li><strong>परिवार के मुख्य व्यक्ती का नाम : </strong> <?php echo ucfirst(trim($user->user_detail->full_name)); ?></li>
+                    <li><strong>सदस्य पहचान क्रमांक : <?php echo ucfirst(trim($user->unique_id)); ?></strong></li>
+                    <li><strong>परिवार के मुख्य व्यक्ती का नाम : </strong> <?php echo ucfirst(trim($user->full_name)); ?></li>
                     <li>
-                        <strong>ई-मेल : </strong> <?php echo ucfirst(trim($user->username)); ?>, 
-                        <strong>मोबाईल नंबर : </strong> <?php echo ucfirst(trim($user->user_detail->mobile)); ?>
+                        <strong>ई-मेल : </strong> <?php echo ucfirst(trim($user->email)); ?>, 
+                        <strong>मोबाईल नंबर : </strong> <?php echo ucfirst(trim($user->mobile)); ?>
                     </li>
                     <li>
-                        <strong>आयु : </strong> <?php echo ucfirst(trim($user->user_detail->age)); ?>, 
+                        <strong>आयु : </strong> <?php echo ucfirst(trim($user->age)); ?>, 
                         <strong>जन्म तिथि : </strong> <?php echo ucfirst(trim($dobUser)); ?>
                     </li>
                     <li>
-                        <strong>लिंग : </strong> <?php echo ucfirst(trim($user->user_detail->gender)); ?>,
-                        <strong>रक्त समूह : </strong> <?php echo ucfirst(trim($user->user_detail->blood_group)); ?>
+                        <strong>लिंग : </strong> <?php echo ucfirst(trim($user->gender)); ?>,
+                        <strong>रक्त समूह : </strong> <?php echo ucfirst(trim($user->blood_group)); ?>
                     </li>
                     <li>
-                        <strong>गोत्र : </strong> <?php echo ucfirst(trim($user->user_detail->gotra)); ?>,
-                        <strong>उपजाती : </strong> <?php echo ucfirst(trim($user->user_detail->upjati)); ?>, 
+                        <strong>गोत्र : </strong> <?php echo ucfirst(trim($user->gotra)); ?>,
+                        <strong>उपजाती : </strong> <?php echo ucfirst(trim($user->upjati)); ?>, 
                     </li>
                     <li>
-                        <strong>राजस्थान  का  मूल गाव : </strong> <?php echo ucfirst(trim($user->user_detail->marwad_gaon)); ?>,
-                        <strong>राज्य : </strong> <?php echo ucfirst(trim($user->user_detail->state)); ?>
+                        <strong>राजस्थान  का  मूल गाव : </strong> <?php echo ucfirst(trim($user->marwad_gaon)); ?>,
+                        <strong>राज्य : </strong> <?php echo ucfirst(trim($user->state)); ?>
                     </li>
                     <li>
-                        <strong>जिला : </strong> <?php echo ucfirst(trim($user->user_detail->district)); ?>, 
-                        <strong>तहसील/तालुका/प्रखंड : </strong> <?php echo ucfirst(trim($user->user_detail->sub_district)); ?>,
-                        <strong>पिन कोड (डाक-कोड) : </strong> <?php echo ucfirst(trim($user->user_detail->pincode)); ?>
+                        <strong>जिला : </strong> <?php echo ucfirst(trim($user->district)); ?>, 
+                        <strong>तहसील/तालुका/प्रखंड : </strong> <?php echo ucfirst(trim($user->sub_district)); ?>,
+                        <strong>पिन कोड (डाक-कोड) : </strong> <?php echo ucfirst(trim($user->pincode)); ?>
                     </li>
-                    <li><strong>पूर्ण डाक पता : </strong> <?php echo ucfirst(trim($user->user_detail->address)); ?></li>
+                    <li><strong>पूर्ण डाक पता : </strong> <?php echo ucfirst(trim($user->address)); ?></li>
                     <li>
-                        <strong>शिक्षा : </strong> <?php echo ucfirst(trim($user->user_detail->education)); ?>, 
-                        <strong>रोज़गार / व्यवसाय विवरण : </strong> <?php echo ucfirst(trim($user->user_detail->employment)); ?>
+                        <strong>शिक्षा : </strong> <?php echo ucfirst(trim($user->education)); ?>, 
+                        <strong>रोज़गार / व्यवसाय विवरण : </strong> <?php echo ucfirst(trim($user->employment)); ?>
                     </li>
                     <li>
-                        <strong>व्यक्तित्व के बारे में : </strong> <?php echo ucfirst(trim($user->user_detail->aboutme)); ?>,
+                        <strong>व्यक्तित्व के बारे में : </strong> <?php echo ucfirst(trim($user->aboutme)); ?>,
                        
                     </li>
                 </ul>
