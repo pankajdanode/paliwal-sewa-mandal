@@ -102,13 +102,15 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
             <?php if ($familyheads->count()): ?>
             <?php foreach ($familyheads as $familyhead): 
               $familyheadID = $familyhead->id;              
-              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-sm btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $familyheadID]), 'data-title' => 'View - '.$familyhead->full_name, 'escape' => false]);
+              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $familyheadID]), 'data-title' => 'View - '.$familyhead->full_name, 'escape' => false]);
 
-              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $familyheadID]), 'data-title' => 'Edit Family Head', 'data-form' => 'familyHead','escape' => false]);
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $familyheadID]), 'data-title' => 'Edit Family Head', 'data-form' => 'familyHead','escape' => false]);
               
-              $addfamilymember = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-sm btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addFamilyMember', $familyheadID]), 'data-title' => 'Add Family Member - '.$familyhead->full_name, 'data-form' => 'familyMember','escape' => false]); 
+              $addfamilymember = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addFamilyMember', $familyheadID]), 'data-title' => 'Add Family Member - '.$familyhead->full_name, 'data-form' => 'familyMember','escape' => false]); 
              
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $familyheadID]), 'data-title'=>"Delete Family Head", 'data-text'=>"This record will be permanently deleted"]));
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $familyheadID]), 'data-title'=>"Delete Family Head", 'data-text'=>"This record will be permanently deleted"]));
+
+              $download = htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i>' , '/parichaypatra/download/'.$familyhead->unique_id, ['class' => 'btn btn-xs btn-success']));
                
               
              
@@ -132,7 +134,7 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
                               
               <td><?= $familyhead->created->format('d-M-Y H:i') ?></td>
               <td>
-                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$addfamilymember.'&nbsp;'.$delete;?> 
+                <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$addfamilymember.'&nbsp;'.$download.'&nbsp;'.$delete;?> 
               </td>
             </tr>
             <?php endforeach; ?>
