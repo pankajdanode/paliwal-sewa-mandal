@@ -59,10 +59,11 @@
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>परिचय सम्मेलन</h4>
+          <h4>परिचय सम्मेलन, शैक्षणिक सहायता</h4>
           <ul>
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('About Parichay Sammelan','/about-parichay-sammelan',['title'=>'About Parichay Sammelan','class'=>($menu == 'head-office' ? 'active' : '')])); ?></li> -->
-            <li><?php echo htmlspecialchars_decode($this->Html->link('ऑनलाइन पंजीकरण','/parichay-online-registration',['title'=>'ऑनलाइन पंजीकरण','class'=>($menu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('ऑनलाइन पंजीकरण','/parichaypatra',['title'=>'ऑनलाइन पंजीकरण','class'=>($menu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
+            <li><?php echo htmlspecialchars_decode($this->Html->link('शैक्षणिक सहायता','/scholarships/apply',['title'=>'शैक्षणिक सहायता','class'=>($menu == 'parichay-online-registration' ? 'active' : '')])); ?></li>
             <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('Photo Gallery','/parichay-sammelan-photo-gallery',['title'=>'Photo Gallery','class'=>($menu == 'parichay-sammelan-photo-gallery' ? 'active' : '')])); ?></li> -->
           </ul>
         </div>
