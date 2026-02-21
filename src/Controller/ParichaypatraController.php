@@ -163,6 +163,7 @@ class ParichaypatraController extends AppController{
 
 
 	public function submit(){	
+		Configure::write('debug', 2);
 		$this->set("pageTitle","Submit Parichay Patra");
 		$this->set('menu', 'parichay');
 		$this->set('submenu', 'parichay-online-registration');
