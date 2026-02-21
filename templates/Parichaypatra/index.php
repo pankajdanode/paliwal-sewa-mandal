@@ -54,80 +54,124 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
               <div class="accordion-item">
                 <h4 class="accordion-header" id="headingOne">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                  परिवार प्रमुख की जाणकारी 
+                  परिवार प्रमुख की जानकारी 
                   </button>
                 </h4>
                 <?php if(isset($familyHeadData) && !empty($familyHeadData)){
                 $dob = date("d-m-Y", strtotime($familyHeadData['dob']));
                 ?>
                 <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                  <div class="accordion-body">
 
-                    <ul class="list-group">
-                      <li class="list-group-item">
-                        <strong>पुरा नाम </strong> - <?= h($familyHeadData['full_name'] ?? '') ?>, 
-                        <strong>मोबाईल नंबर</strong> - <?= h($familyHeadData['mobile'] ?? '') ?>,
-                        <strong>ई-मेल</strong> - <?= h($familyHeadData['email']) ?> , 
-                      </li>                      
-                      
-                      <li class="list-group-item">
-                        
-                        <strong>आप कौन हैं</strong> - <?= h($familyHeadData['gender'] ?? '') ?>, 
-                        <strong>जन्म तिथि</strong> - <?php echo $dob; ?>
-                        <strong>आयु</strong> - <?= h($familyHeadData['age'] ?? '') ?> , 
-                        <strong>रक्त समूह</strong> - <?= h($familyHeadData['blood_group'] ?? '') ?>
+                
+                <div class="accordion-body">
 
+                    <div class="card border-0 shadow-sm small">
+                      <div class="card-body p-3">
 
-                      </li>
-                      <li class="list-group-item">
-                        <strong>गोत्र</strong> - <?= h($familyHeadData['gotra'] ?? '') ?> , 
-                        <strong>उपजाती</strong> - <?= h($familyHeadData['upjati'] ?? '') ?> , 
-                        <strong>राजस्थान  का  मूल गाव</strong> - <?= h($familyHeadData['marwad_gaon'] ?? '') ?>
+                        <div class="row g-2">
 
+                          <!-- Row 1 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">नाम:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['full_name'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">मोबाइल:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['mobile'] ?? '') ?></span>
+                          </div>
 
-                      </li>
-                      <li class="list-group-item">
-                        <strong>राज्य</strong> - <?= h($familyHeadData['state'] ?? '') ?> , 
-                        <strong>जिला</strong> - <?= h($familyHeadData['district'] ?? '') ?> , 
-                        <strong>तहसील/तालुका/प्रखंड</strong> - <?= h($familyHeadData['sub_district'] ?? '') ?> , 
-                        <strong>पिन कोड (डाक-कोड)</strong> - <?= h($familyHeadData['pincode'] ?? '') ?>
+                          <!-- Row 2 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">ईमेल:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['email'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">लिंग:</span>
+                            <span class="badge bg-info text-dark"><?= h($familyHeadData['gender'] ?? '') ?></span>
+                          </div>
 
-                      
-                      </li>
-                      <li class="list-group-item">
-                        <strong>पूर्ण डाक पता</strong> - <?= nl2br(h($familyHeadData['address'] ?? '')) ?>
-                      
-                      </li>
-                      <li class="list-group-item">
-                        <strong>शिक्षा</strong> - <?= h($familyHeadData['education'] ?? '') ?> , 
-                        <strong>रोज़गार/व्यवसाय</strong> - <?= h($familyHeadData['employment'] ?? '') ?>
+                          <!-- Row 3 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">जन्म तिथि:</span>
+                            <span class="fw-semibold"><?php echo $dob; ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">आयु:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['age'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">रक्त समूह:</span>
+                            <span class="badge bg-danger"><?= h($familyHeadData['blood_group'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">गोत्र:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['gotra'] ?? '') ?></span>
+                          </div>
 
-                      
-                      </li>
-                      <li class="list-group-item">
-                        <strong>व्यक्तित्व के बारे में</strong> - <?= nl2br(h($familyHeadData['aboutme'] ?? '')) ?>
-                      </li>
-                      
-                    </ul>
-                    
+                          <!-- Row 4 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">उपजाती:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['upjati'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">मूल गांव:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['marwad_gaon'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">राज्य:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['state'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">जिला:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['district'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">तहसील/तालुका/प्रखंड:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['sub_district'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">पिन कोड:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['pincode'] ?? '') ?></span>
+                          </div>
+
+                          <div class="col-md-3">
+                            <span class="text-muted">शिक्षा:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['education'] ?? '') ?></span>
+                          </div>
+
+                          <!-- Row 5 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">व्यवसाय:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['employment'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-6">
+                            <span class="text-muted">पता:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['address'] ?? '') ?></span>
+                          </div>
+                          <div class="col-md-12">
+                            <span class="text-muted">व्यक्तित्व के बारे में:</span>
+                            <span class="fw-semibold"><?= h($familyHeadData['aboutme'] ?? '') ?></span>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+
                   </div>
+                  
                 </div>
                 <?php }else{?>
                   <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
-                  <div class="accordion-body">
-                    <h5>परिचय पत्र – ऑनलाइन पंजीकरण (महत्वपूर्ण निर्देश)</h5>
-                    <p>कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें:</p>
+                  <div class="accordion-body small">
+                    <h6>परिचय पत्र – ऑनलाइन पंजीकरण (महत्वपूर्ण निर्देश) | कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें:</h6>
+                    
                     <ol class="list-group list-group-flush list-group-numbered">
-                      <li class="list-group-item">यह फॉर्म परिवार प्रमुख (Head of Family) द्वारा भरा जाएगा।</li> 
-                      <li class="list-group-item">पहले परिवार प्रमुख की पूरी जानकारी भरें, उसके बाद परिवार के सभी सदस्यों को जोड़ें।  </li>
-                      <li class="list-group-item">मोबाइल नंबर चालू होना चाहिए — इसी पर सूचना प्राप्त होगी।</li>
-                      <li class="list-group-item">सभी परिवार सदस्यों को जोड़ना अनिवार्य है (बच्चों सहित)।</li>
+                      <li class="list-group-item">यह फॉर्म परिवार प्रमुख (Head of Family) द्वारा भरा जाएगा । पहले परिवार प्रमुख की पूरी जानकारी भरें, उसके बाद परिवार के सभी सदस्यों को जोड़ें । </li>                       
+                      <li class="list-group-item">मोबाइल नंबर चालू होना चाहिए — इसी पर सूचना प्राप्त होगी । सभी परिवार सदस्यों को जोड़ना अनिवार्य है (बच्चों सहित) । </li>                      
                       <li class="list-group-item">जानकारी सेव करने के बाद जांच लें — अंतिम सबमिट के बाद बदलाव नहीं होगा। </li>
-                      <li class="list-group-item">गलत जानकारी देने पर आवेदन निरस्त किया जा सकता है।</li>
+                      <li class="list-group-item">गलत जानकारी देने पर आवेदन निरस्त किया जा सकता है । <b>सभी जानकारी तैयार होने के बाद ही फॉर्म भरना प्रारंभ करें। </b></li>
                       
-                      <li class="list-group-item"><b>सभी जानकारी तैयार होने के बाद ही फॉर्म भरना प्रारंभ करें। </b></li>                    
-                      
-                     
                       
                     </ol>
                     
@@ -145,16 +189,30 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
           <div class="col-lg-12">
               <div class="card-header mt-3 mb-3 d-flex align-items-center justify-content-center">
                 <?php echo $this->Html->link(
-                    '<i class="bi bi-person"></i> परिवार प्रमुख की जाणकारी जोड़ें',
+                    '<i class="bi bi-person"></i> परिवार प्रमुख की जानकारी जोड़ें',
                     'javascript:void(0)',
                     [
-                        'class' => 'btn btn-sm btn-primary ajax-modal',
+                        'class' => 'btn btn-lg btn-primary ajax-modal',
                         'data-url' => $this->Url->build(['action' => 'addEditFamilyHead']),
-                        'data-title' => 'परिवार प्रमुख की जाणकारी जोड़ें',
+                        'data-title' => 'परिवार प्रमुख की जानकारी जोड़ें',
+                        'data-form' => 'familyMember',
+                        'escape' => false
+                    ]
+                ); ?> &nbsp; &nbsp;&nbsp;
+
+                <?php echo $this->Html->link(
+                    '<i class="bi bi-person-fill-add"></i> परिवार के सदस्य जोड़ें',
+                    'javascript:void(0)',
+                    [
+                        'class' => 'btn btn-lg btn-warning ajax-modal',
+                        'data-url' => $this->Url->build(['action' => 'addEditFamilyMember']),
+                        'data-title' => 'परिवार के सदस्य जोड़ें',
                         'data-form' => 'familyMember',
                         'escape' => false
                     ]
                 ); ?>
+
+
               </div>
 
           </div>
@@ -163,40 +221,23 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
 
         <div class="row">
           <div class="col-lg-12">
+            
+            <div class="accordion" id="accordionExample">
+              <div class="accordion-item">
+                <h4 class="accordion-header" id="headingOne">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseOne">
+                  परिवार के सदस्य की जानकारी 
+                  </button>
+                </h4>
+                <?php if(isset($familyMembersData) && !empty($familyMembersData)){
+                
+                ?>
+                <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
 
-            <div class="card-header mt-3 mb-3 d-flex align-items-center justify-content-between">
+                
+                <div class="accordion-body">
 
-                <h5 class="mb-0">परिवार के सदस्य</h5>
-
-                <?php echo $this->Html->link(
-                    '<i class="bi bi-person-fill-add"></i> परिवार के सदस्य जोड़ें',
-                    'javascript:void(0)',
-                    [
-                        'class' => 'btn btn-sm btn-warning ajax-modal',
-                        'data-url' => $this->Url->build(['action' => 'addEditFamilyMember']),
-                        'data-title' => 'परिवार के सदस्य जोड़ें',
-                        'data-form' => 'familyMember',
-                        'escape' => false
-                    ]
-                ); ?>
-
-            </div>
-
-            <div class="card-body">
-              <div class="table-responsive">
-                <table class="table table-bordered table-striped align-middle">
-                  <thead>
-                    <tr>
-                      <th width="5%">अनु.क्र.</th>
-                      <th width="20%">परिवार प्रमुख से संबंध</th>
-                      <th width="30%">नाम एवं अन्य जानकारी</th>
-                      <th width="10%">वैवाहिक स्थिति</th>
-                      <th width="25%">वैवाहिक विवरण</th>
-                      <th width="10%">क्रियाएँ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                  <?php 
+                    <?php 
                   if(isset($familyMembersData) && !empty($familyMembersData)){
                     //print_r($familyMembersData);
                     $i=1; 
@@ -216,51 +257,143 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                       );
 
                       $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'deleteFamilyMember', $key]), 'data-title'=>"Delete Family Member", 'data-text'=>"This record will be permanently deleted"]));
-                  ?>
-                    <tr>
-                      <td valign="top"><?php echo $i; ?></td>
-                      <td valign="top"><?= h($fm['reletion_with_family_head'] ?? '') ?></td>
-                      <td valign="top">
-                        <div><strong>नाम:</strong> <?= h($fm['full_name'] ?? '') ?></div>
-                        <div><?= h($fm['gender'] ?? '') ?>, <strong>आयु:</strong> <?= h($fm['age'] ?? '') ?>, <strong>रक्त समूह:</strong> <?= h($fm['blood_group'] ?? '') ?></div>
-                        <div><strong>जन्म तिथि:</strong> <?= $fm['dob'] ?></div>
-                        <div><strong>उच्च शिक्षा:</strong> <?= h($fm['education'] ?? '') ?></div>
-                        <div><strong>रोज़गार/व्यवसाय:</strong> <?= h($fm['employment'] ?? '') ?></div>
-                        <div><strong>वर्तमान पता:</strong> <?= h($fm['present_address'] ?? '') ?></div>
-                        <div><strong>व्यक्तित्व के बारे में:</strong> <?= nl2br(h($fm['aboutme'] ?? '')) ?></div>
-                      </td>
-                      <td valign="top"><?= h($fm['marital_status'] ?? '') ?></td>
-                      <td valign="top">
-                        <?php if (($fm['marital_status'] ?? '') === 'विवाहित'): ?>
-                        <div><strong>नाम:</strong> <?= h($fm['marital_full_name'] ?? '') ?></div>
-                        <div><strong>पता:</strong> <?= nl2br(h($fm['marital_full_address'] ?? '')) ?></div>
-                        <div><strong>गोत्र:</strong> <?= h($fm['marital_gotra'] ?? '') ?>, <strong>उपजाती:</strong> <?= h($fm['marital_upjati'] ?? '') ?></div>
-                        <div><strong>नगर/शहर:</strong> <?= h($fm['marital_city'] ?? '') ?>, <strong>राज्य:</strong> <?= h($fm['marital_state'] ?? '') ?></div>
-                        <div><strong>मोबाईल नंबर:</strong> <?= h($fm['marital_mobile'] ?? '') ?></div>
-                        <?php elseif (($fm['marital_status'] ?? '') === 'अन्य(विधवा/विधुर)'): ?>
-                        <div><strong>स्वर्गवासी पती/पत्नी:</strong> <?= h($fm['late_husband_wife'] ?? '') ?></div>
-                        <?php endif; ?>
-                      </td>
 
-                      <td valign="top">
-                        <?php echo $edit.'&nbsp;'.$delete;?>
-                      </td>
+                      $dob = date("d-m-Y", strtotime($fm['dob']));
 
-                    </tr>
-                    <?php 
-                      $i++;
-                      }
-                    }
                     ?>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-                
+
+                    <div class="card border-0 shadow-lg small mb-3">
+                      <div class="card-body p-3">
+
+                        <div class="row g-2">
+
+                          <!-- Row 1 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">परिवार प्रमुख से संबंध:</span>
+                            <span class="fw-semibold"><?php echo $fm['reletion_with_family_head'] ?? '';?></span>
+                          </div>
+
+                          <div class="col-md-3">
+                            <span class="text-muted">नाम:</span>
+                            <span class="fw-semibold"><?php echo $fm['full_name'] ?? '';?></span>
+                          </div>                                                   
+                          <!-- Row 3 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">जन्म तिथि:</span>
+                            <span class="fw-semibold"><?php echo $dob ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">आयु:</span>
+                            <span class="fw-semibold"><?php echo $fm['age'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">रक्त समूह:</span>
+                            <span class="badge bg-danger"><?php echo $fm['blood_group'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">शिक्षा:</span>
+                            <span class="fw-semibold"><?php echo $fm['education'] ?? '';?></span>
+                          </div>
+                          <!-- Row 5 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">व्यवसाय:</span>
+                            <span class="fw-semibold"><?php echo $fm['employment'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">वर्तमान पता:</span>
+                            <span class="fw-semibold"><?php echo $fm['present_address'] ?? '';?></span>
+                          </div>
+
+                          <div class="col-md-3">
+                            <span class="text-muted">व्यक्तित्व के बारे में:</span>
+                            <span class="fw-semibold"><?php echo nl2br($fm['aboutme']) ?? '';?></span>
+                          </div>
+
+                          <div class="col-md-3">
+                            <span class="text-muted">वैवाहिक स्थिति:</span>
+                            <span class="fw-semibold"><?php echo trim($fm['marital_status']) ?? '';?></span>
+                          </div>
+
+                          <?php if (($fm['marital_status'] ?? '') === 'विवाहित'): ?>
+                          <div class="col-md-3">
+                            <span class="text-muted">ससुराल/मायका पूर्ण नाम:</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_full_name'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">ससुराल/मायका पूर्ण डाक पता:</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_full_address'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">गोत्र:</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_gotra'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">उपजाती:</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_upjati'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">नगर / शहर :</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_city'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">राज्य :</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_state'] ?? '';?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">मोबाईल :</span>
+                            <span class="fw-semibold"><?php echo $fm['marital_mobile'] ?? '';?></span>
+                          </div>
+                          
+                          <?php elseif (($fm['marital_status'] ?? '') === 'अन्य(विधवा/विधुर)'): ?>
+                          <div class="col-md-3">
+                            <span class="text-muted">स्वर्गवासी पती/पत्नी का नाम:</span>
+                            <span class="fw-semibold"><?php echo $fm['late_husband_wife'] ?? '';?></span>
+                          </div>
+                          <?php endif; ?>
+
+                          
+                          
+                          <div class="col-md-3">
+                            <span class="fw-semibold"><?php echo $edit.'&nbsp;'.$delete;?></span>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                    <?php 
+                          $i++;
+                          }
+                        }
+                    ?>
+
+                  </div>
+                  
+                </div>
+                <?php }else{?>
+                  <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                  <div class="accordion-body small">
+                    <h6>परिवार के सदस्य की जानकारी - महत्वपूर्ण निर्देश | कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें:</h6>                    
+                    <ol class="list-group list-group-flush list-group-numbered">
+                      <li class="list-group-item">सदस्य का पूरा नाम लिखें (आधार/दस्तावेज़ अनुसार) | परिवार प्रमुख से संबंध चुनें (जैसे: पिता, माता, पत्नी, पुत्र आदि)</li>                       
+                      <li class="list-group-item">जन्मतिथि / आयु सही भरें | लिंग (Gender) चयन करें | मोबाइल नंबर सही दर्ज करें (यदि उपलब्ध हो)</li>
+                      <li class="list-group-item">शिक्षा / व्यवसाय की जानकारी भरें | वैवाहिक स्थिति चुनें | जीवित / दिवंगत स्थिति सही दर्ज करें</li>
+                      <li class="list-group-item">सभी जानकारी तैयार होने के बाद ही फॉर्म भरना प्रारंभ करें । सभी जानकारी जांचकर सेव (Save) बटन दबाएँ | कृपया गलत या अधूरी जानकारी न भरें।</li>
+                    </ol>
                     
+                  </div>
+                </div>
 
+                <?php }?>
+              </div>
+              
+            </div>
 
+            
           </div>
+
+          
+
         </div>
 
         <div class="row">
@@ -268,7 +401,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
               <div class="card-header mt-3 mb-3 d-flex align-items-center justify-content-center">
 
                 <?php 
-                echo htmlspecialchars_decode($this->Html->link('रद्द करें','javascript:void(0);',['title'=>'रद्द करें','class'=>'btn btn-lg btn-warning btn-float', 'onclick'=>"confirmClearAll();"])); 
+                echo htmlspecialchars_decode($this->Html->link('रद्द करें','javascript:void(0);',['title'=>'रद्द करें','class'=>'btn btn-lg btn-danger btn-float', 'onclick'=>"confirmClearAll();"])); 
 
                 echo '&nbsp; &nbsp';
 
