@@ -91,7 +91,7 @@ if (isset($userData['type']) && $userData['type'] !='') {
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- SweetAlert2 END -->
   <!-- Axios -->
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script> -->
   <!-- JustValidate -->
   <script src="https://cdn.jsdelivr.net/npm/just-validate@latest/dist/just-validate.production.min.js"></script>
   <!-- Main JS File -->
