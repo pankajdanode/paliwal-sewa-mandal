@@ -248,7 +248,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                         '<i class="bi bi-pencil"></i>',
                         'javascript:void(0)',
                         [
-                          'class' => 'btn btn-sm btn-primary ajax-modal',
+                          'class' => 'btn btn-xs btn-primary ajax-modal',
                           'data-url' => $this->Url->build(['action' => 'addEditFamilyMember', $key]),
                           'data-title' => 'Edit Family Member - '.$fm['full_name'],
                           'data-form' => 'familyMember',
@@ -256,7 +256,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                         ]
                       );
 
-                      $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'deleteFamilyMember', $key]), 'data-title'=>"Delete Family Member", 'data-text'=>"This record will be permanently deleted"]));
+                      $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'deleteFamilyMember', $key]), 'data-title'=>"Delete Family Member", 'data-text'=>"This record will be permanently deleted"]));
 
                       $dob = date("d-m-Y", strtotime($fm['dob']));
 
@@ -353,7 +353,7 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                           <div class="col-md-3">
                             <span class="fw-semibold"><?php echo $edit.'&nbsp;'.$delete;?></span>
                           </div>
-                          
+
                           <div class="col-md-12">
                             <span class="text-muted">व्यक्तित्व के बारे में:</span>
                             <span class="fw-semibold"><?php echo nl2br($fm['aboutme']) ?? '';?></span>

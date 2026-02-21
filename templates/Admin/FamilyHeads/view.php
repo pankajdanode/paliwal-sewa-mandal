@@ -12,6 +12,7 @@ $marital_statuses = Configure::read('marital_statuses');
 //print_r($marital_statuses); exit; 
 $marital_titles = Configure::read('marital_titles'); //print_r($marital_titles);
 $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
+$dob = date("d-m-Y", strtotime($familyHead->dob));
 
 ?>
 
@@ -25,60 +26,107 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
       </button>
     </h2>
     <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+      
+
       <div class="accordion-body">
 
-        <ul class="list-group">
-          <li class="list-group-item">
-            <strong>पुरा नाम </strong> - <?= h($familyHead->full_name ?? '') ?>, 
-            <strong>सदस्य पहचान क्रमांक</strong> - <?= h($familyHead->unique_id) ?>
-          </li>
-          
-          <li class="list-group-item">
-            <strong>मोबाईल नंबर</strong> - <?= h($familyHead->mobile ?? '') ?>,
-            <strong>ई-मेल</strong> - <?= h($familyHead->username) ?> , 
-            <strong>निर्माण तिथि</strong> - <?= $familyHead->created?->format('d-M-Y H:i') ?> , 
-          </li>
-          <li class="list-group-item">
-            
-            <strong>आप कौन हैं</strong> - <?= h($familyHead->gender ?? '') ?>, 
-            <strong>जन्म तिथि</strong> - <?= $familyHead->dob?->format('d-M-Y') ?>
-            <strong>आयु</strong> - <?= h($familyHead->age ?? '') ?> , 
-            <strong>रक्त समूह</strong> - <?= h($familyHead->blood_group ?? '') ?>
+                    <div class="card border-0 shadow-sm small">
+                      <div class="card-body p-3">
 
+                        <div class="row g-2">
 
-          </li>
-          <li class="list-group-item">
-            <strong>गोत्र</strong> - <?= h($familyHead->gotra ?? '') ?> , 
-            <strong>उपजाती</strong> - <?= h($familyHead->upjati ?? '') ?> , 
-            <strong>राजस्थान  का  मूल गाव</strong> - <?= h($familyHead->marwad_gaon ?? '') ?>
+                          <!-- Row 1 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">नाम:</span>
+                            <span class="fw-semibold"><?= h($familyHead->full_name ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">मोबाइल:</span>
+                            <span class="fw-semibold"><?= h($familyHead->mobile ?? '') ?></span>
+                          </div>
 
+                          <!-- Row 2 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">ईमेल:</span>
+                            <span class="fw-semibold"><?= h($familyHead->email ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">लिंग:</span>
+                            <span class="badge bg-info text-dark"><?= h($familyHead->gender ?? '') ?></span>
+                          </div>
 
-          </li>
-          <li class="list-group-item">
-            <strong>राज्य</strong> - <?= h($familyHead->state ?? '') ?> , 
-            <strong>जिला</strong> - <?= h($familyHead->district ?? '') ?> , 
-            <strong>तहसील/तालुका/प्रखंड</strong> - <?= h($familyHead->sub_district ?? '') ?> , 
-            <strong>पिन कोड (डाक-कोड)</strong> - <?= h($familyHead->pincode ?? '') ?>
+                          <!-- Row 3 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">जन्म तिथि:</span>
+                            <span class="fw-semibold"><?php echo $dob; ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">आयु:</span>
+                            <span class="fw-semibold"><?= h($familyHead->age ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">रक्त समूह:</span>
+                            <span class="badge bg-danger"><?= h($familyHead->blood_group ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">गोत्र:</span>
+                            <span class="fw-semibold"><?= h($familyHead->gotra ?? '') ?></span>
+                          </div>
 
-          
-          </li>
-          <li class="list-group-item">
-            <strong>पूर्ण डाक पता</strong> - <?= nl2br(h($familyHead->address ?? '')) ?>
-          
-          </li>
-          <li class="list-group-item">
-            <strong>शिक्षा</strong> - <?= h($familyHead->education ?? '') ?> , 
-            <strong>रोज़गार/व्यवसाय</strong> - <?= h($familyHead->employment ?? '') ?>
+                          <!-- Row 4 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">उपजाती:</span>
+                            <span class="fw-semibold"><?= h($familyHead->upjati ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">मूल गांव:</span>
+                            <span class="fw-semibold"><?= h($familyHead->marwad_gaon ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">राज्य:</span>
+                            <span class="fw-semibold"><?= h($familyHead->state ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">जिला:</span>
+                            <span class="fw-semibold"><?= h($familyHead->district ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">तहसील/तालुका/प्रखंड:</span>
+                            <span class="fw-semibold"><?= h($familyHead->sub_district ?? '') ?></span>
+                          </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">पिन कोड:</span>
+                            <span class="fw-semibold"><?= h($familyHead->pincode ?? '') ?></span>
+                          </div>
 
-          
-          </li>
-          <li class="list-group-item">
-            <strong>व्यक्तित्व के बारे में</strong> - <?= nl2br(h($familyHead->aboutme ?? '')) ?>
-          </li>
-          
-        </ul>
-        
-      </div>
+                          <div class="col-md-3">
+                            <span class="text-muted">शिक्षा:</span>
+                            <span class="fw-semibold"><?= h($familyHead->education ?? '') ?></span>
+                          </div>
+
+                          <!-- Row 5 -->
+                          <div class="col-md-3">
+                            <span class="text-muted">व्यवसाय:</span>
+                            <span class="fw-semibold"><?= h($familyHead->employment ?? '') ?></span>
+                          </div>
+                          <div class="col-md-6">
+                            <span class="text-muted">पता:</span>
+                            <span class="fw-semibold"><?= h($familyHead->address ?? '') ?></span>
+                          </div>
+                          <div class="col-md-12">
+                            <span class="text-muted">व्यक्तित्व के बारे में:</span>
+                            <span class="fw-semibold"><?= h($familyHead->aboutme ?? '') ?></span>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                  
+                </div>
+
     </div>
   </div>
   
