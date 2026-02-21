@@ -32,7 +32,7 @@ class ParichaypatraController extends AppController{
 
 	public function beforeFilter(EventInterface $event): void {
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['index','thankyou','download']);
+		$this->Authentication->addUnauthenticatedActions(['index','addEditFamilyHead','addEditFamilyMember','deleteFamilyMember', 'submit', 'clear','thankyou','download']);
 
 	}
 
@@ -50,8 +50,8 @@ class ParichaypatraController extends AppController{
 		$this->set("pageTitle", "Add Edit Family Head");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		$getAuth = $this->Authentication->getIdentity();
-		$userID = $getAuth->get('id'); //echo $userID; exit;
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
 
 		$familyhead = $this->FamilyHeads->newEmptyEntity();
 
@@ -87,8 +87,8 @@ class ParichaypatraController extends AppController{
 		$this->set("pageTitle", "Add Edit Family Head");
 		$this->set('menu', 'members');
 		$this->set('submenu', '');
-		$getAuth = $this->Authentication->getIdentity();
-		$userID = $getAuth->get('id'); //echo $userID; exit;
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
 
 		$familymember = $this->FamilyMembers->newEmptyEntity();
 
