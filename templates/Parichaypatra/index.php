@@ -348,13 +348,15 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                           </div>
                           <?php endif; ?>
 
-                          <div class="col-md-12">
-                            <span class="text-muted">व्यक्तित्व के बारे में:</span>
-                            <span class="fw-semibold"><?php echo nl2br($fm['aboutme']) ?? '';?></span>
-                          </div>
+                          
                           
                           <div class="col-md-3">
                             <span class="fw-semibold"><?php echo $edit.'&nbsp;'.$delete;?></span>
+                          </div>
+                          
+                          <div class="col-md-12">
+                            <span class="text-muted">व्यक्तित्व के बारे में:</span>
+                            <span class="fw-semibold"><?php echo nl2br($fm['aboutme']) ?? '';?></span>
                           </div>
 
                         </div>
