@@ -52,11 +52,11 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
             
             <div class="accordion" id="accordionExample">
               <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOne">
+                <h4 class="accordion-header" id="headingOne">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                   परिवार प्रमुख की जाणकारी 
                   </button>
-                </h2>
+                </h4>
                 <?php if(isset($familyHeadData) && !empty($familyHeadData)){
                 $dob = date("d-m-Y", strtotime($familyHeadData['dob']));
                 ?>
@@ -112,6 +112,28 @@ $bloodGroups = Configure::read('blood_groups'); //print_r($bloodGroups); exit;
                     
                   </div>
                 </div>
+                <?php }else{?>
+                  <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                  <div class="accordion-body">
+                    <h5>परिचय पत्र – ऑनलाइन पंजीकरण (महत्वपूर्ण निर्देश)</h5>
+                    <p>कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें:</p>
+                    <ol class="list-group list-group-flush list-group-numbered">
+                      <li class="list-group-item">यह फॉर्म परिवार प्रमुख (Head of Family) द्वारा भरा जाएगा।</li> 
+                      <li class="list-group-item">पहले परिवार प्रमुख की पूरी जानकारी भरें, उसके बाद परिवार के सभी सदस्यों को जोड़ें।  </li>
+                      <li class="list-group-item">मोबाइल नंबर चालू होना चाहिए — इसी पर सूचना प्राप्त होगी।</li>
+                      <li class="list-group-item">सभी परिवार सदस्यों को जोड़ना अनिवार्य है (बच्चों सहित)।</li>
+                      <li class="list-group-item">जानकारी सेव करने के बाद जांच लें — अंतिम सबमिट के बाद बदलाव नहीं होगा। </li>
+                      <li class="list-group-item">गलत जानकारी देने पर आवेदन निरस्त किया जा सकता है।</li>
+                      
+                      <li class="list-group-item"><b>सभी जानकारी तैयार होने के बाद ही फॉर्म भरना प्रारंभ करें। </b></li>                    
+                      
+                     
+                      
+                    </ol>
+                    
+                  </div>
+                </div>
+
                 <?php }?>
               </div>
               
