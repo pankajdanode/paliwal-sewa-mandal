@@ -50,22 +50,362 @@ class ScholarshipsController extends AppController
     }
 	public function beforeFilter(EventInterface $event): void{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio']);
+		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio', 'register', 'addEditPersonalInfo', 'addEditOtherInfo', 'addEditEducations', 'deleteEducations', 'addEditRecommended', 'deleteEducations', 'addEditDocuments', 'submit', 'clear']);
 	}
     
 	public function index(){		
         //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
 		$this->set('pageTitle', 'Scholarship');
-		$this->set('menu', 'scholarship');
+		$this->set('menu', 'scholarships');
         return $this->render();
 
     }
 
+	public function register(){
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Scholarship Online Registration");
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-online-registration');				
+		$scholarshipPersonal = $session->read('ScholarshipPersonal');
+		$scholarshipOther = $session->read('ScholarshipOther');
+		$scholarshipEducational = $session->read('ScholarshipEducational');
+		$scholarshipRecommended = $session->read('ScholarshipRecommended');
+	}
+
+	public function addEditPersonalInfo($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$familyhead = $this->FamilyHeads->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				$tempID=time();				
+				// Read existing family head from session
+				if ($session->check('FamilyHead')) {
+					$session->delete('FamilyHead');
+				}
+				// Write updated array back to session
+				$session->write('FamilyHead', $data);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head added successfully.'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familyhead'));
+	}
+
+	public function addEditOtherInfo($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$familyhead = $this->FamilyHeads->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				$tempID=time();				
+				// Read existing family head from session
+				if ($session->check('FamilyHead')) {
+					$session->delete('FamilyHead');
+				}
+				// Write updated array back to session
+				$session->write('FamilyHead', $data);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head added successfully.'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familyhead'));
+	}
+	
+
+	public function addEditEducations($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$familymember = $this->FamilyMembers->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				// Read existing members
+				$familyMembers = $session->read('FamilyMembers') ?? [];
+				/* EDIT MEMBER */
+				if (!empty($id)){
+					// if member exists → replace it
+					if ($session->check("FamilyMembers.$id")) {
+						$familyMembers[$id] = $data;
+					}
+				}
+				/* ADD NEW MEMBER */
+				else {
+					// temp unique id (better than time())
+					$tempID = uniqid();
+					$familyMembers[$tempID] = $data;
+				}
+
+				// save back
+				$session->write('FamilyMembers', $familyMembers);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head saved successfully.'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familymember','id'));
+	}
+
+	
+	public function deleteEducations($id){		
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$session = $this->request->getSession();
+		try {
+			// Read existing members
+			$familyMembers = $session->read('FamilyMembers') ?? [];			
+			if (!empty($id)){
+				// if member exists → delete it from session
+				if ($session->check("FamilyMembers.$id")) {
+					$session->delete("FamilyMembers.$id");
+					return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Family Member deleted successfully'
+					]));
+				}
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	public function addEditRecommended($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$familymember = $this->FamilyMembers->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				// Read existing members
+				$familyMembers = $session->read('FamilyMembers') ?? [];
+				/* EDIT MEMBER */
+				if (!empty($id)){
+					// if member exists → replace it
+					if ($session->check("FamilyMembers.$id")) {
+						$familyMembers[$id] = $data;
+					}
+				}
+				/* ADD NEW MEMBER */
+				else {
+					// temp unique id (better than time())
+					$tempID = uniqid();
+					$familyMembers[$tempID] = $data;
+				}
+
+				// save back
+				$session->write('FamilyMembers', $familyMembers);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head saved successfully.'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familymember','id'));
+	}
+
+	public function deleteRecommended($id){		
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$session = $this->request->getSession();
+		try {
+			// Read existing members
+			$familyMembers = $session->read('FamilyMembers') ?? [];			
+			if (!empty($id)){
+				// if member exists → delete it from session
+				if ($session->check("FamilyMembers.$id")) {
+					$session->delete("FamilyMembers.$id");
+					return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Family Member deleted successfully'
+					]));
+				}
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	public function addEditDocuments($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$familyhead = $this->FamilyHeads->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				$tempID=time();				
+				// Read existing family head from session
+				if ($session->check('FamilyHead')) {
+					$session->delete('FamilyHead');
+				}
+				// Write updated array back to session
+				$session->write('FamilyHead', $data);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'Family Head added successfully.'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('familyhead'));
+	}
+
+
+	public function submit(){	
+		//Configure::write('debug', 2);
+		$this->set("pageTitle","Submit Parichay Patra");
+		$this->set('menu', 'parichay');
+		$this->set('submenu', 'parichay-online-registration');
+		$session = $this->request->getSession();
+		$familyHeadData    = $session->read('FamilyHead');
+		$familyMembersData = $session->read('FamilyMembers');
+
+		if (!empty($familyHeadData) && !empty($familyMembersData)) {
+			// create empty entity FIRST
+			$familyHead = $this->FamilyHeads->newEmptyEntity();
+			// merge members into main data
+			$familyHeadData['family_members'] = array_values($familyMembersData);
+			// now patch array INTO entity
+			$familyHead = $this->FamilyHeads->patchEntity(
+				$familyHead,
+				$familyHeadData,
+				['associated' => ['FamilyMembers']]
+			);
+			$familyHead->is_deleted = 0;
+			if ($this->FamilyHeads->save($familyHead)) {
+				$session->delete('FamilyHead');
+				$session->delete('FamilyMembers');
+				$session->write('Parichay.unique_id', $familyHead->unique_id);
+				// Send Email Notification to Member and Admin
+				try {
+					$this->getMailer('User')->send('parichay', [$familyHead]); 
+					$this->getMailer('User')->send('parichaytoadmin', [$familyHead]);
+				} catch (\Exception $e) {					
+					//$this->Message('आपका परिचय पत्र सफलतापूर्वक सहेजा नही जा सका है. कृपया फिर से कोशिश किजीये.', 0);
+				}
+				$msg = 'आपका परिचय पत्र सफलतापूर्वक प्राप्त हो गया है.';
+				$this->Message($msg);
+				return $this->redirect(['action' => 'thankyou']);
+			} else {
+				$this->Message('आपका परिचय पत्र सफलतापूर्वक सहेजा नही जा सका है. कृपया फिर से कोशिश किजीये.', 0);
+			}
+		} else {
+			$this->Message('आपका परिचय पत्र सफलतापूर्वक सहेजा नही जा सका है. कृपया फिर से कोशिश किजीये.', 0);
+		}
+		
+	}
+
+	public function clear(){	
+		$this->set("pageTitle","Submit Parichay Patra");
+		$this->set('menu', 'register');
+		$this->set('submenu', 'scholarships-online-registration');
+		$session = $this->request->getSession();
+        $session->delete('FamilyHead');
+		$session->delete('FamilyMembers');
+		$session->delete('Parichay');
+		$this->Message('स्कॉलरशिप आवेदन फॉर्म  सफलतापूर्वक साफ़ (हटाया) कर दिया गया है।');		
+		return $this->redirect(['action' => 'index']);			
+	}
+
+
 	public function apply(){	
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Scholarship Application");
-		$this->set('menu', 'parichay');
-		$this->set('submenu', 'scholarship-apply');
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-apply');
 		
 		//$this->loadModel('Scholarships'); // load the model
 		$scholarship = $this->Scholarships->newEmptyEntity();
@@ -184,8 +524,8 @@ class ScholarshipsController extends AppController
 	public function documents(){	
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Scholarship Application");
-		$this->set('menu', 'parichay');
-		$this->set('submenu', 'scholarship-apply');
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-apply');
 		
 		//$this->loadModel('ScholarshipDocuments'); // load the model
 		$scholarship = $this->Scholarships->newEmptyEntity();
@@ -333,7 +673,7 @@ class ScholarshipsController extends AppController
 
 	public function thankyou(){
 		$this->set("pageTitle","Thank You");
-		$this->set('menu', 'thankyou');
+		$this->set('menu', 'scholarships');
 	}
 
 	public function download($uniqueID=null){

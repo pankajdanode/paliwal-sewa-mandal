@@ -148,7 +148,10 @@ if($this->getRequest()->getParam('submenu')){
                     <?php echo htmlspecialchars_decode($this->Html->link('संविधान','/sanvidhan',['title'=>'संविधान','class'=>($menu == 'sanvidhan' ? 'active' : '')])); ?>
                 </li>
                 <li>
-                    <?php echo htmlspecialchars_decode($this->Html->link('मीडिया और समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('समाचार','/media-news',['title'=>'मीडिया और समाचार','class'=>($menu == 'media-news' ? 'active' : '')])); ?>
+                </li>
+                <li>
+                    <?php echo htmlspecialchars_decode($this->Html->link('स्कॉलरशिप','/scholarships',['title'=>'स्कॉलरशिप','class'=>($menu == 'scholarships' ? 'active' : '')])); ?>
                 </li>
                 <!--
                 <li>
