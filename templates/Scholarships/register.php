@@ -3,7 +3,7 @@ use Cake\Core\Configure;
 
 $session = $this->getRequest()->getSession();
 $isSubmit = false;
-$scholarshipData = $session->read('Scholarship'); print_r($scholarshipData); //exit;
+$scholarshipData = $session->read('Scholarship'); //print_r($scholarshipData); //exit;
 if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal'])){
   $personalInfo = $scholarshipData['Personal']; //print_r($personalInfo); //exit;  
 }
