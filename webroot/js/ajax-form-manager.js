@@ -242,8 +242,10 @@ const AjaxDelete = {
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#6c757d',
-            confirmButtonText: 'Yes, delete it!',
-            cancelButtonText: 'Cancel'
+            confirmButtonText: btn.dataset.confirmbuttontext || 'Yes, delete it!',
+            cancelButtonText: btn.dataset.cancelbuttontext || 'Cancel'
+            //confirmButtonText: 'Yes, delete it!',
+            //cancelButtonText: 'Cancel'
         });
 
         if (!result.isConfirmed) return;
