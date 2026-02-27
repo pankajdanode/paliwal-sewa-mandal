@@ -310,45 +310,7 @@ class ScholarshipsController extends AppController
 		}
 	}
 
-	public function addEditDocuments($id=null){
-		$session = $this->request->getSession();
-		$this->set("pageTitle", "Add Edit Family Head");
-		$this->set('menu', 'members');
-		$this->set('submenu', '');
-		//$getAuth = $this->Authentication->getIdentity();
-		//$userID = $getAuth->get('id'); //echo $userID; exit;
-
-		$scholarship = $this->Scholarships->newEmptyEntity();
-
-		if($this->request->is('post','put')){
-			$data = $this->request->getData();
-			//print_r($data); exit;
-			if (!empty($data)) {
-				$tempID=time();				
-				// Read existing family head from session
-				//$scholarshipDocuments = $session->read('ScholarshipDocuments');
-				if ($session->check('Scholarship.Documents')) {
-					$session->delete('Scholarship.Documents');
-				}
-				// Write updated array back to session
-				$session->write('Scholarship.Documents', $data);
-				if ($this->request->is('ajax')) {
-					return $this->response->withType('application/json')
-						->withStringBody(json_encode([
-							'status' => 'success',
-							'message' => 'Documents added successfully.'
-						]));
-				}
-			}
-			$this->response = $this->response->withStatus(422);
-		}
-
-		// IMPORTANT for modal
-		$this->viewBuilder()->setLayout('ajax');
-		$this->set(compact('scholarship'));
-	}
-
-
+	
 	public function submit(){	
 		//Configure::write('debug', 2);
 		$this->set("pageTitle","Submit Parichay Patra");
@@ -516,12 +478,12 @@ class ScholarshipsController extends AppController
 		}
         /* $session->delete('Scholarship.Personal');
 		$session->delete('Scholarship.Other');
-		$session->delete('Scholarship.Educational');
+		$session->delete('Scholarship.Educations');
 		$session->delete('Scholarship.Recommended');
 		$session->delete('Scholarship.Documents');	
 		$session->delete('Scholarship.unique_id');*/
 		$this->Message('स्कॉलरशिप आवेदन फॉर्म  सफलतापूर्वक साफ़ (हटाया) कर दिया गया है।');		
-		return $this->redirect(['action' => 'index']);			
+		return $this->redirect(['action' => 'register']);			
 	}
 
 

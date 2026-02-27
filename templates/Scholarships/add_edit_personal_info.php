@@ -3,7 +3,7 @@ use Cake\Core\Configure;
 
 $session = $this->getRequest()->getSession();
 $scholarshipData = $session->read('Scholarship'); //print_r($scholarshipData); //exit;
-if(isset($scholarshipData) && !empty($scholarshipData)){
+if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal'])){
   $personalInfo = $scholarshipData['Personal']; //print_r($personalInfo); //exit;
   $gotra = $personalInfo['gotra'] ?? '';
 
@@ -51,7 +51,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
             
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 g-3">
             
               <div class="col-md-6 form-group">
                 <div class="input-group">
@@ -72,7 +72,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
             
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 g-3">
 
             <div class="col-md-6 form-group">
                 <div class="input-group">
@@ -96,7 +96,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
           </div>
 
           
-          <div class="row mt-3">
+          <div class="row mt-3 g-3">
 
 
             <div class="col-md-6 form-group">
@@ -151,10 +151,11 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
 
 
           <div class="row mt-3 mb-5">
-             <div class="col-md-12 form-group">
+             <div class="col-md-6 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-list"></i></span>     
                       <?php echo $this->Form->input('marwad_gaon',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"राजस्थान  का  मूल गाव*",'escape' => false,'label'=>false,'required'=>false,'maxlength'=>100, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top",'title'=>"राजस्थान  का  मूल गाव", 'value'=>$personalInfo['marwad_gaon'] ?? '','id'=>'marwad_gaon']);?>
+                      <div class="invalid-feedback"></div>
                       
 
                     </div>

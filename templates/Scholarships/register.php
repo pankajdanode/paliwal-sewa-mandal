@@ -19,6 +19,12 @@ if(isset($scholarshipData['Educations']) && !empty($scholarshipData['Educations'
 if(isset($scholarshipData['Recommended']) && !empty($scholarshipData['Recommended'])){
   $recommended = $scholarshipData['Recommended']; //print_r($recommended); //exit;
 }
+
+/* if(isset($scholarshipData['Documents']) && !empty($scholarshipData['Documents'])){
+  $documents = $scholarshipData['Documents']; //print_r($documents); //exit;
+}*/
+
+
 if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) && isset($scholarshipData['Other']) && !empty($scholarshipData['Other']) && isset($scholarshipData['Educations']) && !empty($scholarshipData['Educations']) && isset($scholarshipData['Recommended']) && !empty($scholarshipData['Recommended'])){
   $isSubmit = true;
 }
@@ -71,6 +77,14 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
                 <?php if(isset($personalInfo) && !empty($personalInfo)){
                 $dob = date("d-m-Y", strtotime($personalInfo['date_of_birth']));
                 ?>
+                <input type="hidden" id="personalInfoSubmitted" value="true">
+
+                <?php 
+                if(isset($otherInfo) && !empty($otherInfo)){
+                ?>
+                <input type="hidden" id="otherSubmitted" value="true">
+                <?php } ?>
+
                 <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
 
                 
@@ -294,6 +308,7 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
                 <?php if(isset($educations) && !empty($educations)){
                 
                 ?>
+                <input type="hidden" id="educationsSubmitted" value="true">
                 <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
 
                 
@@ -442,6 +457,7 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
                 <?php if(isset($recommended) && !empty($recommended)){
                 
                 ?>
+                <input type="hidden" id="recommendedSubmitted" value="true">
                 <div id="collapseThree" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
 
                 
@@ -572,9 +588,10 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
                 
                   <div id="collapseFour" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                   <div class="accordion-body small">
-                    <h6>दस्तावेज़ों की सूची (List of Required Documents)  - महत्वपूर्ण निर्देश | कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें:</h6>                    
+                    <h6>दस्तावेज़ों की सूची (List of Required Documents)  - महत्वपूर्ण निर्देश | कृपया फॉर्म भरने से पहले नीचे दिए गए निर्देश ध्यानपूर्वक पढ़ें :</h6>                    
                     <ol class="list-group list-group-flush list-group-numbered">
-                      <li class="list-group-item">सभी दस्तावेज़ स्पष्ट, पढ़ने योग्य एवं वैध होने चाहिए ।  दस्तावेज़ निर्धारित प्रारूप (PDF / JPG / PNG) और निर्धारित आकार सीमा में ही अपलोड करें । </li>                       
+                      <li class="list-group-item">दस्तावेज़ अपलोड करने से पहले कृपया ऊपर दी गई सभी जानकारी पहले पूरी करें, जैसे कि व्यक्तिगत जानकारी, संपर्क विवरण, आय विवरण, शैक्षणिक जानकारी और सिफारिशकर्ता विवरण । </li>
+                      <li class="list-group-item">सभी दस्तावेज़ स्पष्ट, पढ़ने योग्य एवं वैध होने चाहिए ।  दस्तावेज़ निर्धारित प्रारूप (PDF / JPG / PNG) और निर्धारित आकार सीमा में ही अपलोड करें । प्रत्येक फ़ाइल का आकार 300 KB से अधिक नहीं होना चाहिए । </li>                       
                       <li class="list-group-item">प्रत्येक दस्तावेज़ स्वयं के नाम से संबंधित होना चाहिए ।  गलत, अपूर्ण या अस्पष्ट दस्तावेज़ होने पर आवेदन निरस्त किया जा सकता है । </li>
                       <li class="list-group-item">सभी दस्तावेज़ों की जानकारी आवेदन फॉर्म में भरी गई जानकारी से मेल खानी चाहिए ।  अंतिम सबमिट करने से पहले सभी अपलोड किए गए दस्तावेज़ों की जांच अवश्य करें । </li>
                       <li class="list-group-item"><b>दस्तावेज़ों की सूची</b> - ☑ मार्कशीट्स - (10वीं (दसवीं), 12वीं (बारहवीं), ☑ डिप्लोमा, ☑ स्नातक (डिग्री), ☑ स्नातकोत्तर (पीजी), आई.टी.आई., ☑ पॉलीटेक्निक), ☑ आय प्रमाण पत्र, ☑ पासपोर्ट साइज फोटो, ☑ आय प्रमाण पत्र, ☑ जाति प्रमाण पत्र (यदि लागू हो), ☑ बैंक पासबुक की कॉपी, ☑ निवास प्रमाण पत्र, ☑ स्कूल/कॉलेज बोनाफाइड सर्टिफिकेट, ☑ आपका हस्ताक्षर, ☑ पिता / माता का हस्ताक्षर, ☑ स्कूल / कॉलेज प्राचार्य का  हस्ताक्षर, ☑ सिफारिशकर्ता सम्मति पत्र, ☑ सिफारिशकर्ता का हस्ताक्षर, ☑ कोई अन्य प्रासंगिक दस्तावेज़</li>
@@ -605,14 +622,10 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
           <div class="input-group">
             <span class="input-group-text"><i class="bi bi-images"></i></span>
                       
-            <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" required="true" placeholder="Upload Files / Documents *" required="required" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
+            <input class="form-control form-control-sm" name="documents[]" multiple accept="image/*" id="files" type="file" required placeholder="Upload Files / Documents *" data-bs-toggle="tooltip" data-bs-placement="left" aria-label="Upload Files / Documents *" data-bs-original-title="Upload Files / Documents *">
                      
             <div class="invalid-feedback">
-              Upload Files / Documents.  Each file must not be greater than <b>300 KB</b> in size.
-            </div>
-
-            <div class="valid-feedback">
-              Looks good!
+              फ़ाइलें / दस्तावेज़ अपलोड करें । प्रत्येक फ़ाइल का आकार <b>300 KB</b> से अधिक नहीं होना चाहिए ।
             </div>
 
           </div> 
@@ -624,7 +637,7 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
         <div class="row mt-3">
 
                   <h5><i class="bi bi-search"></i> महत्वपूर्ण सलाह (Important Tips)</h5>
-                  <p>सभी विवरण ध्यान से भरें – गलती से आवेदन रद्द हो सकता है। दस्तावेज़ स्कैन करते समय स्पष्टता का ध्यान रखें। फॉर्म भरने की अंतिम तिथि से पहले आवेदन करें। रजिस्ट्रेशन नंबर या आवेदन संख्या सुरक्षित  रखें।                     
+                  <p>सभी विवरण ध्यान से भरें - गलती से आवेदन रद्द हो सकता है। दस्तावेज़ स्कैन करते समय स्पष्टता का ध्यान रखें। फॉर्म भरने की अंतिम तिथि से पहले आवेदन करें। रजिस्ट्रेशन नंबर या आवेदन संख्या सुरक्षित  रखें।                     
                   </p>  
                     
                   <h5>घोषणा (Declaration)</h5>
@@ -651,11 +664,12 @@ if(isset($scholarshipData['Personal']) && !empty($scholarshipData['Personal']) &
 
                 echo '&nbsp; &nbsp';
 
-                if($isSubmit){
-                  echo $this->Form->button(__('सबमिट करें'),['title'=>'सबमिट करें','class'=>'btn btn-lg btn-success btn-float']);
+                //if($isSubmit){
+                  //echo $this->Form->button(__('सबमिट करें'),['title'=>'सबमिट करें','class'=>'btn btn-lg btn-success btn-float']);
                   //echo htmlspecialchars_decode($this->Html->link('सबमिट करें','javascript:void(0);',['title'=>'सबमिट करें','class'=>'btn btn-lg btn-success btn-float', 'onclick'=>"confirmSubmit();"])); 
-                }
+                //}
                 ?>
+                <button type="submit" class="btn btn-lg btn-success btn-float">सबमिट करें</button>
               </div>
 
           </div>
@@ -673,82 +687,9 @@ echo $this->Html->script('/js/validations/scholarship_add_edit_personal_info.js'
 echo $this->Html->script('/js/validations/scholarship_add_edit_other_info.js'); 
 echo $this->Html->script('/js/validations/scholarship_add_edit_educations.js'); 
 echo $this->Html->script('/js/validations/scholarship_add_edit_recommended.js'); 
-echo $this->Html->script('/js/validations/scholarship_add_edit_documents.js'); 
- echo $this->Html->script('/js/scholarship_files.js');
+//echo $this->Html->script('/js/validations/scholarship_add_edit_documents.js'); 
+echo $this->Html->script('/js/scholarship_new.js');
 ?>
-
-<script type="text/javascript">
-const personal = <?php echo json_encode($scholarshipData['Personal']);?>;
-const other = <?php echo json_encode($scholarshipData['Other']);?>;
-const educations = <?php echo json_encode($scholarshipData['Educations']);?>;
-const recommended = <?php echo json_encode($scholarshipData['Recommended']);?>;
-//const documents = <?php //echo json_encode($scholarshipData['Documents']);?>;
-
-
-
-function confirmSubmit() {  
-  const countpersonal = Object.keys(personal || {}).length;
-  const countother = Object.keys(other || {}).length;
-  const counteducations = Object.keys(educations || {}).length;
-  const countrecommended = Object.keys(recommended || {}).length;  
-  const countdocuments = Object.keys(documents || {}).length;
-  alert(countpersonal); return false;
-  //alert(count);
-  if (countpersonal === 0) {
-    Swal.fire({
-      icon: 'error',
-      title: 'कोई परिवार सदस्य नहीं जोड़ा गया',
-      text: 'कृपया फॉर्म सबमिट करने से पहले कम से कम एक परिवार सदस्य जोड़ें।',
-    });
-    return; // Stop form submission
-  }
-
-  Swal.fire({
-    title: 'क्या आप सुनिश्चित हैं?',
-    text: 'क्या आप वाकई यह सभी स्कॉलरशिप आवेदन फॉर्म सबमिट करना चाहते हैं?',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'हाँ, सबमिट करें!',
-    cancelButtonText: 'रद्द करें',
-    customClass: {
-      confirmButton: 'btn btn-success me-2',
-      cancelButton: 'btn btn-secondary'
-    },
-    buttonsStyling: false
-  }).then((result) => {
-    if (result.isConfirmed) {              
-      window.location.href = `/scholarships/submit/`;
-    }
-  });
-
-}
-
-function confirmClearAll() {
-  //alert(keyId); return false;
-  Swal.fire({
-    title: 'क्या आप सुनिश्चित हैं?',
-    text: 'क्या आप यह पूरा स्कॉलरशिप आवेदन फॉर्म साफ़ करना चाहते हैं? ',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'हाँ, साफ़ करें',
-    cancelButtonText: 'रद्द करें',
-    customClass: {
-      confirmButton: 'btn btn-danger me-2',
-      cancelButton: 'btn btn-secondary'
-    },
-    buttonsStyling: false
-  }).then((result) => {
-    if (result.isConfirmed) {      
-      window.location.href = `/scholarships/clear/`;
-    }
-  });
-}
-
-
-</script>
-
-
-
 
 
 

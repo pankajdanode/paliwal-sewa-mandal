@@ -26,7 +26,7 @@ if(isset($scholarshipData['Other']) && !empty($scholarshipData['Other'])){
             
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3 g-2">
 
               <div class="col-md-6 form-group">
                 <div class="input-group">
@@ -54,7 +54,7 @@ if(isset($scholarshipData['Other']) && !empty($scholarshipData['Other'])){
 
           <div class="row mt-3">
 
-            <div class="col-md-6 form-group">
+            <div class="col-md-12 form-group">
                 <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-list"></i></span>                      
 
@@ -64,23 +64,26 @@ if(isset($scholarshipData['Other']) && !empty($scholarshipData['Other'])){
                   </div>
               </div>
 
-              <div class="col-md-6 form-group">
-                  <div class="input-group">
-                      <span class="input-group-text"><i class="bi bi-person"></i></span>
-                      <?php echo $this->Form->input('annual_income',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"वार्षिक पारिवारिक आय (Annual Family Income):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$otherInfo['annual_income'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"वार्षिक पारिवारिक आय", 'id'=>'annual_income']);?>
-                      <div class="invalid-feedback"></div>
-                  </div>
-                
-              </div>
+              
                        
           </div>
 
           
-          <div class="row mt-3">
+          <div class="row mt-3 g-2">
+
+            <div class="col-md-6 form-group">
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <?php echo $this->Form->input('annual_income',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"वार्षिक पारिवारिक आय (Annual Family Income):",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$otherInfo['annual_income'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"वार्षिक पारिवारिक आय", 'id'=>'annual_income']);?>
+                  <div class="invalid-feedback"></div>
+                </div>
+                
+            </div>
 
             <div class="col-md-6 form-group">
 
               <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <?php echo $this->Form->input('other_family_members_income',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"परिवार के अन्य व्यक्तीयो कि आय (Other Family Members Income)",'escape' => false,'label'=>false,'required'=>true,'maxlength'=>100, 'value'=>$otherInfo['other_family_members_income'] ?? '','data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"परिवार के अन्य व्यक्तीयो कि आय", 'id'=>'other_family_members_income']);?>
                 <div class="invalid-feedback"></div>
               </div>               
@@ -92,7 +95,7 @@ if(isset($scholarshipData['Other']) && !empty($scholarshipData['Other'])){
           <h5 class="mt-3">बैंक विवरण (Bank Details)</h5>
 
 
-          <div class="row mt-3">
+          <div class="row mt-3 g-2">
              <div class="col-md-6 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>
@@ -114,7 +117,7 @@ if(isset($scholarshipData['Other']) && !empty($scholarshipData['Other'])){
 
           </div>
 
-          <div class="row mt-3">
+          <div class="row mt-3 g-2">
              <div class="col-md-6 form-group">
                     <div class="input-group">
                       <span class="input-group-text"><i class="bi bi-person"></i></span>

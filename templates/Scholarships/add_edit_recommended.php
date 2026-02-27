@@ -17,7 +17,7 @@ $semester = Configure::read('semester');
 
 <?php echo $this->Form->create($scholarship, ['id'=>'recommendedForm', 'name'=>'recommendedForm', 'data-validation' => 'scholarship-recommended']); ?>
 
-          <div class="row mb-3">          
+        <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>
               <?php echo $this->Form->input('name',['templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm', 'placeholder'=>"सिफारिशकर्ता का नाम",'escape' => false,'label'=>false,'required'=>true,'data-placement'=>"top" ,'data-toggle'=>"tooltip",'data-original-title'=>"सिफारिशकर्ता का नाम", 'id'=>"name", 'value'=>$recommended[$id]['name'] ?? '' ]);?>

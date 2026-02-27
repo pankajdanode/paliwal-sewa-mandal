@@ -17,7 +17,7 @@ $semester = Configure::read('semester');
 
 <?php echo $this->Form->create($scholarship, ['id'=>'educationsForm', 'name'=>'educationsForm', 'data-validation' => 'scholarship-educations']); ?>
 
-          <div class="row mb-3">          
+        <div class="row mb-3">          
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>              
               <?php echo $this->Form->input('education_level', array('type'=>'select', 'label'=>false, 'div' => false,'class'=>'form-control select','options'=>$education_level,'empty'=>' -- शिक्षा स्तर (Class / Course) -- ','id'=>'education_level','required'=>true, 'value'=>$educations[$id]['education_level'] ?? '', 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"top", 'title'=>"शिक्षा स्तर (Class / Course)"));  ?>
@@ -34,7 +34,7 @@ $semester = Configure::read('semester');
             </div>          
         </div>
 
-        <div class="row mb-3">   
+        <div class="row mb-3 g-2">   
           
           <div class="col-md-6 form-group">       
             <div class="input-group">
@@ -54,7 +54,7 @@ $semester = Configure::read('semester');
           </div>   
         </div>
 
-        <div class="row mb-3">  
+        <div class="row mb-3 g-2">  
           <div class="col-md-6 form-group">        
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-person"></i></span>

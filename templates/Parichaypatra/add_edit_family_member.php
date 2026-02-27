@@ -42,7 +42,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
 
         
 
-        <div class="row mb-3">  
+        <div class="row mb-3  g-2">  
             
             <div class="col-sm-6">
 
@@ -63,7 +63,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
 
         </div>
 
-        <div class="row mb-3">  
+        <div class="row mb-3  g-2">  
 
             <div class="col-sm-6">            
               <div class="input-group">

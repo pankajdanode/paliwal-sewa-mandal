@@ -35,7 +35,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
         <div class="row gy-4">
 
-          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-12 content" data-aos="fade-up" data-aos-delay="100">
             <!-- <p class="who-we-are">शैक्षणिक सहायता</p> -->
             <h3>पालीवाल सेवा मंडल मुख्य रूप से युवा वर्ग के लिए निम्न सेवाएँ प्रदान करता है:</h3>
             <p class="fst-italic">
@@ -51,22 +51,22 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
           </div>
 
-          <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
-            <div class="row gy-4">
-              <div class="col-lg-6">                
-                <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-portrait-1.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+          <div class="col-lg-12 about-images " data-aos="fade-up" data-aos-delay="200">
+            <div class="row gy-4 justify-content-center text-center">
+              <div class="col-lg-12">                
+                <?php echo htmlspecialchars_decode($this->Html->image('/img/logo-main.png', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"60px", 'width'=>"")));?>
               </div>
-              <div class="col-lg-6">
+               <!--<div class="col-lg-6">
                 <div class="row gy-4">
                   <div class="col-lg-12">                    
-                    <?php echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-8.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
+                    <?php //echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-8.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
                   </div>
-                  <!--<div class="col-lg-12">
+                 <div class="col-lg-12">
                     
                     <?php //echo htmlspecialchars_decode($this->Html->image('/invent/assets/img/about/about-12.webp', array('class'=>'img-fluid', 'alt' => '', 'title' => '', 'height'=>"", 'width'=>"")));?>
-                  </div>-->
+                  </div>
                 </div>
-              </div>
+              </div> -->
             </div>
 
           </div>
