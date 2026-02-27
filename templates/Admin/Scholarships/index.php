@@ -21,7 +21,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
         <div class="col-md-4 text-end">
 
-         <?php echo $this->Html->link('<i class="bi bi-plus"></i> Apply', '///',['class' => 'btn btn-sm btn-primary ','escape' => false]); ?> &nbsp;
+         <?php echo $this->Html->link('<i class="bi bi-plus"></i> Apply', '/scholarships/register/',['class' => 'btn btn-sm btn-primary ','escape' => false, 'target'=>"_blank"]); ?> &nbsp;
           
           <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])); ?>
           
