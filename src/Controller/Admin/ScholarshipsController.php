@@ -96,6 +96,17 @@ class ScholarshipsController extends AppController
         $this->set(compact('scholarships','search','statusMap'));
     }
 
+    public function view($id=null){	
+		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Family Head Details");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');		
+		$scholarship = $this->Scholarships->find()->where(['Scholarships.id' => $id])->contain(['ScholarshipDocuments', 'ScholarshipEducations', 'ScholarshipRecommendations'])->first();
+		// IMPORTANT for modal		
+		$this->set(compact('scholarship'));
+	}
+
     public function edit($id = null){
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Edit Scholarship");

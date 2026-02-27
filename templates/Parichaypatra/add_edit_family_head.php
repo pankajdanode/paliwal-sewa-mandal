@@ -39,7 +39,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
             
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3  g-2">
             
               <div class="col-md-6 form-group">
                 <div class="input-group">
@@ -60,7 +60,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
             
           </div>
 
-          <div class="row mb-3">
+          <div class="row mb-3  g-2">
 
             <div class="col-md-6 form-group">
                 <div class="input-group">
@@ -83,7 +83,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
                        
           </div>
 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
 
 
                   <div class="col-md-6 form-group">
@@ -110,7 +110,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
           </div>
 
 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
 
 
             <div class="col-md-6 form-group">
@@ -181,7 +181,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
                   <h5>पूर्ण डाक पता </h5>
           </div>
 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
 
 
             <div class="col-md-6 form-group">
@@ -208,7 +208,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
           </div>
 
                 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
 
                   
 
@@ -240,7 +240,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
 
           </div>
 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
 
             <div class="col-md-12 form-group">
               <div class="input-group">
@@ -254,7 +254,7 @@ if (isset($gotra) && !empty($gotra) && array_key_exists($gotra, $upjatisHindi)) 
 
           </div>
 
-          <div class="row mt-3">
+          <div class="row mt-3  g-2">
           
                   <div class="col-md-6 form-group">
                     <div class="input-group">

@@ -77,13 +77,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <i class="bi bi-gear"></i>
               </div>
               <div class="feature-content">
-                 <?php echo htmlspecialchars_decode($this->Html->link('<h3 class="feature-title">शैक्षणिक सहायता</h3>','/scholarships/',['title'=>'शैक्षणिक सहायता','class'=>''])); ?>
+                 <?php echo htmlspecialchars_decode($this->Html->link('<h3 class="feature-title">शैक्षणिक सहायता</h3>','/scholarships/',['title'=>'शैक्षणिक सहायता','class'=>'text-blue'])); ?>
 
                 <!-- <h3 class="feature-title">शैक्षणिक सहायता</h3>-->
                 <p class="feature-text">युवाओं के लिए छात्रवृत्तियाँ, कोचिंग, और करियर मार्गदर्शन।
                   <!-- Scholarships, coaching, and career guidance for youth.-->
                 </p>
-                 <?php echo htmlspecialchars_decode($this->Html->link('ऑनलाइन पंजीकरण <i class="bi bi-arrow-right"></i>','/scholarships/apply',['title'=>'ऑनलाइन पंजीकरण','class'=>'btn-service'])); ?>
+                 <?php echo htmlspecialchars_decode($this->Html->link('ऑनलाइन पंजीकरण <i class="bi bi-arrow-right"></i>','/scholarships/register',['title'=>'ऑनलाइन पंजीकरण','class'=>'btn-service'])); ?>
               </div>
             </div>
           </div>

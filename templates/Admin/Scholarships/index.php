@@ -20,8 +20,10 @@ $userData = $session->read('User'); //print_r($userData); exit;
         </div>
 
         <div class="col-md-4 text-end">
+
+         <?php echo $this->Html->link('<i class="bi bi-plus"></i> Apply', '///',['class' => 'btn btn-sm btn-primary ','escape' => false]); ?> &nbsp;
           
-          <?= htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])) ?>
+          <?php echo htmlspecialchars_decode($this->Html->link('<i class="bi bi-file-earmark-spreadsheet"></i> Export All (CSV)', ['action' => 'export', 'xlsx'], ['class' => 'btn btn-sm btn-success ms-2'])); ?>
           
         </div>
 
@@ -57,7 +59,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
     <div class="table-responsive">
       <table class="table table-bordered table-striped table-hover align-middle">
-        <thead class="table-primary">
+        <thead class="table-secondary">
           <tr>
             <th width="5%"><?= $this->Paginator->sort('Scholarships.id', 'S.N') ?></th>
             <th width="15%"><?= $this->Paginator->sort('Scholarships.unique_id', 'Unique ID') ?></th>
@@ -76,6 +78,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
               $uniqueID = $s->unique_id; 
               $isApproved = ((int)($s->status ?? 0)===1);
 
+              $view = $this->Html->link('<i class="bi bi-search"></i> View', 'javascript:void(0)', ['class' => 'dropdown-item ajax-modal','data-url' => $this->Url->build(['action' => 'view', $sid]), 'data-title' => 'View - '.$s->student_name, 'escape' => false]);
+
               $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i> Edit',['action' => 'edit', $sid], ['class' => 'dropdown-item', 'title'=>'Edit']));
 
               $download = htmlspecialchars_decode($this->Html->link('<i class="bi bi-download"></i> Download' , '/scholarships/download/'.$uniqueID, ['class' => 'dropdown-item']));
@@ -86,8 +90,14 @@ $userData = $session->read('User'); //print_r($userData); exit;
             ?>
               <tr>
                 <td><?= h($sid) ?></td>
-                <td><?php echo htmlspecialchars_decode($this->Html->link($s->unique_id, '/scholarships/download/'.$uniqueID, ['class' => '', 'title'=>'Download'])); ?></td>
-                <td><?= h($s->student_name ?? '') ?></td>
+                <td>
+                  <?php 
+                  echo $this->Html->link($s->unique_id, 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $sid]), 'data-title' => 'View - '.$s->student_name, 'escape' => false]);
+                  //echo htmlspecialchars_decode($this->Html->link($s->unique_id, '/scholarships/download/'.$uniqueID, ['class' => '', 'title'=>'Download'])); ?>
+                </td>
+                <td><?php 
+                echo $this->Html->link($s->student_name, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $sid]), 'data-title' => 'View - '.$s->student_name, 'escape' => false]); 
+                //echo h($s->student_name ?? ''); ?></td>
                 <td><?= h($s->email ?? '') ?></td>
                 <td><?= h($s->mobile ?? '') ?></td>
                 <td><?= h(($statusMap[$s->status] ?? '')) ?></td>
@@ -99,6 +109,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                     </button>
 
                     <ul class="dropdown-menu">
+                      <li><?php echo $view;?></li>
                       <li><?php echo $download;?></li>
                       <li><?php echo $edit;?></li>
                       <li><?php echo $delete;?></li>

@@ -50,22 +50,448 @@ class ScholarshipsController extends AppController
     }
 	public function beforeFilter(EventInterface $event): void{
 		parent::beforeFilter($event);
-		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio']);
+		$this->Authentication->addUnauthenticatedActions(['index','apply','documents','clearParichayPatra','emptyTempDir','thankyou','download','readableFileSize','uploadfileminio', 'register', 'addEditPersonalInfo', 'addEditOtherInfo', 'addEditEducations', 'deleteEducations', 'addEditRecommended', 'deleteRecommended', 'addEditDocuments', 'submit', 'clear']);
 	}
     
 	public function index(){		
         //$this->request->getSession()->write('Auth.user.name', 'Pankaj');
 		$this->set('pageTitle', 'Scholarship');
-		$this->set('menu', 'scholarship');
+		$this->set('menu', 'scholarships');
         return $this->render();
 
     }
 
+	public function register(){
+		$session = $this->request->getSession();	
+		$this->set("pageTitle","Scholarship Online Registration");
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-online-registration');	
+		$scholarship = $session->read('Scholarship');		
+			
+		/* $scholarshipPersonal = $session->read('Scholarship.Personal');
+		$scholarshipOther = $session->read('Scholarship.Other');
+		$scholarshipEducational = $session->read('Scholarship.Educational');
+		$scholarshipRecommended = $session->read('Scholarship.Recommended');
+		$scholarshipDocuments = $session->read('Scholarship.Documents'); */
+	}
+
+	public function addEditPersonalInfo($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$scholarship = $this->Scholarships->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				$tempID=time();				
+				// Read existing family head from session
+				if ($session->check('Scholarship.Personal')) {
+					$session->delete('Scholarship.Personal');
+				}
+				// Write updated array back to session
+				$session->write('Scholarship.Personal', $data);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'व्यक्तिगत जानकारी सफलतापूर्वक सहेजा गया । '
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('scholarship'));
+	}
+
+	public function addEditOtherInfo($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$scholarship = $this->Scholarships->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				$tempID=time();				
+				// Read existing family head from session
+				if ($session->check('Scholarship.Other')) {
+					$session->delete('Scholarship.Other');
+				}
+				// Write updated array back to session
+				$session->write('Scholarship.Other', $data);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'संपर्क, परिवारिक, बैंक विवरण सफलतापूर्वक सहेजा गया ।'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('scholarship'));
+	}
+	
+
+	public function addEditEducations($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$scholarship = $this->Scholarships->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				// Read existing members
+				
+				$educations = $session->read('Scholarship.Educations') ?? [];
+				/* EDIT MEMBER */
+				if (!empty($id)){
+					// if member exists → replace it
+					if ($session->check("Scholarship.Educations.$id")) {
+						$educations[$id] = $data;
+					}
+				}
+				/* ADD NEW MEMBER */
+				else {
+					// temp unique id (better than time())
+					$tempID = uniqid();
+					$educations[$tempID] = $data;
+				}
+
+				// save back
+				$session->write('Scholarship.Educations', $educations);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'शैक्षणिक विवरण (Educational Details) सफलतापूर्वक सहेजा गया |'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('scholarship','id'));
+	}
+
+	
+	public function deleteEducations($id){		
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$session = $this->request->getSession();
+		try {
+			// Read existing members
+			$familyMembers = $session->read('Scholarship.Educations') ?? [];			
+			if (!empty($id)){
+				// if member exists → delete it from session
+				if ($session->check("Scholarship.Educations.$id")) {
+					$session->delete("Scholarship.Educations.$id");
+					return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'शैक्षणिक विवरण (Educational Details) सफलतापूर्वक हटाया गया।'
+					]));
+				}
+			}
+			throw new \Exception('रिकॉर्ड हटाया नहीं जा सका।');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	public function addEditRecommended($id=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Add Edit Family Head");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$getAuth = $this->Authentication->getIdentity();
+		//$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$scholarship = $this->Scholarships->newEmptyEntity();
+
+		if($this->request->is('post','put')){
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data)) {
+				// Read existing members
+				$recommended = $session->read('Scholarship.Recommended') ?? [];
+				/* EDIT MEMBER */
+				if (!empty($id)){
+					// if member exists → replace it
+					if ($session->check("Scholarship.Recommended.$id")) {
+						$recommended[$id] = $data;
+					}
+				}
+				/* ADD NEW MEMBER */
+				else {
+					// temp unique id (better than time())
+					$tempID = uniqid();
+					$recommended[$tempID] = $data;
+				}
+
+				// save back
+				$session->write('Scholarship.Recommended', $recommended);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'सिफारिशकर्ता विवरण (Recommended By Details) सफलतापूर्वक सहेजा गया |'
+						]));
+				}
+			}
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('scholarship','id'));
+	}
+
+	public function deleteRecommended($id){		
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$session = $this->request->getSession();
+		try {
+			// Read existing members
+			$recommended = $session->read('Scholarship.Recommended') ?? [];			
+			if (!empty($id)){
+				// if member exists → delete it from session
+				if ($session->check("Scholarship.Recommended.$id")) {
+					$session->delete("Scholarship.Recommended.$id");
+					return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'सिफारिशकर्ता विवरण (Recommended By Details) सफलतापूर्वक हटाया गया । '
+					]));
+				}
+			}
+			throw new \Exception('रिकॉर्ड हटाया नहीं जा सका । ');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	
+	public function submit(){	
+		//Configure::write('debug', 2);
+		$this->set("pageTitle","Submit Parichay Patra");
+		$this->set('menu', 'parichay');
+		$this->set('submenu', 'parichay-online-registration');
+		$session = $this->request->getSession();
+		$sessionData  = $session->read('Scholarship');
+
+		$scholarship = $this->Scholarships->newEmptyEntity();
+
+		if($this->request->is('post')){
+			//echo Time::now(); exit;
+			$data = $this->request->getData();
+			$minio = new MinioService();
+			//print_r($data); echo '<br><br>'; //exit;
+			//print_r($sessionData); exit;
+			if(!empty($data)) {				
+				$flag=true;
+				$msg='';
+				//echo Time::now(); exit;
+				$scholarshipData = $data;				
+				if(!empty($sessionData)) {
+					//print_r($scholarshipData); exit;
+					if (!empty($sessionData['Personal']) && !empty($sessionData['Other'])){
+						//print_r($sessionData['Personal']); echo '<br>'; 
+						//print_r($sessionData['Other']); exit;
+						if (!empty($sessionData['Personal']['date_of_birth'])) {
+							$dob = \DateTime::createFromFormat('d-m-Y', $sessionData['Personal']['date_of_birth']);
+							if($dob){
+								$scholarshipData['date_of_birth'] = $dob->format('Y-m-d');
+							}
+						}
+						$scholarshipData['student_name'] = $sessionData['Personal']['student_name'];
+						$scholarshipData['parents_name'] = $sessionData['Personal']['parents_name'];
+						$scholarshipData['gender'] = $sessionData['Personal']['gender'];
+						$scholarshipData['age'] = $sessionData['Personal']['age'];
+						$scholarshipData['blood_group'] = $sessionData['Personal']['blood_group'];
+						$scholarshipData['gotra'] = $sessionData['Personal']['gotra'];
+						$scholarshipData['upjati'] = $sessionData['Personal']['upjati'];
+						$scholarshipData['marwad_gaon'] = $sessionData['Personal']['marwad_gaon'];
+						$scholarshipData['student_address'] = $sessionData['Other']['student_address'];
+						$scholarshipData['email'] = $sessionData['Other']['email'];
+						$scholarshipData['mobile'] = $sessionData['Other']['mobile'];
+						$scholarshipData['income_source'] = $sessionData['Other']['income_source'];
+						$scholarshipData['annual_income'] = $sessionData['Other']['annual_income'];
+						$scholarshipData['other_family_members_income'] = $sessionData['Other']['other_family_members_income'];
+						$scholarshipData['bank_account_name'] = $sessionData['Other']['bank_account_name'];
+						$scholarshipData['bank_name'] = $sessionData['Other']['bank_name'];
+						$scholarshipData['bank_account_number'] = $sessionData['Other']['bank_account_number'];
+						$scholarshipData['bank_ifsc_code'] = $sessionData['Other']['bank_ifsc_code'];
+						$scholarshipData['bank_branch_address'] = $sessionData['Other']['bank_branch_address'];
+
+						
+					}
+					
+					
+					if (isset($sessionData['Educations']) && !empty($sessionData['Educations'])) {
+						//print_r($sessionData['Educations']); exit;
+						$edsdata = [];
+						foreach ($sessionData['Educations'] as $val) {
+							//$decoded = json_decode($val, true);
+							if (isset($val[0])) {
+								$edsdata[] = $val[0];
+							} else {
+								$edsdata[] = $val; 
+							}
+						}
+						$scholarshipData['scholarship_educations'] = $edsdata;
+						//unset($scholarshipData['eds']);						
+					}
+					if (isset($sessionData['Recommended']) && !empty($sessionData['Recommended'])) {
+						//print_r($sessionData['Recommended']); exit;
+						$rbdata = [];
+						foreach ($sessionData['Recommended'] as $val) {
+							//$decoded = json_decode($val, true);
+							if (isset($val[0])) {
+								$rbdata[] = $val[0];
+							} else {
+								$rbdata[] = $val; 
+							}
+						}
+						$scholarshipData['scholarship_recommendations'] = $rbdata;
+						//unset($scholarshipData['rbs']);
+					}
+
+					$savedFiles = [];
+					if(isset($scholarshipData['documents']) && !empty($scholarshipData['documents'])){											
+						$uploadedFiles = $scholarshipData['documents'];	
+						foreach ($uploadedFiles as $file) {
+							//print_r($file);
+							if($file && !$file->getError()) {
+								$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'scholarships'
+								);
+								//echo $publicUrl; exit;
+								$filename = basename($publicUrl);
+								$originalName = $file->getClientFilename();
+								//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+								$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+								$fileType = $file->getClientMediaType();
+								$fileSize = $file->getSize();
+								//$file->moveTo($dirTemp.DS.$filename);			
+								$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize];	
+							}
+							
+						}
+						//print_r($savedFiles); exit;						
+						$scholarshipData['scholarship_documents'] = $savedFiles;
+						unset($scholarshipData['documents']);
+					}
+
+					//print_r($scholarshipData); exit;
+
+					$scholarship = $this->Scholarships->patchEntity($scholarship, $scholarshipData, [
+					'associated' => ['ScholarshipEducations', 'ScholarshipRecommendations', 'ScholarshipDocuments']]);
+					$scholarship->status = 2;				
+					$scholarship->is_deleted = 0;
+					//$user->created = Time::now();
+					//$user->modified = Time::now();
+					if ($this->Scholarships->save($scholarship)) {
+						//print_r($scholarship); exit;
+						$scholarshipId = $scholarship->id;	
+						$session->delete('Scholarship.Personal');
+						$session->delete('Scholarship.Other');
+						$session->delete('Scholarship.Educations');
+						$session->delete('Scholarship.Recommended');
+						//$session->delete('Scholarship.Documents');			
+
+						$session->write('Scholarship.unique_id', $scholarship->unique_id);
+						// Send Email Notification to Member and Admin
+						try {
+							
+							$this->getMailer('User')->send('scholarship', [$scholarship]); 
+							$this->getMailer('User')->send('scholarshiptoadmin', [$scholarship]);  
+							         
+							
+						} catch (\Exception $e) {
+							//$this->Flash->success(__('<div class="alert alert-error" role="alert">Email could not be sent: ' . $e->getMessage().'</div>'));
+						}
+						$msg ='स्कॉलरशिप आवेदन फॉर्म सफलतापूर्वक सहेजा गया है ।';
+						$this->Message($msg);
+						//$session->delete('UserScholarshipData');
+						return $this->redirect(['action' => 'thankyou']);
+					}
+					$this->Message('स्कॉलरशिप आवेदन फॉर्म सहेजा नहीं जा सका। कृपया पुनः प्रयास करें ।',0);
+				}	
+				$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें । ',0);
+			}	
+			$this->Message('स्कॉलरशिप आवेदन फॉर्म विवरण सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।',0);	
+		}else{
+			return $this->redirect(['action' => 'register']);
+		}
+		
+	}
+
+	public function clear(){	
+		$this->set("pageTitle","Submit Parichay Patra");
+		$this->set('menu', 'register');
+		$this->set('submenu', 'scholarships-online-registration');
+		$session = $this->request->getSession();
+		if ($session->check('Scholarship')) {
+			$session->delete('Scholarship');
+		}
+        /* $session->delete('Scholarship.Personal');
+		$session->delete('Scholarship.Other');
+		$session->delete('Scholarship.Educations');
+		$session->delete('Scholarship.Recommended');
+		$session->delete('Scholarship.Documents');	
+		$session->delete('Scholarship.unique_id');*/
+		$this->Message('स्कॉलरशिप आवेदन फॉर्म  सफलतापूर्वक साफ़ (हटाया) कर दिया गया है।');		
+		return $this->redirect(['action' => 'register']);			
+	}
+
+
 	public function apply(){	
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Scholarship Application");
-		$this->set('menu', 'parichay');
-		$this->set('submenu', 'scholarship-apply');
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-apply');
 		
 		//$this->loadModel('Scholarships'); // load the model
 		$scholarship = $this->Scholarships->newEmptyEntity();
@@ -184,8 +610,8 @@ class ScholarshipsController extends AppController
 	public function documents(){	
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Scholarship Application");
-		$this->set('menu', 'parichay');
-		$this->set('submenu', 'scholarship-apply');
+		$this->set('menu', 'scholarships');
+		$this->set('submenu', 'scholarships-apply');
 		
 		//$this->loadModel('ScholarshipDocuments'); // load the model
 		$scholarship = $this->Scholarships->newEmptyEntity();
@@ -333,7 +759,7 @@ class ScholarshipsController extends AppController
 
 	public function thankyou(){
 		$this->set("pageTitle","Thank You");
-		$this->set('menu', 'thankyou');
+		$this->set('menu', 'scholarships');
 	}
 
 	public function download($uniqueID=null){
