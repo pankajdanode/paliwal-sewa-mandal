@@ -172,6 +172,14 @@ const AjaxModal = {
 
     autoInit(container) {
 
+        /* INIT HANDLERS (RUN ON LOAD) */
+        container.querySelectorAll('[data-init]').forEach(el => {
+            const fn = el.dataset.init;
+            if (window.ModalBehaviors?.[fn]) {
+                window.ModalBehaviors[fn](null, el, container);
+            }
+        });
+    
         /* CHANGE HANDLERS */
         container.querySelectorAll('[data-change]').forEach(el => {
             const fn = el.dataset.change;

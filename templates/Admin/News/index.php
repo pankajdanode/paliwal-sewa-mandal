@@ -25,13 +25,14 @@ $userData = $session->read('User'); //print_r($userData); exit;
           </ol>
         </div>
         <div class="col-md-4 text-end">
-          <?= htmlspecialchars_decode(
+          <?php echo $this->Html->link('<i class="bi bi-plus"></i> Add New', 'javascript:void(0)',['class' => 'btn btn-sm btn-primary ajax-modal', 'data-url' => $this->Url->build(['action' => 'add']), 'data-title' => 'Add News and Media', 'data-form' => 'news','escape' => false]); ?>
+          <?php /*echo htmlspecialchars_decode(
               $this->Html->link(
                   '<i class="bi bi-plus"></i> Add',
                   '/admin/news/add/',
                   ['class' => 'btn btn-sm btn-primary']
               )
-          ); ?>
+          );*/ ?>
         </div>
       </div>
     </div>
@@ -98,13 +99,24 @@ $userData = $session->read('User'); //print_r($userData); exit;
             ?>
             <?php foreach ($news as $news): 
               $newsID = $news->id;
-              $view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $newsID], ['class' => 'btn btn-sm btn-info']));
-              $edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $newsID], ['class' => 'btn btn-sm btn-warning'])); 
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$newsID.');']));            
+
+              $viewTitle = $this->Html->link($news->title, 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
+
+              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
+
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $newsID]), 'data-title' => 'Edit News', 'data-form' => 'familyHead','escape' => false]);
+              
+              $addimages = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addFamilyMember', $newsID]), 'data-title' => 'Add Images - '.$news->title, 'data-form' => 'familyMember','escape' => false]); 
+             
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $newsID]), 'data-title'=>"Delete News", 'data-text'=>"This record will be permanently deleted"]));
+
+              //$view = htmlspecialchars_decode($this->Html->link('<i class="bi bi-search"></i>', ['action' => 'view', $newsID], ['class' => 'btn btn-sm btn-info']));
+              //$edit = htmlspecialchars_decode($this->Html->link('<i class="bi bi-pencil"></i>', ['action' => 'edit', $newsID], ['class' => 'btn btn-sm btn-warning'])); 
+              //$delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger', 'onclick'=>'confirmdelete('.$newsID.');']));            
             ?>
             <tr>
               <td><?= h($news->id) ?></td>
-              <td><?php echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => ''])); ?></td>
+              <td><?php echo $viewTitle; //echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => ''])); ?></td>
               <td>
                 <?php if(isset($news->news_images) && !empty($news->news_images)){
                   //print_r($news->news_images);
@@ -118,7 +130,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <td><?= $news->event_date->format('d-M-Y') ?></td>
 
               <td><?= $news->created->format('d-M-Y') ?></td>
-              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> </td>
+              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$addimages.'&nbsp;'.$delete;?> </td>
             </tr>
             <?php endforeach; ?>
             <?php else: ?>
@@ -150,42 +162,6 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
 
-
-
-<!-- SweetAlert2 START -->
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- SweetAlert2 END -->
-
-<script type="text/javascript">
-   
-  (() => {
-    'use strict';    
-      
-  
-
-  })();
-
-function confirmdelete(newsID) {
-  Swal.fire({
-    title: 'Are you sure?',
-    text: 'Delete this New? This action cannot be undone.',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonText: 'Yes, delete',
-    cancelButtonText: 'Cancel',
-    customClass: {
-      confirmButton: 'btn btn-danger me-2',
-      cancelButton: 'btn btn-secondary'
-    },
-    buttonsStyling: false
-  }).then((result) => {
-    if (result.isConfirmed) {
-      window.location.href = `/admin/news/delete/`+newsID;
-    }
-  });
-}
-
-</script>
-
+<?php 
+echo $this->Html->script('/js/validations/news-add-edit.js');
+?>

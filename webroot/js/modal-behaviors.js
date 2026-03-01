@@ -87,5 +87,230 @@ window.ModalBehaviors = {
         if (!source || !target) return;
 
         target.value = el.checked ? source.value : '';
+    },
+
+    galleryUploader(e, el, root) {
+
+        const fileInput = el;
+        const preview = root.querySelector('#preview');
+        const dropzone = root.querySelector('[data-dropzone]');
+
+        if (!fileInput || !preview) return;
+
+        let files = [];
+
+        const MAX_FILES = 10;
+        const MAX_SIZE_MB = 5;
+        const COMPRESS_WIDTH = 1600;
+
+        /* ---------- DRAG DROP ---------- */
+
+        if (dropzone) {
+
+            dropzone.addEventListener('dragover', e => {
+                e.preventDefault();
+                dropzone.classList.add('border-primary');
+            });
+
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('border-primary');
+            });
+
+            dropzone.addEventListener('drop', e => {
+
+                e.preventDefault();
+                dropzone.classList.remove('border-primary');
+
+                handleFiles(e.dataTransfer.files);
+            });
+        }
+
+        /* ---------- FILE INPUT ---------- */
+
+        fileInput.addEventListener('change', e => {
+            handleFiles(e.target.files);
+        });
+
+        /* ---------- HANDLE FILES ---------- */
+
+        async function handleFiles(selectedFiles){
+
+            const MAX_SIZE = 300 * 1024; // 300 KB
+
+            for (let file of selectedFiles){
+
+                if(file.size > MAX_SIZE){
+                    alert(`${file.name} must be less than 300 KB`);
+                    continue;
+                }
+
+                if(files.length >= MAX_FILES){
+                    alert(`Maximum ${MAX_FILES} images allowed`);
+                    break;
+                }
+
+                if(file.size > MAX_SIZE_MB * 1024 * 1024){
+                    alert(`${file.name} exceeds ${MAX_SIZE_MB}MB`);
+                    continue;
+                }
+
+                const compressed = await compressImage(file);
+                files.push(compressed);
+            }
+
+            updateInputFiles();
+            render();
+        }
+
+        /* ---------- COMPRESS IMAGE ---------- */
+
+        function compressImage(file){
+
+            return new Promise(resolve => {
+
+                const img = new Image();
+                const reader = new FileReader();
+
+                reader.onload = e => {
+
+                    img.src = e.target.result;
+
+                    img.onload = () => {
+
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+
+                        let width = img.width;
+                        let height = img.height;
+
+                        if(width > COMPRESS_WIDTH){
+                            height = height * (COMPRESS_WIDTH / width);
+                            width = COMPRESS_WIDTH;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        ctx.drawImage(img,0,0,width,height);
+
+                        canvas.toBlob(blob => {
+
+                            const newFile = new File(
+                                [blob],
+                                file.name,
+                                { type:'image/jpeg', lastModified:Date.now() }
+                            );
+
+                            resolve(newFile);
+
+                        },'image/jpeg',0.75); // ~70% compression
+                    };
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ---------- UPDATE INPUT ---------- */
+
+        function updateInputFiles(){
+
+            const dt = new DataTransfer();
+
+            files.forEach(file => dt.items.add(file));
+
+            fileInput.files = dt.files;
+        }
+
+        /* ---------- PREVIEW ---------- */
+
+        function render(){
+
+            preview.innerHTML = '';
+
+            files.forEach((file,index)=>{
+
+                const reader = new FileReader();
+
+                reader.onload = e => {
+
+                    const col = document.createElement('div');
+                    col.className = 'col-md-3';
+                    col.draggable = true;
+                    col.dataset.index = index;
+
+                    col.innerHTML = `
+                    <div class="card shadow-sm">
+                        <img src="${e.target.result}" 
+                            class="img-fluid rounded-top"
+                            style="height:140px;object-fit:cover">
+
+                        <div class="p-2 text-center">
+
+                            <button type="button"
+                                class="btn btn-xs btn-danger remove-btn"
+                                data-index="${index}">
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                            <input type="radio"
+                                name="markasmain"
+                                value="${index}">
+                        </div>
+                    </div>
+                    `;
+
+                    preview.appendChild(col);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ---------- REMOVE ---------- */
+
+        preview.addEventListener('click', e => {
+
+            const btn = e.target.closest('.remove-btn');
+            if(!btn) return;
+
+            const index = btn.dataset.index;
+
+            files.splice(index,1);
+
+            updateInputFiles();
+            render();
+        });
+
+        /* ---------- DRAG SORT ---------- */
+
+        let dragIndex = null;
+
+        preview.addEventListener('dragstart', e=>{
+            dragIndex = e.target.dataset.index;
+        });
+
+        preview.addEventListener('dragover', e=>{
+            e.preventDefault();
+        });
+
+        preview.addEventListener('drop', e=>{
+
+            e.preventDefault();
+
+            const targetIndex = e.target.closest('[data-index]')?.dataset.index;
+
+            if(targetIndex === undefined) return;
+
+            const moved = files.splice(dragIndex,1)[0];
+
+            files.splice(targetIndex,0,moved);
+
+            updateInputFiles();
+            render();
+        });
+
     }
+
+
 };
