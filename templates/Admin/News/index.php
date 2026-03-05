@@ -82,7 +82,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
       <div class="table-responsive">
         <!-- Table -->
         <table class="table table-bordered table-striped table-hover align-middle">
-          <thead class="table-primary">
+          <thead class="table-secondary">
             <tr>
               <th width="5%"><?= $this->Paginator->sort('News.id', 'S.N') ?></th>
               <th width="40%">Title</th>
@@ -104,9 +104,9 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
               $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
 
-              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $newsID]), 'data-title' => 'Edit News', 'data-form' => 'familyHead','escape' => false]);
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $newsID]), 'data-title' => 'Edit News - '.$news->title, 'data-form' => 'news','escape' => false]);
               
-              $addimages = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addFamilyMember', $newsID]), 'data-title' => 'Add Images - '.$news->title, 'data-form' => 'familyMember','escape' => false]); 
+              $addimages = $this->Html->link('<i class="bi bi-person-fill-add"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-warning ajax-modal', 'data-url' => $this->Url->build(['action' => 'addImages', $newsID]), 'data-title' => 'Add Images - '.$news->title, 'data-form' => 'news-images','escape' => false]); 
              
               $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $newsID]), 'data-title'=>"Delete News", 'data-text'=>"This record will be permanently deleted"]));
 
@@ -118,12 +118,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <td><?= h($news->id) ?></td>
               <td><?php echo $viewTitle; //echo htmlspecialchars_decode($this->Html->link($news->title, ['action' => 'view', $newsID], ['class' => ''])); ?></td>
               <td>
-                <?php if(isset($news->news_images) && !empty($news->news_images)){
-                  //print_r($news->news_images);
-                  $img = !empty($news->news_images[0]->file_name) ? '/uploads/news/'.$news->news_images[0]->file_name : '/img/default-news.jpg';
-                  echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:150px; object-fit:cover;"]), '/admin/news/view/'.$news->id, ['title' => $news->title, 'class' => '']));
+                <?php 
+                //print_r($news->news_images);
+                $img = (isset($news->news_images) && !empty($news->news_images)) ? '/uploads/news/'.$news->news_images[0]->file_name : '/invent/assets/img/logo.webp';
 
-                }
+                echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:100px; object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]));
                 ?>
               </td>
                    
@@ -163,5 +162,6 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
 <?php 
-echo $this->Html->script('/js/validations/news-add-edit.js');
+echo $this->Html->script('/js/validations/news-add-edit.js'); 
+echo $this->Html->script('/js/validations/news-images-add-edit');
 ?>

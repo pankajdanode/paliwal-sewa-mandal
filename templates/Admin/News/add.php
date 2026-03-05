@@ -81,7 +81,6 @@ echo $this->Form->create($news,['id'=>'eventform', 'name'=>'eventform', 'enctype
 
   <div class="row g-3" id="preview"></div> 
 
-
        
 
   <div class="modal-footer mt-5">

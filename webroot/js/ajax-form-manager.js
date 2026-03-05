@@ -56,7 +56,8 @@ const AjaxModal = {
     },
 
     /*  AFTER CONTENT LOAD (ROUTER) */
-    afterLoad(btn) {
+    //afterLoad(btn) {
+    afterLoad(btn = {}) {
 
         // Always enable tooltip
         this.initTooltips(this.modalBody);
@@ -65,7 +66,8 @@ const AjaxModal = {
         this.autoInit(this.modalBody);
 
         // VIEW ONLY (no form)
-        if (btn.dataset.view !== undefined) return;
+        //if (btn.dataset.view !== undefined) return;
+        if (btn?.dataset?.view !== undefined) return;
 
         // FORM MODE
         const form = this.modalBody.querySelector('form');
@@ -167,7 +169,9 @@ const AjaxModal = {
         this.modalBody.innerHTML = await res.text();
 
         // Reinitialize again after server validation errors
-        this.afterLoad({});
+        //this.afterLoad({});
+        this.afterLoad();
+
     },
 
     autoInit(container) {

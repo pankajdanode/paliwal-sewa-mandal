@@ -13,6 +13,7 @@ window.FormValidators['news'] = function (validator) {
             { rule: 'required', errorMessage: 'Description required.' }
         ])
         .addField('#files', [
-            { rule: 'required', errorMessage: 'Upload images' }
+            { rule: 'minFilesCount', value: 1, errorMessage: 'Upload at least one image' }
+            
         ]);
 };  
