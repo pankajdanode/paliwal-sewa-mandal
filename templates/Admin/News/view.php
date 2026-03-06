@@ -17,7 +17,15 @@ $event_date = !empty($news->event_date) ? date('Y-m-d', strtotime($news->event_d
     <?php
     if(isset($news->news_images) && !empty($news->news_images)){ 
       foreach($news->news_images as $row){
-        $img = !empty($row->file_name) ? '/uploads/news/'.$row->file_name : '/img/default-news.jpg';
+        $newsImageID = $row->id;
+        $img = !empty($row->public_url) ? $row->public_url : '/img/image-not-found.png';
+        
+        $isMain = $row->is_main==1 ? 'checked=checked' : '';
+
+        $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i> Remove', 'javascript:void(0);', ['class' => 'btn btn-sm btn-danger remove-btn', 'onclick'=>'confirmdelete('.$newsImageID.');']));
+
+        $markasmain = htmlspecialchars_decode($this->Html->link('<i class="bi bi-check"></i> Mark As Main', 'javascript:void(0);', ['class' => 'btn btn-sm btn-warning remove-btn', 'onclick'=>'markasmain('.$newsImageID.');']));
+        $isMainChecked = ($row->is_main==1) ? '<b class="btn btn-sm btn-success">Main Image</b>' : $markasmain;
     
     ?>
     
@@ -27,12 +35,7 @@ $event_date = !empty($news->event_date) ? date('Y-m-d', strtotime($news->event_d
         <?php echo htmlspecialchars_decode($this->Html->image($img, ['class' => 'img-fluid rounded-top', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:150px; object-fit:cover;"])); ?>
 
         <div class="p-2 text-center">
-
-          <button type="button" class="btn btn-xs btn-danger remove-btn" data-index="0">
-            <i class="bi bi-trash"></i>
-          </button>
-
-          <input type="radio" name="markasmain" value="0">
+          <?php echo $isMainChecked.' &nbsp '.$delete; ?> 
         </div>
       </div>
 

@@ -120,7 +120,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <td>
                 <?php 
                 //print_r($news->news_images);
-                $img = (isset($news->news_images) && !empty($news->news_images)) ? '/uploads/news/'.$news->news_images[0]->file_name : '/invent/assets/img/logo.webp';
+                $img = (isset($news->news_images) && !empty($news->news_images)) ? $news->news_images[0]->public_url : '/img/image-not-found.png';
 
                 echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:100px; object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]));
                 ?>
@@ -165,3 +165,103 @@ $userData = $session->read('User'); //print_r($userData); exit;
 echo $this->Html->script('/js/validations/news-add-edit.js'); 
 echo $this->Html->script('/js/validations/news-images-add-edit');
 ?>
+
+
+
+<script type="text/javascript">
+   
+function markasmain(newsImageID) {
+
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Mark this Image as Main? This action cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, Mark As Main',
+    cancelButtonText: 'Cancel',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+
+  }).then((result) => {
+
+  if (result.isConfirmed) {
+
+  fetch(`/admin/news/markasmain/${newsImageID}`, {
+      method: "POST",
+      headers: {
+          "X-CSRF-Token": document.querySelector('meta[name="csrfToken"]').content
+      }
+  })
+  .then(response => response.json())
+  .then(data => {
+
+      if(data.status === "success"){
+
+          Swal.fire("Success", data.message, "success").then(()=>{
+              location.reload(); // reload modal/page
+          });
+
+      }else{
+          Swal.fire("Error", data.message, "error");
+      }
+
+  });
+
+  }
+
+  });
+
+}
+
+
+
+function confirmdelete(newsImageID) {
+
+  Swal.fire({
+    title: 'Are you sure?',
+    text: 'Delete this Image? This action cannot be undone.',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonText: 'Yes, delete',
+    cancelButtonText: 'Cancel',
+    customClass: {
+      confirmButton: 'btn btn-danger me-2',
+      cancelButton: 'btn btn-secondary'
+    },
+    buttonsStyling: false
+
+  }).then((result) => {
+
+  if (result.isConfirmed) {
+
+  fetch(`/admin/news/deleteimage/${newsImageID}`, {
+      method: "POST",
+      headers: {
+          "X-CSRF-Token": document.querySelector('meta[name="csrfToken"]').content
+      }
+  })
+  .then(response => response.json())
+  .then(data => {
+
+      if(data.status === "success"){
+
+          Swal.fire("Deleted", data.message, "success").then(()=>{
+              location.reload();
+          });
+
+      }else{
+          Swal.fire("Error", data.message, "error");
+      }
+
+  });
+
+  }
+
+  });
+
+}
+
+</script>

@@ -19,6 +19,9 @@ if (isset($userData['type']) && $userData['type'] !='') {
     <?= isset($pageTitle) ? h($pageTitle . ' - ') : '' ?>
     <?= h(Configure::read('META_TITLE')) ?>
   </title>
+
+  <meta name="csrfToken" content="<?= $this->request->getAttribute('csrfToken') ?>">
+  
   <meta name="description" content="<?php echo Configure::read('META_DESC');?>">
   <meta name="keywords" content="<?php echo Configure::read('META_KEY')?>">
 

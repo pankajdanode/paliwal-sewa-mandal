@@ -20,6 +20,8 @@ use Cake\I18n\FrozenTime;
 
 use App\Model\Table\NewsImagesTable;
 
+use App\Service\MinioService;
+
 class NewsController extends AppController
 {
 
@@ -89,6 +91,7 @@ class NewsController extends AppController
 		$news = $this->News->newEmptyEntity();
 
 		if($this->request->is('post')){
+			$minio = new MinioService();
 			$data = $this->request->getData();
 			//print_r($data); exit;
 			if(!empty($data)) {
@@ -105,15 +108,7 @@ class NewsController extends AppController
 				
 				// Picture upload START
                	$uploadedFiles = $data['files'];
-                //print_r($uploadedFiles); exit; //echo '<br>';
-                $dirTemp = WWW_ROOT.'uploads'.DS.'temp';
-                if(!is_dir(dirname($dirTemp))) {
-                    mkdir(dirname($dirTemp), 0755, true);
-                }
-                $dirNews = WWW_ROOT.'uploads'.DS.'news';
-                if(!is_dir(dirname($dirNews))) {
-                    mkdir(dirname($dirNews), 0755, true);
-                }
+                //print_r($uploadedFiles); exit; //echo '<br>';                
                 $savedFiles = [];
 				//$markasmain = $data['markasmain']; //echo $markasmain.' </br> ';
 				$markasmain = isset($data['markasmain']) && !empty($data['markasmain']) ? $data['markasmain'] : 1;
@@ -128,56 +123,50 @@ class NewsController extends AppController
 					}
 					//echo $isMain.'</br>';
                     if($file && !$file->getError()) {
-                        $microTime = microtime(true);
-                        $microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
-                        $timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
-                        $originalName = $file->getClientFilename();
-                        $safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-                        $filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
-                        $fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
-                        $fileType = $file->getClientMediaType();
-                        $fileSize = $file->getSize();
-                        $file->moveTo($dirTemp.DS.$filename);			
-                        $savedFiles[] = ['public_url'=>$originalName,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];	
+						$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'news'
+						);
+						//echo $publicUrl; exit;
+						$filename = basename($publicUrl);
+						$originalName = $file->getClientFilename();
+						//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+						$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+						$fileType = $file->getClientMediaType();
+						$fileSize = $file->getSize();
+						//$file->moveTo($dirTemp.DS.$filename);			
+						$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];
                     }
                         
                 }
 
 				
                 //print_r($savedFiles); exit;
+				unset($data['files']);
+				//$data['news_images'] = $savedFiles;
                 // Picture upload END
 
 				//print_r($data); exit;
-				$news = $this->News->patchEntity($news, $data);				
-				$news->is_active = 1;	
+				$news = $this->News->patchEntity($news, $data);							
+				//$news->is_active = 1;	
 				if ($this->News->save($news)) {
 					//print_r($news); exit;	
                     $newsID = $news->id;
                     if(!empty($savedFiles)) {
-						//print_r($savedFiles); exit;						
+						//print_r($savedFiles); exit;	
 						foreach($savedFiles as $savedFile){
-							$filename = $savedFile['file_name'];
-							$sourcePath = $dirTemp.DS.$filename ;
-							$targetPath = $dirNews.DS.$filename;
-							if(file_exists($sourcePath)){
-								//mkdir($targetDir, 0775, true);
-								if(copy($sourcePath, $targetPath)) {
-									$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
-									$newsimages->news_id = $newsID; // If applicable
-									$newsimages->public_url = $savedFile['original_file_name'];
-									$newsimages->original_file_name = $savedFile['original_file_name'];
-									$newsimages->file_name = $savedFile['file_name'];
-									$newsimages->file_type = $savedFile['file_type'];
-									$newsimages->file_title = $savedFile['file_title'];
-									$newsimages->file_size = $savedFile['file_size'];
-									$newsimages->is_main = $savedFile['is_main'];
-								
-									$this->NewsImages->save($newsimages);
-									unlink($sourcePath); // Delete original
-								}
-								
-							}
-						}					
+							$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
+							$newsimages->news_id = $newsID; // If applicable
+							$newsimages->public_url = $savedFile['public_url'];
+							$newsimages->original_file_name = $savedFile['original_file_name'];
+							$newsimages->file_name = $savedFile['file_name'];
+							$newsimages->file_type = $savedFile['file_type'];
+							$newsimages->file_title = $savedFile['file_title'];
+							$newsimages->file_size = $savedFile['file_size'];
+							$newsimages->is_main = $savedFile['is_main'];
+							$this->NewsImages->save($newsimages);							
+						}
 					}
 
 					$msg = 'News has been created successfully.';
@@ -262,7 +251,12 @@ class NewsController extends AppController
 		$news = $this->News
 		->find()
 		->where(['News.id' => $newsID])
-		->contain(['NewsImages'])
+		->contain([
+			'NewsImages' => function ($q) {
+				return $q->order(['NewsImages.is_main' => 'DESC']);
+			}
+    	])
+		//->contain(['NewsImages'])
 		->first();
 		// IMPORTANT for modal		
 		$this->set(compact('news'));
@@ -318,6 +312,7 @@ class NewsController extends AppController
 		$news = $this->News->newEmptyEntity();
 
 		if($this->request->is('post')){
+			$minio = new MinioService();
 			$data = $this->request->getData();
 			//print_r($data); exit;
 			if(!empty($data)) {
@@ -326,21 +321,11 @@ class NewsController extends AppController
 				
 				// Picture upload START
                	$uploadedFiles = $data['files'];
-                //print_r($uploadedFiles); exit; //echo '<br>';
-                $dirTemp = WWW_ROOT.'uploads'.DS.'temp';
-                if(!is_dir(dirname($dirTemp))) {
-                    mkdir(dirname($dirTemp), 0755, true);
-                }
-                $dirNews = WWW_ROOT.'uploads'.DS.'news';
-                if(!is_dir(dirname($dirNews))) {
-                    mkdir(dirname($dirNews), 0755, true);
-                }
                 $savedFiles = [];
 				//$markasmain = $data['markasmain']; //echo $markasmain.' </br> ';
 				$markasmain = isset($data['markasmain']) && !empty($data['markasmain']) ? $data['markasmain'] : 1;
 				//$markasmain = 1;
-					
-                foreach ($uploadedFiles as $index => $file) {
+				foreach ($uploadedFiles as $index => $file) {
                     //print_r($file);
 					//echo $index.' - '; //exit;
 					$isMain=0;
@@ -349,48 +334,39 @@ class NewsController extends AppController
 					}
 					//echo $isMain.'</br>';
                     if($file && !$file->getError()) {
-                        $microTime = microtime(true);
-                        $microTimeFormatted = sprintf('%.6f', $microTime); // e.g., 1721208811.123456
-                        $timestamp = str_replace('.', '', $microTimeFormatted); // e.g., 1721208811123456
-                        $originalName = $file->getClientFilename();
-                        $safeName = preg_replace('/[^a-zA-Z0-9._-]/', '_', $originalName);
-                        $filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
-                        $fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
-                        $fileType = $file->getClientMediaType();
-                        $fileSize = $file->getSize();
-                        $file->moveTo($dirTemp.DS.$filename);			
-                        $savedFiles[] = ['public_url'=>$originalName,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];	
+						$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'news'
+						);
+						//echo $publicUrl; exit;
+						$filename = basename($publicUrl);
+						$originalName = $file->getClientFilename();
+						//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+						$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+						$fileType = $file->getClientMediaType();
+						$fileSize = $file->getSize();
+						//$file->moveTo($dirTemp.DS.$filename);			
+						$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];
                     }
                         
                 }
-
 				
                 //print_r($savedFiles); exit;
                
                 if(!empty($savedFiles)) {
-					//print_r($savedFiles); exit;						
+					//print_r($savedFiles); exit;	
 					foreach($savedFiles as $savedFile){
-						$filename = $savedFile['file_name'];
-						$sourcePath = $dirTemp.DS.$filename ;
-						$targetPath = $dirNews.DS.$filename;
-						if(file_exists($sourcePath)){
-							//mkdir($targetDir, 0775, true);
-							if(copy($sourcePath, $targetPath)) {
-								$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
-								$newsimages->news_id = $newsID; // If applicable
-								$newsimages->public_url = $savedFile['original_file_name'];
-								$newsimages->original_file_name = $savedFile['original_file_name'];
-								$newsimages->file_name = $savedFile['file_name'];
-								$newsimages->file_type = $savedFile['file_type'];
-								$newsimages->file_title = $savedFile['file_title'];
-								$newsimages->file_size = $savedFile['file_size'];
-								$newsimages->is_main = $savedFile['is_main'];
-								
-								$this->NewsImages->save($newsimages);
-								unlink($sourcePath); // Delete original
-							}
-								
-						}
+						$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
+						$newsimages->news_id = $newsID; // If applicable
+						$newsimages->public_url = $savedFile['public_url'];
+						$newsimages->original_file_name = $savedFile['original_file_name'];
+						$newsimages->file_name = $savedFile['file_name'];
+						$newsimages->file_type = $savedFile['file_type'];
+						$newsimages->file_title = $savedFile['file_title'];
+						$newsimages->file_size = $savedFile['file_size'];
+						$newsimages->is_main = $savedFile['is_main'];
+						$this->NewsImages->save($newsimages);							
 					}					
 				}
 
@@ -415,19 +391,47 @@ class NewsController extends AppController
 		$this->set(compact('news'));
 	}
 
-
-	public function deleteFamilyMember($id){
-		$this->request->allowMethod(['post', 'delete', 'ajax']);
+	public function markasmain($id){
+		//$this->request->allowMethod(['post', 'delete', 'ajax']);
 		$this->autoRender = false; // VERY IMPORTANT
 		try {
-			$newsImages = $this->News->get($id);
-			$newsImages->is_deleted = 1;
-			if ($this->News->save($newsImages)) {
+			$image = $this->NewsImages->get($id);
+			$this->NewsImages->updateAll(
+				['is_main' => 0],
+				['news_id' => $image->news_id]
+			);
+			$image->is_main = 1;
+			if($this->NewsImages->save($image)){
 				return $this->response
 					->withType('application/json')
 					->withStringBody(json_encode([
 						'status' => 'success',
-						'message' => 'News deleted successfully'
+						'message' => 'Image mark as main successfully.'
+					]));
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	public function deleteimage($id){
+		//$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		try {
+			$newsImages = $this->NewsImages->get($id);			
+			if ($this->NewsImages->delete($newsImages)) {
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Image deleted successfully'
 					]));
 			}
 			throw new \Exception('Unable to delete record');
