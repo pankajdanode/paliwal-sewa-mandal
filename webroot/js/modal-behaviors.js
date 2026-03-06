@@ -310,7 +310,73 @@ window.ModalBehaviors = {
             render();
         });
 
-    }
+    },
+
+    ajaxAction(e, el, root) {
+
+        e.preventDefault();
+
+        const url = el.dataset.url;
+        const method = el.dataset.method || 'POST';
+        const confirmMsg = el.dataset.confirm || 'Are you sure?';
+        const successMsg = el.dataset.success || 'Action completed';
+        const reload = el.dataset.reload || 'false';
+
+        if (!url) return;
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: confirmMsg,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes',
+            cancelButtonText: 'Cancel',
+            customClass: {
+                confirmButton: 'btn btn-danger me-2',
+                cancelButton: 'btn btn-secondary'
+            },
+            buttonsStyling: false
+        }).then((result) => {
+
+            if (!result.isConfirmed) return;
+
+            fetch(url, {
+                method: method,
+                headers: {
+                    "X-CSRF-Token": document.querySelector('meta[name="csrfToken"]').content,
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.status === "success") {
+
+                    Swal.fire("Success", data.message || successMsg, "success");
+
+                    /* remove element if needed */
+                    if (el.dataset.remove) {
+                        const target = root.querySelector(el.dataset.remove);
+                        if (target) target.remove();
+                    }
+
+                    /* reload if needed */
+                    if (reload === "true") {
+                        location.reload();
+                    }
+
+                } else {
+                    Swal.fire("Error", data.message || "Something went wrong", "error");
+                }
+
+            })
+            .catch(() => {
+                Swal.fire("Error", "Server error", "error");
+            });
+
+        });
+
+    },
 
 
 };
