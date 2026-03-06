@@ -12,8 +12,8 @@ window.FormValidators['news'] = function (validator) {
         .addField('#description', [
             { rule: 'required', errorMessage: 'Description required.' }
         ])
-        .addField('#files', [
+        /*.addField('#files', [
             { rule: 'minFilesCount', value: 1, errorMessage: 'Upload at least one image' }
             
-        ]);
+        ])*/;
 };  
