@@ -135,6 +135,19 @@ const AjaxModal = {
     /* SUBMIT FORM (AJAX) */
     async submitForm(form) {
 
+        const submitBtn = form.querySelector('[type="submit"]');
+
+        let originalText = '';
+
+        if (submitBtn) {
+            originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Processing...
+            `;
+        }
+    
         const formData = new FormData(form);
 
         const res = await fetch(form.action, {

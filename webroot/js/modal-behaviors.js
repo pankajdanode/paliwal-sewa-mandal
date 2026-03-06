@@ -136,26 +136,45 @@ window.ModalBehaviors = {
         async function handleFiles(selectedFiles){
 
             const MAX_SIZE = 300 * 1024; // 300 KB
+            let errors = [];
 
             for (let file of selectedFiles){
 
                 if(file.size > MAX_SIZE){
-                    alert(`${file.name} must be less than 300 KB`);
+                    errors.push(`${file.name} must be less than 300 KB`);
                     continue;
                 }
 
                 if(files.length >= MAX_FILES){
-                    alert(`Maximum ${MAX_FILES} images allowed`);
+                    errors.push(`Maximum ${MAX_FILES} images allowed`);
                     break;
                 }
 
                 if(file.size > MAX_SIZE_MB * 1024 * 1024){
-                    alert(`${file.name} exceeds ${MAX_SIZE_MB}MB`);
+                    errors.push(`${file.name} exceeds ${MAX_SIZE_MB}MB`);
                     continue;
                 }
 
                 const compressed = await compressImage(file);
                 files.push(compressed);
+            }
+
+            /* SHOW SINGLE SWEET ALERT */
+            if(errors.length){
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Upload Warning',
+                    html: `
+                        <div style="text-align:left">
+                            <ul style="margin:0;padding-left:18px">
+                                ${errors.map(e => `<li>${e}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `,
+                    confirmButtonText: 'OK'
+                });
+
             }
 
             updateInputFiles();
