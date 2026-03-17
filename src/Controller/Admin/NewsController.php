@@ -20,6 +20,8 @@ use Cake\I18n\FrozenTime;
 
 use App\Model\Table\NewsImagesTable;
 
+use App\Service\MinioService;
+
 class NewsController extends AppController
 {
 
@@ -78,7 +80,400 @@ class NewsController extends AppController
 
 	}
 
-	public function view($newsid = null){
+	public function add(){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$news = $this->News->newEmptyEntity();
+
+		if($this->request->is('post')){
+			$minio = new MinioService();
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {
+				$flag=true;
+				$msg='';
+				if (!empty($data['event_date'])) {
+					$event_date = \DateTime::createFromFormat('d-m-Y', $data['event_date']);
+					if ($event_date) {
+						// Convert to CakePHP FrozenDate
+						$data['event_date'] = new Date($event_date->format('Y-m-d'));
+						//$data['event_date'] = new FrozenDate($event_date->format('Y-m-d'));
+					}
+				}
+				
+				// Picture upload START
+               	$uploadedFiles = $data['files'];
+                //print_r($uploadedFiles); exit; //echo '<br>';                
+                $savedFiles = [];
+				//$markasmain = $data['markasmain']; //echo $markasmain.' </br> ';
+				$markasmain = isset($data['markasmain']) && !empty($data['markasmain']) ? $data['markasmain'] : 1;
+				//$markasmain = 1;
+					
+                foreach ($uploadedFiles as $index => $file) {
+                    //print_r($file);
+					//echo $index.' - '; //exit;
+					$isMain=0;
+					if($markasmain==$index){
+						$isMain=1;							
+					}
+					//echo $isMain.'</br>';
+                    if($file && !$file->getError()) {
+						$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'news'
+						);
+						//echo $publicUrl; exit;
+						$filename = basename($publicUrl);
+						$originalName = $file->getClientFilename();
+						//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+						$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+						$fileType = $file->getClientMediaType();
+						$fileSize = $file->getSize();
+						//$file->moveTo($dirTemp.DS.$filename);			
+						$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];
+                    }
+                        
+                }
+
+				
+                //print_r($savedFiles); exit;
+				unset($data['files']);
+				//$data['news_images'] = $savedFiles;
+                // Picture upload END
+
+				//print_r($data); exit;
+				$news = $this->News->patchEntity($news, $data);							
+				//$news->is_active = 1;	
+				if ($this->News->save($news)) {
+					//print_r($news); exit;	
+                    $newsID = $news->id;
+                    if(!empty($savedFiles)) {
+						//print_r($savedFiles); exit;	
+						foreach($savedFiles as $savedFile){
+							$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
+							$newsimages->news_id = $newsID; // If applicable
+							$newsimages->public_url = $savedFile['public_url'];
+							$newsimages->original_file_name = $savedFile['original_file_name'];
+							$newsimages->file_name = $savedFile['file_name'];
+							$newsimages->file_type = $savedFile['file_type'];
+							$newsimages->file_title = $savedFile['file_title'];
+							$newsimages->file_size = $savedFile['file_size'];
+							$newsimages->is_main = $savedFile['is_main'];
+							$this->NewsImages->save($newsimages);							
+						}
+					}
+
+					$msg = 'News has been created successfully.';
+					$this->Message($msg);
+					if ($this->request->is('ajax')) {
+						return $this->response->withType('application/json')
+							->withStringBody(json_encode([
+								'status' => 'success',
+								'message' => 'News has been added successfully.'
+							]));
+					}
+				}
+				$this->response = $this->response->withStatus(422);
+				//$msg = 'News could not been created successfully. Please try again.';
+				//$this->Message($msg,0);			
+			}			
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('news'));
+	}
+
+	public function edit($id=null){		
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "News Edit");
+		$this->set('menu', 'news');
+		$this->set('submenu', 'news');
+
+		//$news = $this->News->newEmptyEntity();
+		$news = $this->News->find()->where(['News.id' => $id])->contain(['NewsImages'])->first();
+
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if (!empty($data['event_date'])) {
+					$event_date = \DateTime::createFromFormat('d-m-Y', $data['event_date']);
+					if ($event_date) {
+						// Convert to CakePHP FrozenDate
+						$data['event_date'] = new Date($event_date->format('Y-m-d'));
+						//$data['event_date'] = new FrozenDate($event_date->format('Y-m-d'));
+					}
+			}
+			//print_r($data); exit;
+			$flag=true;
+			$msg='';
+
+			$news = $this->News->patchEntity($news, $data);
+			//$news->created_by_id = $userID;
+			//$news->is_deleted = 0;
+
+			if ($this->News->save($news)) {
+				$msg = 'News has been updated successfully.';
+				$this->Message($msg);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => 'News updated successfully.'
+						]));
+				}
+			}
+
+			$this->response = $this->response->withStatus(422);
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('news'));
+	}
+
+	
+
+	public function view($newsID=null){	
+		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Family Head Details");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$user = $this->Users->get($id);
+		//$news = $this->News->find()->where(['News.id' => $newsID])->contain(['NewsImages'])->first();	
+		$news = $this->News
+		->find()
+		->where(['News.id' => $newsID])
+		->contain([
+			'NewsImages' => function ($q) {
+				return $q->order(['NewsImages.is_main' => 'DESC']);
+			}
+    	])
+		//->contain(['NewsImages'])
+		->first();
+		// IMPORTANT for modal		
+		$this->set(compact('news'));
+	}
+
+	public function delete($id){
+		$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		
+
+		try {
+			$news = $this->News->get($id, [
+				'contain' => ['NewsImages']
+			]);
+			$minio = new MinioService();
+			if (!empty($news->news_images)) {
+				foreach ($news->news_images as $image) {
+					$path = 'news/' . $image->file_name;
+					if ($minio->exists('paliwal', $path)) {
+						$minio->delete('paliwal', $path);
+					}
+				}
+			}
+
+			if ($this->News->delete($news)) {
+			//if ($this->News->save($news)) {
+				//$msg = 'News has been updated successfully.';
+				//$this->Message($msg);
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'News deleted successfully'
+					]));
+			}
+
+			throw new \Exception('Unable to delete record');
+
+		} catch (\Exception $e) {
+
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+
+	/* Add News Images START */ 
+
+	public function addImages($newsID=null){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+
+		$news = $this->News->newEmptyEntity();
+
+		if($this->request->is('post')){
+			$minio = new MinioService();
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {
+				$flag=true;
+				$msg='';				
+				
+				// Picture upload START
+               	$uploadedFiles = $data['files'];
+                $savedFiles = [];
+				//$markasmain = $data['markasmain']; //echo $markasmain.' </br> ';
+				$markasmain = isset($data['markasmain']) && !empty($data['markasmain']) ? $data['markasmain'] : 1;
+				//$markasmain = 1;
+				foreach ($uploadedFiles as $index => $file) {
+                    //print_r($file);
+					//echo $index.' - '; //exit;
+					$isMain=0;
+					if($markasmain==$index){
+						$isMain=1;							
+					}
+					//echo $isMain.'</br>';
+                    if($file && !$file->getError()) {
+						$publicUrl = $minio->upload(
+									'paliwal',     // bucket key
+									$file,
+									'news'
+						);
+						//echo $publicUrl; exit;
+						$filename = basename($publicUrl);
+						$originalName = $file->getClientFilename();
+						//$filename = $timestamp . '_' . uniqid() . '_' . $safeName;						
+						$fileTitle = pathinfo($originalName, PATHINFO_FILENAME);
+						$fileType = $file->getClientMediaType();
+						$fileSize = $file->getSize();
+						//$file->moveTo($dirTemp.DS.$filename);			
+						$savedFiles[] = ['public_url'=>$publicUrl,'original_file_name'=>$originalName,'file_name'=>$filename,'file_type'=>$fileType,'file_title'=>$fileTitle,'file_size'=>$fileSize, 'is_main'=>$isMain];
+                    }
+                        
+                }
+				
+                //print_r($savedFiles); exit;
+               
+                if(!empty($savedFiles)) {
+					//print_r($savedFiles); exit;
+					
+					$checkExist = $this->NewsImages->find()->where(['NewsImages.news_id' => $newsID]);
+					if($checkExist){
+						$this->NewsImages->updateAll(
+							['is_main' => 0],
+							['news_id' => $newsID]
+						);
+
+					}
+					
+
+					foreach($savedFiles as $savedFile){
+						$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
+						$newsimages->news_id = $newsID; // If applicable
+						$newsimages->public_url = $savedFile['public_url'];
+						$newsimages->original_file_name = $savedFile['original_file_name'];
+						$newsimages->file_name = $savedFile['file_name'];
+						$newsimages->file_type = $savedFile['file_type'];
+						$newsimages->file_title = $savedFile['file_title'];
+						$newsimages->file_size = $savedFile['file_size'];
+						$newsimages->is_main = $savedFile['is_main'];
+						$this->NewsImages->save($newsimages);							
+					}					
+				}
+
+				$msg = 'News Images been added successfully.';
+				$this->Message($msg);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+							->withStringBody(json_encode([
+								'status' => 'success',
+								'message' => 'News Images been added successfully.'
+							]));
+				}
+				
+				$this->response = $this->response->withStatus(422);
+				//$msg = 'News could not been created successfully. Please try again.';
+				//$this->Message($msg,0);			
+			}			
+		}
+
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('news'));
+	}
+
+	public function markasmain($id){
+		//$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		try {
+			$image = $this->NewsImages->get($id);
+			$this->NewsImages->updateAll(
+				['is_main' => 0],
+				['news_id' => $image->news_id]
+			);
+			$image->is_main = 1;
+			if($this->NewsImages->save($image)){
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Image mark as main successfully.'
+					]));
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	public function deleteimage($id){
+		//$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$minio = new MinioService();
+		try {
+			$newsImages = $this->NewsImages->get($id);	
+				
+			$path = 'news/'.$newsImages->file_name; 
+            if($minio->exists('paliwal', $path)) {
+                $minio->delete('paliwal', $path);
+            }
+
+			if ($this->NewsImages->delete($newsImages)) {
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'News Image deleted successfully.'
+					]));
+			}
+			throw new \Exception('Unable to delete record');
+		} catch (\Exception $e) {
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
+
+	/* public function view($newsid = null){
 		if (!$newsid) {
             throw new NotFoundException('Invalid News ID');
         }
@@ -95,7 +490,7 @@ class NewsController extends AppController
 
 	}
 
-    public function add(){
+     public function add(){
 		$session = $this->request->getSession();	
 		$this->set("pageTitle","Events");
 		$this->set('menu', 'events');
@@ -202,7 +597,7 @@ class NewsController extends AppController
 			$this->Message($msg,0);
 		}
 		$this->set(compact('news'));
-	}
+	} 
 
 
     public function edit($id = null){
@@ -375,7 +770,7 @@ class NewsController extends AppController
 		return $this->redirect(['action' => 'view', $image->news_id]);
 
         
-    }
+    } */
 
 	// News Images END
 

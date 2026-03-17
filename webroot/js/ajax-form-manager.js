@@ -56,7 +56,8 @@ const AjaxModal = {
     },
 
     /*  AFTER CONTENT LOAD (ROUTER) */
-    afterLoad(btn) {
+    //afterLoad(btn) {
+    afterLoad(btn = {}) {
 
         // Always enable tooltip
         this.initTooltips(this.modalBody);
@@ -65,7 +66,8 @@ const AjaxModal = {
         this.autoInit(this.modalBody);
 
         // VIEW ONLY (no form)
-        if (btn.dataset.view !== undefined) return;
+        //if (btn.dataset.view !== undefined) return;
+        if (btn?.dataset?.view !== undefined) return;
 
         // FORM MODE
         const form = this.modalBody.querySelector('form');
@@ -133,6 +135,19 @@ const AjaxModal = {
     /* SUBMIT FORM (AJAX) */
     async submitForm(form) {
 
+        const submitBtn = form.querySelector('[type="submit"]');
+
+        let originalText = '';
+
+        if (submitBtn) {
+            originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Processing...
+            `;
+        }
+    
         const formData = new FormData(form);
 
         const res = await fetch(form.action, {
@@ -167,11 +182,21 @@ const AjaxModal = {
         this.modalBody.innerHTML = await res.text();
 
         // Reinitialize again after server validation errors
-        this.afterLoad({});
+        //this.afterLoad({});
+        this.afterLoad();
+
     },
 
     autoInit(container) {
 
+        /* INIT HANDLERS (RUN ON LOAD) */
+        container.querySelectorAll('[data-init]').forEach(el => {
+            const fn = el.dataset.init;
+            if (window.ModalBehaviors?.[fn]) {
+                window.ModalBehaviors[fn](null, el, container);
+            }
+        });
+    
         /* CHANGE HANDLERS */
         container.querySelectorAll('[data-change]').forEach(el => {
             const fn = el.dataset.change;
