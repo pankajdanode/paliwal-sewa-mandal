@@ -120,7 +120,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
               <td>
                 <?php 
                 //print_r($news->news_images);
-                $img = (isset($news->news_images) && !empty($news->news_images)) ? $news->news_images[0]->public_url : '/img/image-not-found.png';
+                //$img = (isset($news->news_images) && !empty($news->news_images)) ? $news->news_images[0]->public_url : '/img/image-not-found.png';
+                $img = '/img/image-not-found.png';
+                if (!empty($news->news_images) && !empty($news->news_images[0]->public_url)) {
+                    $img = $news->news_images[0]->public_url;
+                }
 
                 echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>" object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]));
                 ?>
