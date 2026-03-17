@@ -264,18 +264,27 @@ class NewsController extends AppController
 
 	public function delete($id){
 		$this->request->allowMethod(['post', 'delete', 'ajax']);
-
 		$this->autoRender = false; // VERY IMPORTANT
+		
 
 		try {
+			$news = $this->News->get($id, [
+				'contain' => ['NewsImages']
+			]);
+			$minio = new MinioService();
+			if (!empty($news->news_images)) {
+				foreach ($news->news_images as $image) {
+					$path = 'news/' . $image->file_name;
+					if ($minio->exists('paliwal', $path)) {
+						$minio->delete('paliwal', $path);
+					}
+				}
+			}
 
-			$news = $this->News->get($id);
-			$news->deleted_at = FrozenTime::now();
-
-			if ($this->News->save($news)) {
+			if ($this->News->delete($news)) {
+			//if ($this->News->save($news)) {
 				//$msg = 'News has been updated successfully.';
 				//$this->Message($msg);
-
 				return $this->response
 					->withType('application/json')
 					->withStringBody(json_encode([
@@ -355,7 +364,18 @@ class NewsController extends AppController
                 //print_r($savedFiles); exit;
                
                 if(!empty($savedFiles)) {
-					//print_r($savedFiles); exit;	
+					//print_r($savedFiles); exit;
+					
+					$checkExist = $this->NewsImages->find()->where(['NewsImages.news_id' => $newsID]);
+					if($checkExist){
+						$this->NewsImages->updateAll(
+							['is_main' => 0],
+							['news_id' => $newsID]
+						);
+
+					}
+					
+
 					foreach($savedFiles as $savedFile){
 						$newsimages = $this->NewsImages->newEmptyEntity(); // adjust for your model association
 						$newsimages->news_id = $newsID; // If applicable
@@ -424,14 +444,21 @@ class NewsController extends AppController
 	public function deleteimage($id){
 		//$this->request->allowMethod(['post', 'delete', 'ajax']);
 		$this->autoRender = false; // VERY IMPORTANT
+		$minio = new MinioService();
 		try {
-			$newsImages = $this->NewsImages->get($id);			
+			$newsImages = $this->NewsImages->get($id);	
+				
+			$path = 'news/'.$newsImages->file_name; 
+            if($minio->exists('paliwal', $path)) {
+                $minio->delete('paliwal', $path);
+            }
+
 			if ($this->NewsImages->delete($newsImages)) {
 				return $this->response
 					->withType('application/json')
 					->withStringBody(json_encode([
 						'status' => 'success',
-						'message' => 'Image deleted successfully'
+						'message' => 'News Image deleted successfully.'
 					]));
 			}
 			throw new \Exception('Unable to delete record');

@@ -38,7 +38,7 @@ $event_date = !empty($news->event_date) ? date('Y-m-d', strtotime($news->event_d
     <div class="col-md-6" draggable="true" data-index="0" id="imgRow<?= $imageID ?>">
       <div class="card shadow-sm">
 
-        <?php echo htmlspecialchars_decode($this->Html->image($img, ['class' => 'img-fluid rounded-top', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:150px; object-fit:cover;"])); ?>
+        <?php echo htmlspecialchars_decode($this->Html->image($img, ['class' => 'img-fluid rounded-top', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"object-fit:cover;"])); ?>
 
         <div class="p-2 text-center">
           <?php echo $isMainChecked.' &nbsp '.$delete; ?> 

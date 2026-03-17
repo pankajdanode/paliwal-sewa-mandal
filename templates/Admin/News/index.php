@@ -100,7 +100,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
             <?php foreach ($news as $news): 
               $newsID = $news->id;
 
-              $viewTitle = $this->Html->link($news->title, 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
+              $viewTitle = $this->Html->link($news->title, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
 
               $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]);
 
@@ -122,7 +122,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 //print_r($news->news_images);
                 $img = (isset($news->news_images) && !empty($news->news_images)) ? $news->news_images[0]->public_url : '/img/image-not-found.png';
 
-                echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>"height:100px; object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]));
+                echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $news->title, 'title' => $news->title, 'style'=>" object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $newsID]), 'data-title' => 'View - '.$news->title, 'escape' => false]));
                 ?>
               </td>
                    

@@ -99,7 +99,7 @@ window.ModalBehaviors = {
 
         let files = [];
 
-        const MAX_FILES = 10;
+        const MAX_FILES = 5;
         const MAX_SIZE_MB = 5;
         const COMPRESS_WIDTH = 1600;
 
@@ -135,13 +135,13 @@ window.ModalBehaviors = {
 
         async function handleFiles(selectedFiles){
 
-            const MAX_SIZE = 300 * 1024; // 300 KB
+            const MAX_SIZE = 500 * 1024; // 500 KB
             let errors = [];
 
             for (let file of selectedFiles){
 
                 if(file.size > MAX_SIZE){
-                    errors.push(`${file.name} must be less than 300 KB`);
+                    errors.push(`${file.name} must be less than 500 KB`);
                     continue;
                 }
 

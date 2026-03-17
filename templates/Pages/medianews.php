@@ -44,7 +44,8 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 <?php 
                 if(isset($news->news_images) && !empty($news->news_images)){
                   //print_r($news->news_images);
-                  $img = !empty($news->news_images[0]->file_name) ? '/uploads/news/'.$news->news_images[0]->file_name : '/img/default-news.jpg';
+                  //$img = !empty($news->news_images[0]->file_name) ? '/uploads/news/'.$news->news_images[0]->file_name : '/img/default-news.jpg';
+                  $img = !empty($news->news_images[0]->public_url) ? $news->news_images[0]->public_url : '/img/image-not-found.png';
 
                   echo htmlspecialchars_decode($this->Html->image($img, array('class'=>'img-fluid', 'alt' => $news->title, 'title' => $news->title, 'height'=>"", 'width'=>"")));
                 }

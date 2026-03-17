@@ -50,9 +50,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 //print_r($newsImages); exit; 
                 foreach ($newsImages as $image): 
                   $newsImageID = $image->id;
-                  if(isset($image->file_name) && $image->file_name !=''){
-                    //print_r($news->news_images);
+                  /* if(isset($image->file_name) && $image->file_name !=''){                    
                     $img = !empty($image->file_name) ? '/uploads/news/'.$image->file_name : '/img/default-news.jpg';
+                  } */
+                  if(isset($image->file_name) && $image->file_name !=''){ 
+                    $img = !empty($image->public_url) ? $image->public_url : '/img/image-not-found.png';
                   }
             ?>
 
