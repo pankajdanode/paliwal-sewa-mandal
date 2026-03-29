@@ -20,5 +20,10 @@ class SavidhanTable extends Table
                 ],
             ],
         ]);
+
+        $this->hasMany('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'Savidhan']
+        ]);
     }
 }

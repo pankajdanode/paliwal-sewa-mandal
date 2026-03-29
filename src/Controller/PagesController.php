@@ -110,6 +110,13 @@ class PagesController extends AppController
 		$this->set("pageTitle","Head Office");
 		$this->set('menu', 'office-bearers');	
 		$this->set('submenu', 'head-office');	
+		/* $karyakarini = TableRegistry::getTableLocator()->get('Karyakarini');
+		$reports = $karyakarini
+			->find()
+			->contain(['Uploads'])
+			->order(['id' => 'DESC'])
+			->toArray();	
+		$this->set(compact('reports')); */
 		
 	}
 
@@ -157,6 +164,13 @@ class PagesController extends AppController
 		$this->set("pageTitle","Advisory Committee");
 		$this->set('menu', 'office-bearers');	
 		$this->set('submenu', 'advisory-committee');	
+		/* $karyakarini = TableRegistry::getTableLocator()->get('Karyakarini');
+		$reports = $karyakarini
+			->find()
+			->contain(['Uploads'])
+			->order(['id' => 'DESC'])
+			->toArray();	
+		$this->set(compact('reports')); */
 		
 	}
 
@@ -185,6 +199,13 @@ class PagesController extends AppController
 		$this->set("pageTitle","All Presidents");
 		$this->set('menu', 'office-bearers');	
 		$this->set('submenu', 'all-presidents');	
+		/* $karyakarini = TableRegistry::getTableLocator()->get('Karyakarini');
+		$reports = $karyakarini
+			->find()
+			->contain(['Uploads'])
+			->order(['id' => 'DESC'])
+			->toArray();	
+		$this->set(compact('reports')); */
 		
 	}
 
@@ -225,8 +246,14 @@ class PagesController extends AppController
 	public function varshikahwal(){
 		$this->set("pageTitle","Varshik Ahwal");
 		$this->set('menu', 'varshikahwal');	
-		$this->set('submenu', 'varshikahwal');	
-		
+		$this->set('submenu', 'varshikahwal');
+		/* $annualReports = TableRegistry::getTableLocator()->get('AnnualReports');
+		$reports = $annualReports
+			->find()
+			->contain(['Uploads'])
+			->order(['fin_year' => 'DESC'])
+			->toArray();	
+		$this->set(compact('reports'));	 */
 	}
 
 
@@ -253,6 +280,13 @@ class PagesController extends AppController
 		$this->set("pageTitle","Sanvidhan");
 		$this->set('menu', 'sanvidhan');	
 		$this->set('submenu', 'sanvidhan');	
+		/* $savidhan = TableRegistry::getTableLocator()->get('Savidhan');
+		$reports = $savidhan
+			->find()
+			->contain(['Uploads'])
+			->order(['fin_year' => 'DESC'])
+			->toArray();
+		$this->set(compact('reports')); */
 		
 	}
 

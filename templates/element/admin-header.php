@@ -64,13 +64,13 @@ if($this->getRequest()->getParam('submenu')){
                           
                         <!-- <li class="">
                             <?php //echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/karyakarini/',['title'=>'Karyakarini','class'=>($submenu == 'karyakarini' ? 'active' : '')])); ?>
-                        </li>
+                        </li> -->
 
                         <li class="">
-                            <?php //echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/annual_report/',['title'=>'Annual Report','class'=>($submenu == 'annual_report' ? 'active' : '')])); ?>
+                            <?php echo htmlspecialchars_decode($this->Html->link('Varshik Ahwal','/admin/annual-reports/',['title'=>'Varshik Ahwal','class'=>($submenu == 'annual_report' ? 'active' : '')])); ?>
                         </li>
 
-                        <li class="">
+                        <!-- <li class="">
                             <?php //echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/savidhan/',['title'=>'Savidhan','class'=>($submenu == 'savidhan' ? 'active' : '')])); ?>
                         </li> -->             
                        

@@ -27,6 +27,11 @@ class KaryakariniTable extends Table
                 ]
             ]
         ]);
+
+        $this->hasMany('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'Karyakarini']
+        ]);
     }
 
     public function validationDefault(Validator $validator): Validator
