@@ -106,12 +106,17 @@ class AnnualReportsController extends AppController {
 				$msg='';				
 				
 				// Upload File START. Upload files (single OR multiple)
-            	$fileUploadService = new FileUploadService();
-            	$filesInput = $data['files'] ?? $data['file'] ?? null;
-            	$savedFiles = $fileUploadService->upload($filesInput);
-            	// Remove file field before saving main data
-            	unset($data['files'], $data['file']);
+				$file = $data['file'];
+				if ($file && $file->getError() === UPLOAD_ERR_OK) {
+					//File uploaded successfully				 
+					$fileUploadService = new FileUploadService();
+					$filesInput = $file;
+					$savedFile = $fileUploadService->upload($filesInput);
+					// Remove file field before saving main data
+					unset($data['file']);
+				}
                 // Upload File END
+
 
 				//print_r($data); exit;
 				$annualReports = $this->AnnualReports->patchEntity($annualReports, $data);							
@@ -120,10 +125,10 @@ class AnnualReportsController extends AppController {
 					//print_r($AnnualReports); exit;	
                     $foreignKey = $annualReports->id;
 					// Save uploads in DB
-					if (!empty($savedFiles)) {
+					if (isset($savedFile) && !empty($savedFile)) {
 						$uploadSaveService = new UploadSaveService();
 						$uploadSaveService->saveFiles(
-							$savedFiles,
+							$savedFile,
 							'AnnualReport',
 							$foreignKey,
 							$userID,
@@ -133,7 +138,7 @@ class AnnualReportsController extends AppController {
 						);
 					}
 
-					$msg = 'AnnualReports has been created successfully.';
+					$msg = 'Annual Reports has been created successfully.';
 					$this->Message($msg);
 					if ($this->request->is('ajax')) {
 						return $this->response->withType('application/json')
@@ -172,32 +177,29 @@ class AnnualReportsController extends AppController {
 			$flag=true;
 			$msg='';
 
-			$fileUploadService = new FileUploadService();
-        	$uploadSaveService = new UploadSaveService();
-			$minio = new MinioService();
-
-        	// Upload new files
-        	$filesInput = $data['files'] ?? $data['file'] ?? null;
-        	$savedFiles = $fileUploadService->upload($filesInput);
-
-        	unset($data['files'], $data['file']);
+			$file = $data['file'];
+			if ($file && $file->getError() === UPLOAD_ERR_OK) {
+				$fileUploadService = new FileUploadService();
+				$uploadSaveService = new UploadSaveService();
+				$minio = new MinioService();
+				// Upload new files
+				$filesInput = $data['file'];
+				$savedFile = $fileUploadService->upload($filesInput);
+				unset($data['file']);
+			}
 
         	$annualReport = $this->AnnualReports->patchEntity($annualReport, $data);
 
         	if ($this->AnnualReports->save($annualReport)) {
 				// Replace all files
-				if(isset($savedFiles) && !empty($savedFiles)){
-					print_r($savedFiles); exit;
-					
-					// Delete Old file and upload new
-					$path = 'Uploads/'.$annualReport->uploads[0]->file_name; 
-					if($minio->exists('paliwal', $path)) {
-						$minio->delete('paliwal', $path);
-					}
-					$uploadSaveService->updateFiles(
-						$savedFiles,
+				if(isset($savedFile) && !empty($savedFile)){
+					$uploadID = $annualReport->upload->id;
+					//print_r($savedFile); exit;
+					$uploadSaveService->updateFile(
+						$uploadID,
+						$savedFile,
 						'AnnualReport',
-						$id,
+						$annualReport->id,
 						$userID,
 						['category' => 'AnnualReport'],
 						true // replace old files
@@ -255,11 +257,7 @@ class AnnualReportsController extends AppController {
 			$annualReport = $this->AnnualReports->find()->where(['AnnualReports.id' => $id])->first(); 
 			$upload = $this->Uploads->find()->where(['Uploads.model' => 'AnnualReport', 'Uploads.foreign_key' => $annualReport->id])->first();
 			$uploadService = new UploadSaveService();
-			$path = 'Uploads/'.$upload->file_name; 
-            if($minio->exists('paliwal', $path)) {
-                $minio->delete('paliwal', $path);
-            }
-
+			$uploadService->deleteFile($upload->id);
 			if ($this->AnnualReports->delete($annualReport)) {
 				return $this->response
 					->withType('application/json')

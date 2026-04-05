@@ -4,7 +4,7 @@ namespace App\Controller\Admin;
 use App\Controller\AppController;
 use Cake\Http\Exception\NotFoundException;
 
-class KaryakariniController extends AppController
+class KaryakarinisController extends AppController
 {
     public function initialize(): void
     {

@@ -68,11 +68,10 @@ class ScholarshipsController extends AppController
         $this->set('submenu', 'scholarships');
 
         $search = (string)($this->request->getQuery('search') ?? '');
-        $Scholarships = $this->fetchTable('Scholarships');
+        $scholarships = $this->fetchTable('Scholarships');
 
-        $query = $Scholarships->find()
-            ->where(['Scholarships.is_deleted' => 0])
-            ->order(['Scholarships.created' => 'DESC']);
+        $query = $scholarships->find()
+            ->where(['Scholarships.is_deleted' => 0]);
 
         if ($search !== '') {
             $query->where([
@@ -87,6 +86,7 @@ class ScholarshipsController extends AppController
 
         $scholarships = $this->paginate($query, [
             'limit' => 25,
+            'order' => ['created' => 'DESC'], // default order here
             'sortableFields' => [
                 'Scholarships.id','Scholarships.unique_id','Scholarships.student_name','Scholarships.email','Scholarships.mobile','Scholarships.status','Scholarships.created'
             ]

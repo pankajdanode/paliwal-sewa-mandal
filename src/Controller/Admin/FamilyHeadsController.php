@@ -59,9 +59,7 @@ class FamilyHeadsController extends AppController
 		$search = $this->request->getQuery('search');
 
 		$query = $this->FamilyHeads->find()
-			->where(['FamilyHeads.is_deleted' => 0]) // join user_details
-			//->contain(['FamilyMembers']) // join user_details
-			->order(['FamilyHeads.created' => 'DESC']);
+			->where(['FamilyHeads.is_deleted' => 0]);
 
 		if (!empty($search)) {
 			$query->where([
@@ -79,7 +77,8 @@ class FamilyHeadsController extends AppController
 
 		$familyheads = $this->paginate($query, [
 			'limit' => 50,
-			'sortableFields' => ['FamilyHeads.id', 'FamilyHeads.unique_id', 'FamilyHeads.full_name', 'FamilyHeads.email', 'FamilyHeads.mobile', 'FamilyHeads.gotra', 'FamilyHeads.upjati', 'FamilyHeads.created', 'FamilyHeads.modified']
+			'order' => ['created' => 'DESC'], // default order here
+			'sortableFields' => ['id', 'unique_id', 'full_name', 'email', 'mobile', 'gotra', 'upjati', 'created', 'modified']
 		]);
 
 		$this->set(compact('familyheads', 'search'));

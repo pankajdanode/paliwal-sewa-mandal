@@ -8,7 +8,7 @@ $session = $this->getRequest()->getSession();
 <!-- Modal with Add Family Member Form STARTS -->
 
 <?php 
-echo $this->Form->create($annualReport,['id'=>'eventform', 'name'=>'eventform', 'enctype'=>"multipart/form-data", 'data-validation' => 'news']); ?>
+echo $this->Form->create($annualReport,['id'=>'eventform', 'name'=>'eventform', 'enctype'=>"multipart/form-data", 'data-validation' => 'annual-reports-edit']); ?>
 
   <div class="row mt-3">
     <div class="mb-3">
@@ -41,7 +41,7 @@ echo $this->Form->create($annualReport,['id'=>'eventform', 'name'=>'eventform', 
       <div class="input-group">
         <span class="input-group-text"><i class="bi bi-phone"></i></span>
                       
-        <?php echo $this->Form->input('description',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>2, 'placeholder'=>"Description",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"left", 'title'=>"Description *", 'id'=>"description"]);?>
+        <?php echo $this->Form->input('description',['type'=>'textarea','templates' => ['inputContainer' => '{{content}}'], 'class'=>'form-control input-sm','rows'=>4, 'placeholder'=>"Description",'escape' => false,'label'=>false,'required'=>true, 'data-bs-toggle'=>"tooltip", 'data-bs-placement'=>"left", 'title'=>"Description *", 'id'=>"description"]);?>
         <div class="invalid-feedback"></div>
 
       </div>
@@ -53,28 +53,17 @@ echo $this->Form->create($annualReport,['id'=>'eventform', 'name'=>'eventform', 
 
       <div class="col-12 mb-3">
 
-          <div class="border rounded p-4 text-center" data-dropzone style="cursor:pointer">
+        <h5>Upload Document:</h5>
+        <p class="text-warning">Note: Only PDF files are allowed. Maximum file size should not be more than 1 MB.</p>
 
-              <!-- <i class="bi bi-cloud-upload fs-1"></i>
+        <input type="file" required name="file" id="file" accept="application/pdf" class="form-control mt-3" data-init="galleryUploader">
 
-              <p class="mb-1">Drag & Drop Images</p>
-
-              <small class="text-muted">
-                  or click to select files
-              </small>
-              <input type="file" required name="files[]" id="files" accept="image/*" data-init="galleryUploader" class="form-control mt-3"> -->
-
-              <input type="file" required name="file" id="file" accept="application/pdf" class="form-control mt-3" data-init="galleryUploader">
-
-              <div class="invalid-feedback"></div>
-
-          </div>
-
+        <div class="invalid-feedback"></div>
       </div>
 
   </div>
 
-  <div class="row g-3" id="preview"></div> 
+  <!-- <div class="row g-3" id="preview"></div> --> 
 
        
 
@@ -86,7 +75,7 @@ echo $this->Form->create($annualReport,['id'=>'eventform', 'name'=>'eventform', 
 <?php echo $this->Form->end(); ?>
 
 <div class="row">
-<iframe src="<?php echo $annualReport->uploads[0]->file_path;?>" width="100%" height="600px">
+<iframe src="<?php echo $annualReport->upload->file_path;?>" width="100%" height="600px">
 </iframe>
 </div>
 

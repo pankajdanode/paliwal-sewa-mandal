@@ -15,7 +15,7 @@ class FileUploadService
     /**
      * Handles single OR multiple file uploads
      */
-    public function upload($files, string $bucket = 'paliwal', string $folder = 'Uploads'): array
+    public function upload($files, string $bucket = 'paliwal', string $folder = 'uploads'): array
     {
         // Convert single file to array
         if ($files instanceof UploadedFile) {

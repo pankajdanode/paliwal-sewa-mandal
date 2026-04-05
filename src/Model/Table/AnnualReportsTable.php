@@ -23,12 +23,19 @@ class AnnualReportsTable extends Table
             ]
         ]);
 
-        $this->hasMany('Uploads', [
+        $this->hasOne('Uploads', [
             'foreignKey' => 'foreign_key',
             'conditions' => ['Uploads.model' => 'AnnualReport'],
             'dependent' => true,
             'cascadeCallbacks' => true
         ]);
+
+        /* $this->hasMany('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'AnnualReport'],
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);*/
 
     }
 

@@ -21,9 +21,18 @@ class SavidhanTable extends Table
             ],
         ]);
 
-        $this->hasMany('Uploads', [
+        $this->hasOne('Uploads', [
             'foreignKey' => 'foreign_key',
-            'conditions' => ['Uploads.model' => 'Savidhan']
+            'conditions' => ['Uploads.model' => 'Savidhan'],
+            'dependent' => true,
+            'cascadeCallbacks' => true
         ]);
+
+        /* $this->hasMany('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'Savidhan'],
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]); */
     }
 }

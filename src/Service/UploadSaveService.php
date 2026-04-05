@@ -44,62 +44,51 @@ class UploadSaveService
     /**
      * Delete file (DB + MinIO)
      */
-    public function deleteFile(int $uploadId): bool
-    {
+    public function deleteFile(int $uploadId): bool {
         $upload = $this->Uploads->get($uploadId);
 
         if (!$upload) {
             return false;
         }
-
         // Delete from MinIO/S3
-        if (!empty($upload->file_path)) {
-            $this->minio->delete($upload->file_path);
+        if (!empty($upload->file_name)) {            
+            // Delete Old file and upload new
+            $path = 'uploads/'.$upload->file_name; 
+            if($this->minio->exists('paliwal', $path)) {
+                $this->minio->delete('paliwal', $path);
+            }
         }
         return true;
-
-        // Delete from DB
-        //return $this->Uploads->delete($upload);
     }
 
-    /**
-     * Delete all files by model + foreign key
-     */
-    public function deleteByModel(string $model, int $foreignKey): void
-    {
-        $files = $this->Uploads->find()
-            ->where([
-                'model' => $model,
-                'foreign_key' => $foreignKey
-            ])
-            ->all();
+    /* Update single file and delete previous files first */
+    public function updateFile(int $uploadId, array $newFiles, string $model, int $foreignKey, int $userID, array $options = [], bool $replace = false){
 
-        foreach ($files as $file) {
-            $this->deleteFile($file->id);
+        //print_r($newFiles); exit;
+        $upload = $this->Uploads->get($uploadId);
+        if (!$upload) {
+            return false;
+        }else{        
+            $this->deleteFile($upload->id); //Used to delete previous files first
+            $newFile= $newFiles[0];
+
+            $upload->model        = $model;
+            $upload->foreign_key  = $foreignKey;
+            $upload->file_name    = $newFile['file_name'];
+            $upload->file_path    = $newFile['file_path'];
+            $upload->file_type    = $newFile['file_type'];
+            $upload->file_size    = $newFile['file_size'];
+            $upload->file_title   = $newFile['file_title'];
+            $upload->mime_type    = $newFile['mime_type'];
+            $upload->is_main      = 0;
+            //$upload->is_main      = $options['is_main'] ?? ($index === 0 ? 1 : 0);
+            $upload->category     = $options['category'] ?? $model;
+            $upload->uploaded_by  = $userID;
+
+            return $this->Uploads->save($upload);
         }
     }
 
-    /**
-     * Update files (Replace OR Add)
-     */
-    public function updateFiles(
-        array $newFiles,
-        string $model,
-        int $foreignKey,
-        int $userID,
-        array $options = [],
-        bool $replace = false
-    ) {
-        // If replace = true → delete old files first
-        if ($replace) {
-            $this->deleteByModel($model, $foreignKey);
-        }
-
-        // Save new files
-        if (!empty($newFiles)) {
-            $this->saveFiles($newFiles, $model, $foreignKey, $userID, $options);
-        }
-    }
 }
 
 

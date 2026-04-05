@@ -128,7 +128,7 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
               <?php echo htmlspecialchars_decode($this->Html->link(' Manage
-                <i class="bi bi-arrow-right"></i>','/admin/news/',['title'=>'Media & News','class'=>'btn btn-light'])); ?>
+                <i class="bi bi-arrow-right"></i>','/admin/savidhan/',['title'=>'Sanvidhan','class'=>'btn btn-light'])); ?>
 
             </div>
           </div>

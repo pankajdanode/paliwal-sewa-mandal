@@ -1,145 +1,168 @@
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<!-- SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<?php
+use Cake\Core\Configure;
 
-<div class="max-w-6xl mx-auto p-6 h-[80vh] mt-[100px]">
-    <!-- हेडर -->
-    <div class="flex justify-between items-center mb-6">
-        <!-- खोज -->
-        <div class="flex items-center mb-4 gap-2">
-            <input id="searchInput" type="text" placeholder="उपयोगकर्ता खोजें..."
-                class="border rounded-lg px-3 py-2 w-72" />
-            <button id="resetSearch" class="bg-gray-600 text-white px-3 py-2 rounded-lg">रीसेट</button>
+$session = $this->getRequest()->getSession();
+$userData = $session->read('User'); //print_r($userData); exit;
+?>
+
+<!-- Page Title -->
+<div class="page-title">
+  <nav class="breadcrumbs">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <ol class="mb-0">
+            <li>
+              <?= htmlspecialchars_decode(
+                  $this->Html->link(
+                      '<i class="tm-icon zmdi zmdi-home"></i> Home',
+                      '/admin/users/dashboard/',
+                      ['title'=>'Home']
+                  )
+              ); ?>
+            </li>
+            <li class="current"><b>Manage - Savidhan</b></li>
+          </ol>
         </div>
-
-        <button id="showFormBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-            + जोड़ें
-        </button>
+        <div class="col-md-4 text-end">
+          <?php echo $this->Html->link('<i class="bi bi-plus"></i> Add New', 'javascript:void(0)',['class' => 'btn btn-sm btn-primary ajax-modal', 'data-url' => $this->Url->build(['action' => 'add']), 'data-title' => 'Add Savidhan', 'data-form' => 'news','escape' => false]); ?>
+          <?php /*echo htmlspecialchars_decode(
+              $this->Html->link(
+                  '<i class="bi bi-plus"></i> Add',
+                  '/admin/news/add/',
+                  ['class' => 'btn btn-sm btn-primary']
+              )
+          );*/ ?>
+        </div>
+      </div>
     </div>
-
-    <!-- तालिका -->
-    <div class="overflow-x-auto">
-        <table id="savidhanTable" class="min-w-full border border-gray-200 shadow-md rounded-lg">
-            <thead class="bg-blue-100">
-                <tr>
-                    <th class="px-4 py-2 text-left">क्रमांक</th>
-                    <th class="px-4 py-2 text-left">शीर्षक</th>
-                    <th class="px-4 py-2 text-left">उपशीर्षक</th>
-                    <th class="px-4 py-2 text-left">फ़ाइल</th>
-                    <th class="px-4 py-2 text-left">सिर्जित दिनांक</th>
-                    <th class="px-4 py-2 text-center">क्रियाएँ</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200 text-left"></tbody>
-        </table>
-        <p id="noDataMsg" class="hidden text-center text-gray-500 py-4">कोई रिकॉर्ड उपलब्ध नहीं है</p>
-    </div>
+  </nav>
 </div>
 
-<script>
-    const apiUrl = "/admin/savidhan.json";
 
-    // सभी रिकॉर्ड लोड करें
-    function loadSavidhan() {
-        fetch(apiUrl)
-            .then(res => res.json())
-            .then(data => {
-                const tbody = document.querySelector("#savidhanTable tbody");
-                const noDataMsg = document.getElementById("noDataMsg");
-                tbody.innerHTML = "";
+<!-- End Page Title -->
 
-                if (!data.data || data.data.length === 0) {
-                    noDataMsg.classList.remove("hidden");
-                    return;
-                } else {
-                    noDataMsg.classList.add("hidden");
+
+<section class="section">
+
+    <!-- Section Title -->
+    <!--<div class="container section-title" data-aos="fade-up">
+      <h2>Members List</h2>
+       
+    </div>  -->
+    <!-- End Section Title -->
+       
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">    
+        
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-6">
+             <?php echo htmlspecialchars_decode($this->Flash->render() ?? ''); ?> 
+          </div>
+        </div>
+
+        <!-- Search Form -->
+        <?= $this->Form->create(null, ['type' => 'get', 'class' => 'row g-2 mb-3']) ?>
+          <div class="col-auto">
+            <?= $this->Form->control('search', [
+              'label' => false,
+              'value' => $search,
+              'class' => 'form-control',
+              'placeholder' => 'Search New...'
+            ]) ?>
+          </div>
+          <div class="col-auto">
+            <?php echo htmlspecialchars_decode($this->Form->button('<i class="bi bi-search"></i>', ['class' => 'btn btn-primary'])); ?>
+            <?= $this->Html->link('Reset', ['action' => 'index'], ['class' => 'btn btn-secondary']) ?>
+          </div>
+         
+        <?= $this->Form->end() ?>
+
+        
+      <div class="table-responsive">
+        <!-- Table -->
+        <table class="table table-bordered table-striped table-hover align-middle">
+          <thead class="table-secondary">
+            <tr>
+              <th width="5%"><?= $this->Paginator->sort('AnnualReports.id', 'S.N') ?></th>
+              <th width="50%">Title</th>              
+              <th width="25%">Document</th>
+              <th width="10%"><?= $this->Paginator->sort('AnnualReports.created_at','Created') ?></th>
+              <th width="10%">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php 
+              if ($savidhan->count()): 
+                //print_r($savidhan); exit;  
+            ?>
+            <?php foreach ($savidhan as $row): 
+              $id = $row->id;
+
+              $viewTitle = $this->Html->link($row->title, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
+
+              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
+
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $id]), 'data-title' => 'Edit Savidhan - '.$row->title, 'data-form' => 'news','escape' => false]);            
+              
+             
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $id]), 'data-title'=>"Delete Savidhan", 'data-text'=>"This record will be permanently deleted"]));
+
+            ?>
+            <tr>
+              <td><?= h($id) ?></td>
+              <td><?php echo $viewTitle;?></td>
+              <td>
+                <?php 
+                
+                $filePath = '';
+                $fileTitle = '';
+                if (!empty($row->upload) && !empty($row->upload->file_path)) {
+                    $filePath = $row->upload->file_path;
+                    $fileTitle = $row->upload->file_title;
                 }
 
-                data.data.forEach((row, index) => {
-                    let tr = document.createElement("tr");
-                    tr.className = "border-b hover:bg-blue-50 cursor-pointer transition";
+                echo htmlspecialchars_decode($this->Html->link($fileTitle, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
 
-                    let createdDate = row.created_at ? new Date(row.created_at).toLocaleDateString("en-GB") : "";
 
-                    tr.innerHTML = `
-                        <td class="px-4 py-2 border">${index + 1}</td>
-                        <td class="px-4 py-2 border">${row.title}</td>
-                        <td class="px-4 py-2 border">${row.subtitle ?? ''}</td>
-                        <td class="px-4 py-2 border">${row.file_url ? `<a href="${row.file_url}" class="text-blue-600 underline" target="_blank">देखें</a>` : ''}</td>
-                        <td class="px-4 py-2 border">${createdDate}</td>
-                        <td class="px-4 py-2 text-center flex gap-2">
-                            <button onclick="editRecord(${row.id})" class="bg-yellow-500 text-white px-2 py-1 rounded hover:bg-yellow-600">
-                                <i class="fa fa-edit"></i>
-                            </button>
-                            <button onclick="deleteRecord(${row.id})" class="bg-red-600 text-white px-2 py-1 rounded hover:bg-red-700">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            });
-    }
+                //echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $row->title, 'title' => $row->title, 'style'=>" object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
+                ?>
+              </td>
+              
 
-    // Add button
-    document.getElementById("showFormBtn").addEventListener("click", () => {
-        window.location.href = "/admin/users/savidhan/add"; // अलग पेज पर नेविगेट करें
-    });
+              <td><?= $row->created_at->format('d-M-Y') ?></td>
+              <td> <?php echo $view.'&nbsp;'.$edit.'&nbsp;'.$delete;?> </td>
+            </tr>
+            <?php endforeach; ?>
+            <?php else: ?>
+            <tr>
+              <td colspan="6" class="text-center">No records found.</td>
+            </tr>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between">
+          <div>
+            <?= $this->Paginator->counter('{{current}} of {{count}}') ?>
+          </div>
+          <ul class="pagination">
+            <?= $this->Paginator->first('<< First', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->prev('< Prev', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->numbers(['class' => 'page-item']) ?>
+            <?= $this->Paginator->next('Next >', ['class' => 'page-item']) ?>
+            <?= $this->Paginator->last('Last >>', ['class' => 'page-item']) ?>
+          </ul>
+        </div>
+    </div>
+      
 
-    // Edit button
-    window.editRecord = function (id) {
-        localStorage.setItem('id', id);
-        window.location.href = '/admin/users/savidhan/edit'; // अलग पेज पर नेविगेट करें
-    };
+</section>
 
-    // Delete
-    function deleteRecord(id) {
-        Swal.fire({
-            title: "क्या आप सुनिश्चित हैं?",
-            text: "यह स्थायी रूप से हट जाएगा!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#d33",
-            cancelButtonColor: "#3085d6",
-            confirmButtonText: "हाँ, हटाएँ!"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetch(`/admin/savidhan/${id}.json`, { method: "DELETE" })
-                    .then(res => res.json())
-                    .then(res => {
-                        Swal.fire("हटाया गया!", "सफलतापूर्वक मिटाया गया", "success");
-                        loadSavidhan();
-                    });
-            }
-        });
-    }
 
-    // खोज फ़िल्टर
-    document.getElementById("searchInput").addEventListener("keyup", function () {
-        let filter = this.value.toLowerCase();
-        let rows = document.querySelectorAll("#savidhanTable tbody tr");
-        let visible = 0;
-        rows.forEach(r => {
-            let text = r.innerText.toLowerCase();
-            if (text.includes(filter)) {
-                r.style.display = "";
-                visible++;
-            } else {
-                r.style.display = "none";
-            }
-        });
-        document.getElementById("noDataMsg").classList.toggle("hidden", visible !== 0);
-    });
 
-    document.getElementById("resetSearch").addEventListener("click", () => {
-        document.getElementById("searchInput").value = "";
-        document.querySelectorAll("#savidhanTable tbody tr").forEach(r => r.style.display = "");
-        document.getElementById("noDataMsg").classList.add("hidden");
-    });
 
-    // प्रारंभिक लोड
-    loadSavidhan();
-</script>
+<?php 
+echo $this->Html->script('/js/validations/savidhan.js'); 
+?>

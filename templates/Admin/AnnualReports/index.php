@@ -98,20 +98,20 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 //print_r($annualReports); exit;  
             ?>
             <?php foreach ($annualReports as $row): 
-              $reportID = $row->id;
+              $id = $row->id;
 
-              $viewTitle = $this->Html->link($row->title, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $reportID]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
+              $viewTitle = $this->Html->link($row->title, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
 
-              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $reportID]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
+              $view = $this->Html->link('<i class="bi bi-search"></i>', 'javascript:void(0)', ['class' => 'btn btn-xs btn-primary ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]);
 
-              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $reportID]), 'data-title' => 'Edit Annual Reports - '.$row->title, 'data-form' => 'news','escape' => false]);            
+              $edit = $this->Html->link('<i class="bi bi-pencil"></i>', 'javascript:void(0)',['class' => 'btn btn-xs btn-dark ajax-modal', 'data-url' => $this->Url->build(['action' => 'edit', $id]), 'data-title' => 'Edit Annual Reports - '.$row->title, 'data-form' => 'news','escape' => false]);            
               
              
-              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $reportID]), 'data-title'=>"Delete Annual Reports", 'data-text'=>"This record will be permanently deleted"]));
+              $delete = htmlspecialchars_decode($this->Html->link('<i class="bi bi-trash"></i>', 'javascript:void(0);', ['class' => 'btn btn-xs btn-danger ajax-delete', 'data-url' => $this->Url->build(['action' => 'delete', $id]), 'data-title'=>"Delete Annual Reports", 'data-text'=>"This record will be permanently deleted"]));
 
             ?>
             <tr>
-              <td><?= h($reportID) ?></td>
+              <td><?= h($id) ?></td>
               <td><?php echo $viewTitle;?></td>
               <td><?php echo $row->fin_year; ?></td>
               <td>
@@ -119,15 +119,15 @@ $userData = $session->read('User'); //print_r($userData); exit;
                 
                 $filePath = '';
                 $fileTitle = '';
-                if (!empty($row->uploads) && !empty($row->uploads[0]->file_path)) {
-                    $filePath = $row->uploads[0]->file_path;
-                    $fileTitle = $row->uploads[0]->file_title;
+                if (!empty($row->upload) && !empty($row->upload->file_path)) {
+                    $filePath = $row->upload->file_path;
+                    $fileTitle = $row->upload->file_title;
                 }
 
-                echo htmlspecialchars_decode($this->Html->link($fileTitle, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $reportID]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
+                echo htmlspecialchars_decode($this->Html->link($fileTitle, 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
 
 
-                //echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $row->title, 'title' => $row->title, 'style'=>" object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $reportID]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
+                //echo htmlspecialchars_decode($this->Html->link($this->Html->image($img, ['class' => 'card-img-top img-thumbnail', 'loading' => "lazy", 'alt' => $row->title, 'title' => $row->title, 'style'=>" object-fit:cover;"]), 'javascript:void(0)', ['class' => 'ajax-modal','data-url' => $this->Url->build(['action' => 'view', $id]), 'data-title' => 'View - '.$row->title, 'escape' => false]));
                 ?>
               </td>
               
@@ -166,6 +166,5 @@ $userData = $session->read('User'); //print_r($userData); exit;
 
 
 <?php 
-echo $this->Html->script('/js/validations/annual-reports-add-edit.js'); 
-//echo $this->Html->script('/js/validations/news-images-add-edit');
+echo $this->Html->script('/js/validations/annual-reports.js'); 
 ?>

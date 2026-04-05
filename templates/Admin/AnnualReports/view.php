@@ -7,7 +7,7 @@ $session = $this->getRequest()->getSession();
 
 ?>
 
-<iframe src="<?php echo $annualReport->uploads[0]->file_path;?>" width="100%" height="600px">
+<iframe src="<?php echo $annualReport->upload->file_path;?>" width="100%" height="600px">
 </iframe>
 
 

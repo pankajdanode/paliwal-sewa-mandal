@@ -87,14 +87,14 @@ $upjatisHindi = Configure::read('upjatis'); //print_r($upjatisHindi); exit;
         <table class="table table-bordered table-striped table-hover align-middle">
           <thead class="table-secondary">
             <tr>
-              <th><?= $this->Paginator->sort('FamilyHeads.id', 'S.N') ?></th>  
-              <th><?= $this->Paginator->sort('FamilyHeads.unique_id', 'Member ID') ?></th>
-              <th><?= $this->Paginator->sort('FamilyHeads.full_name', 'Full Name') ?></th>
-              <th><?= $this->Paginator->sort('FamilyHeads.email', 'Email') ?></th>
+              <th><?= $this->Paginator->sort('id', 'S.N') ?></th>  
+              <th><?= $this->Paginator->sort('unique_id', 'Member ID') ?></th>
+              <th><?= $this->Paginator->sort('full_name', 'Full Name') ?></th>
+              <th><?= $this->Paginator->sort('email', 'Email') ?></th>
               <th>Contact</th>
-              <th><?php echo $this->Paginator->sort('FamilyHeads.gotra', 'Gotra'); ?></th>
-              <th><?php echo $this->Paginator->sort('FamilyHeads.upjati', 'Upjati'); ?></th>                      
-              <th><?= $this->Paginator->sort('FamilyHeads.created','Created') ?></th>
+              <th><?php echo $this->Paginator->sort('gotra', 'Gotra'); ?></th>
+              <th><?php echo $this->Paginator->sort('upjati', 'Upjati'); ?></th>                      
+              <th><?= $this->Paginator->sort('created','Created') ?></th>
               <th>Actions</th>
             </tr>
           </thead>
