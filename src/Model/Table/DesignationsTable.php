@@ -23,4 +23,15 @@ class DesignationsTable extends Table
 
         
     }
+
+
+    public function getDesignationList(){
+        return $this->find('list', [
+                'keyField' => 'id',
+                'valueField' => 'name'
+            ])
+            ->where(['is_deleted' => 0])
+            ->order(['name' => 'ASC'])
+            ->toArray();
+    }
 }

@@ -66,8 +66,7 @@ class AnnualReportsController extends AppController {
 						])
 						->order(['Uploads.id' => 'DESC']);
 				}
-			])
-			->order(['AnnualReports.created_at' => 'DESC']);
+			]);
 
 		if (!empty($search)) {
 			$query->where([
@@ -80,7 +79,8 @@ class AnnualReportsController extends AppController {
 
 		$annualReports = $this->paginate($query, [
 			'limit' => 50,
-			'sortableFields' => ['AnnualReports.id', 'AnnualReports.title', 'AnnualReports.fin_year', 'AnnualReports.description']
+			'order' => ['created_at' => 'DESC'], // default order here
+			'sortableFields' => ['id', 'title', 'fin_year', 'description','created_at']
 		]);
 
 		$this->set(compact('annualReports', 'search'));

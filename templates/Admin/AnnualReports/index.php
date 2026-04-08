@@ -84,11 +84,11 @@ $userData = $session->read('User'); //print_r($userData); exit;
         <table class="table table-bordered table-striped table-hover align-middle">
           <thead class="table-secondary">
             <tr>
-              <th width="5%"><?= $this->Paginator->sort('AnnualReports.id', 'S.N') ?></th>
-              <th width="40%">Title</th>
-              <th width="10%">Financial Year</th>
+              <th width="5%"><?= $this->Paginator->sort('id', 'S.N') ?></th>
+              <th width="30%">Title</th>
+              <th width="20%"><?= $this->Paginator->sort('fin_year','Financial Year') ?></th>
               <th width="25%">Document</th>
-              <th width="10%"><?= $this->Paginator->sort('AnnualReports.created_at','Created') ?></th>
+              <th width="10%"><?= $this->Paginator->sort('created_at','Created') ?></th>
               <th width="10%">Actions</th>
             </tr>
           </thead>

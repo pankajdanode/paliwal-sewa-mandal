@@ -23,4 +23,14 @@ class HistoricalRecordsTable extends Table
 
         
     }
+
+    public function getList(){
+        return $this->find('list', [
+                'keyField' => 'id',
+                'valueField' => 'name'
+            ])
+            ->where(['is_deleted' => 0])
+            ->order(['id' => 'DESC'])
+            ->toArray();
+    }
 }

@@ -47,9 +47,9 @@ if($this->getRequest()->getParam('submenu')){
 
                         <li class="dropdown"> <?php echo htmlspecialchars_decode($this->Html->link('<span>Karyakarinis</span> <i class="bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Karyakarinis','class'=>($menu == 'manage' ? 'active' : '')])); ?>
                             <ul>
-                                <li><?php echo htmlspecialchars_decode($this->Html->link('Vartaman','/admin/karyakarinis/',['title'=>'Vartaman','class'=>($submenu == 'karyakarinis' ? 'active' : '')])); ?></li>
-                                <li><?php echo htmlspecialchars_decode($this->Html->link('1965 To 2025','/admin/karyakarinis/',['title'=>'1965 To 2025','class'=>($submenu == 'karyakarinis' ? 'active' : '')])); ?></li>
-                                <li><?php echo htmlspecialchars_decode($this->Html->link('Lifetime','/admin/karyakarinis/',['title'=>'Lifetime','class'=>($submenu == 'karyakarinis' ? 'active' : '')])); ?></li>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('Vartaman','/admin/executive-members?type=1',['title'=>'Vartaman','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('1965 To 2025','/admin/executive-members?type=2',['title'=>'1965 To 2025','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('Life Time','/admin/executive-members?type=3',['title'=>'Lifetime','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
                             
                             </ul>
                         </li>
