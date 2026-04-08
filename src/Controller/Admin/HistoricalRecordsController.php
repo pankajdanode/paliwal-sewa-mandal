@@ -18,7 +18,7 @@ use Cake\I18n\Date;
 use Cake\Http\Client;
 use Cake\I18n\FrozenTime;
 
-use App\Model\Table\HistoricalRecordsTable;
+
 
 
 class HistoricalRecordsController extends AppController {
@@ -28,10 +28,8 @@ class HistoricalRecordsController extends AppController {
 
     public function initialize(): void
 	{
-		parent::initialize();
+		parent::initialize();		
 		
-		$this->HistoricalRecords = $this->fetchTable('HistoricalRecords');
-        $this->Uploads = $this->fetchTable('Uploads');
 	}
 
 	public function beforeFilter(EventInterface $event): void
