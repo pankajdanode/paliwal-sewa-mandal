@@ -61,13 +61,13 @@ $userData = $session->read('User'); //print_r($userData); exit;
       <table class="table table-bordered table-striped table-hover align-middle">
         <thead class="table-secondary">
           <tr>
-            <th width="5%"><?= $this->Paginator->sort('Scholarships.id', 'S.N') ?></th>
-            <th width="15%"><?= $this->Paginator->sort('Scholarships.unique_id', 'Unique ID') ?></th>
-            <th width="20%"><?= $this->Paginator->sort('Scholarships.student_name', 'Student Name') ?></th>
-            <th width="20%"><?= $this->Paginator->sort('Scholarships.email', 'Email') ?></th>
-            <th width="10%"><?= $this->Paginator->sort('Scholarships.mobile', 'Mobile') ?></th>
-            <th width="10%"><?= $this->Paginator->sort('Scholarships.status', 'Status') ?></th>
-            <th width="15%"><?= $this->Paginator->sort('Scholarships.created', 'Created') ?></th>
+            <th width="5%"><?= $this->Paginator->sort('id', 'S.N') ?></th>
+            <th width="15%"><?= $this->Paginator->sort('unique_id', 'Unique ID') ?></th>
+            <th width="20%"><?= $this->Paginator->sort('student_name', 'Student Name') ?></th>
+            <th width="20%"><?= $this->Paginator->sort('email', 'Email') ?></th>
+            <th width="10%"><?= $this->Paginator->sort('mobile', 'Mobile') ?></th>
+            <th width="10%"><?= $this->Paginator->sort('status', 'Status') ?></th>
+            <th width="15%"><?= $this->Paginator->sort('created', 'Created') ?></th>
             <th width="5%">Actions</th>
           </tr>
         </thead>

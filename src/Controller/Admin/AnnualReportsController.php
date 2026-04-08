@@ -1,180 +1,286 @@
 <?php
+declare(strict_types=1);
+
 namespace App\Controller\Admin;
 
-use App\Controller\AppController;
-use Cake\Filesystem\Folder;
-use Cake\Http\Exception\BadRequestException;
+use Cake\Core\Configure;
+use Cake\Http\Exception\ForbiddenException;
+use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Response;
+use Cake\View\Exception\MissingTemplateException;
+use Cake\I18n\Time;
+use Cake\Mailer\MailerAwareTrait;
+use Authentication\IdentityInterface;
+use Cake\Event\EventInterface;
+use Cake\Utility\Inflector;
+use Cake\I18n\Date;
+//use Cake\I18n\FrozenDate;
+use Cake\Http\Client;
+use Cake\I18n\FrozenTime;
 
-class AnnualReportsController extends AppController
-{
+use App\Model\Table\AnnualReportsTable;
+use App\Model\Table\UploadsTable;
+
+use App\Service\MinioService;
+use App\Service\FileUploadService;
+use App\Service\UploadSaveService;
+
+class AnnualReportsController extends AppController {
+
+    protected AnnualReportsTable $AnnualReports;
+    protected UploadsTable $Uploads;
+
     public function initialize(): void
-    {
-        parent::initialize();
-        $this->viewBuilder()->setClassName('Json');
-    }
+	{
+		parent::initialize();
+		
+		$this->AnnualReports = $this->fetchTable('AnnualReports');
+        $this->Uploads = $this->fetchTable('Uploads');
+	}
 
-    // GET /admin/annual-reports.json
+	public function beforeFilter(EventInterface $event): void
+	{
+		parent::beforeFilter($event);
+
+	}
+
     public function index()
     {
-        $this->request->allowMethod(['get']);
-        $reports = $this->AnnualReports->find()->order(['id' => 'DESC'])->toArray();
-        $this->set(compact('reports'));
-        $this->viewBuilder()->setOption('serialize', ['reports']);
-    }
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "AnnualReports");
+		$this->set('menu', 'manage');
+		$this->set('submenu', 'AnnualReports');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
+		//$user = $this->Users->get($userID,['contain' => ['UserDetails']]); 
+		//print_r($user); exit;
 
-    // GET /admin/annual-reports/{id}.json
-    public function view($id = null)
-    {
-        $report = $this->AnnualReports->get($id);
-        $this->set(compact('report'));
-        $this->viewBuilder()->setOption('serialize', ['report']);
-    }
+		$search = $this->request->getQuery('search');
 
-    // POST /admin/annual-reports.json
-    public function add()
-    {
-        $annualReport = $this->fetchTable('AnnualReports')->newEmptyEntity();
+		$query = $this->AnnualReports->find()			
+			->contain([
+				'Uploads' => function ($q) {
+					return $q
+						->where([
+							'Uploads.is_main' => 0
+						])
+						->order(['Uploads.id' => 'DESC']);
+				}
+			]);
 
-        if ($this->request->is('post')) {
-            $data = $this->request->getData();
+		if (!empty($search)) {
+			$query->where([
+				'OR' => [
+					'AnnualReports.title LIKE' => '%' . trim($search) . '%',
+					'AnnualReports.description LIKE' => '%' . trim($search) . '%',		
+				]
+			]);
+		}
 
-            // Handle uploaded file
-            $file = $this->request->getData('file');
-            if ($file && $file->getSize() > 0) {
-                $allowed = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
-                $orig = $file->getClientFilename();
-                $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+		$annualReports = $this->paginate($query, [
+			'limit' => 50,
+			'order' => ['created_at' => 'DESC'], // default order here
+			'sortableFields' => ['id', 'title', 'fin_year', 'description','created_at']
+		]);
 
-                if (!in_array($ext, $allowed)) {
-                    $this->response = $this->response->withStatus(422);
-                    $this->set(['error' => 'Invalid file type. Allowed: pdf,doc,docx,xls,xlsx']);
-                    $this->viewBuilder()->setOption('serialize', ['error']);
-                    return;
-                }
+		$this->set(compact('annualReports', 'search'));
 
-                // ✅ Save inside webroot/uploads/annual_reports/
-                $uploadPath = WWW_ROOT . 'uploads' . DS . 'annual_reports' . DS;
-                if (!is_dir($uploadPath)) {
-                    mkdir($uploadPath, 0755, true);
-                }
+	}
 
-                $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '', $orig);
-                $file->moveTo($uploadPath . $filename);
+	public function add(){
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "Members Edit");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		$getAuth = $this->Authentication->getIdentity();
+		$userID = $getAuth->get('id'); //echo $userID; exit;
 
-                // ✅ Public URL
-                $data['file_url'] = '/uploads/annual_reports/' . $filename;
-            }
+		$annualReports = $this->AnnualReports->newEmptyEntity();
 
-            $annualReport = $this->fetchTable('AnnualReports')->patchEntity($annualReport, $data);
+		if($this->request->is('post')){
+			$minio = new MinioService();
+			$data = $this->request->getData();
+			//print_r($data); exit;
+			if(!empty($data)) {
+				$flag=true;
+				$msg='';				
+				
+				// Upload File START. Upload files (single OR multiple)
+				$file = $data['file'];
+				if ($file && $file->getError() === UPLOAD_ERR_OK) {
+					//File uploaded successfully				 
+					$fileUploadService = new FileUploadService();
+					$filesInput = $file;
+					$savedFile = $fileUploadService->upload($filesInput);
+					// Remove file field before saving main data
+					unset($data['file']);
+				}
+                // Upload File END
 
-            if ($this->fetchTable('AnnualReports')->save($annualReport)) {
-                $this->set([
-                    'message' => 'Saved',
-                    'annualReport' => $annualReport,
-                ]);
-                $this->viewBuilder()->setOption('serialize', ['message', 'annualReport']);
-                return;
-            } else {
-                $this->response = $this->response->withStatus(422);
-                $this->set(['errors' => $annualReport->getErrors()]);
-                $this->viewBuilder()->setOption('serialize', ['errors']);
-                return;
-            }
-        }
 
-        $this->set(compact('annualReport'));
-        $this->viewBuilder()->setOption('serialize', ['annualReport']);
-    }
+				//print_r($data); exit;
+				$annualReports = $this->AnnualReports->patchEntity($annualReports, $data);							
+				//$AnnualReports->is_active = 1;	
+				if ($this->AnnualReports->save($annualReports)) {
+					//print_r($AnnualReports); exit;	
+                    $foreignKey = $annualReports->id;
+					// Save uploads in DB
+					if (isset($savedFile) && !empty($savedFile)) {
+						$uploadSaveService = new UploadSaveService();
+						$uploadSaveService->saveFiles(
+							$savedFile,
+							'AnnualReport',
+							$foreignKey,
+							$userID,
+							[
+								'category' => 'AnnualReport'
+							]
+						);
+					}
 
-    // PATCH/PUT /admin/annual-reports/{id}.json
-    public function edit($id = null)
-    {
-        $this->request->allowMethod(['patch', 'post', 'put']);
-        $report = $this->AnnualReports->get($id);
-        $data = $this->request->getData();
+					$msg = 'Annual Reports has been created successfully.';
+					$this->Message($msg);
+					if ($this->request->is('ajax')) {
+						return $this->response->withType('application/json')
+							->withStringBody(json_encode([
+								'status' => 'success',
+								'message' => 'Annual Reports has been added successfully.'
+							]));
+					}
+				}
+				$this->response = $this->response->withStatus(422);
+				//$msg = 'AnnualReports could not been created successfully. Please try again.';
+				//$this->Message($msg,0);			
+			}			
+		}
 
-        // Handle uploaded file (optional)
-        $upload = $this->request->getData('file');
-        if ($upload && $upload->getSize() > 0) {
-            $allowed = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'zip'];
-            $orig = $upload->getClientFilename();
-            $ext = strtolower(pathinfo($orig, PATHINFO_EXTENSION));
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('annualReports'));
+	}
 
-            if (!in_array($ext, $allowed)) {
-                $this->response = $this->response->withStatus(422);
-                $this->set(['error' => 'Invalid file type']);
-                $this->viewBuilder()->setOption('serialize', ['error']);
-                return;
-            }
+	public function edit($id=null){		
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "AnnualReports Edit");
+		$this->set('menu', 'AnnualReports');
+		$this->set('submenu', 'AnnualReports');
 
-            // ✅ Save inside webroot/uploads/annual_reports/
-            $uploadPath = WWW_ROOT . 'uploads' . DS . 'annual_reports' . DS;
-            if (!is_dir($uploadPath)) {
-                mkdir($uploadPath, 0755, true);
-            }
+		$annualReport = $this->AnnualReports->get($id, [
+        'contain' => ['Uploads']
+    	]);
 
-            $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '', $orig);
-            $upload->moveTo($uploadPath . $filename);
+    	$userID = $this->Authentication->getIdentity()->get('id');
 
-            // ✅ Public URL
-            $data['file_url'] = '/uploads/annual_reports/' . $filename;
-        }
+		if ($this->request->is(['patch', 'post', 'put'])) {
+			$data = $this->request->getData();
+			//print_r($data); exit;			
+			$flag=true;
+			$msg='';
 
-        $report = $this->AnnualReports->patchEntity($report, $data);
+			$file = $data['file'];
+			if ($file && $file->getError() === UPLOAD_ERR_OK) {
+				$fileUploadService = new FileUploadService();
+				$uploadSaveService = new UploadSaveService();
+				$minio = new MinioService();
+				// Upload new files
+				$filesInput = $data['file'];
+				$savedFile = $fileUploadService->upload($filesInput);
+				unset($data['file']);
+			}
 
-        if ($this->AnnualReports->save($report)) {
-            $this->set([
-                'message' => 'Updated',
-                'report' => $report
-            ]);
-            $this->viewBuilder()->setOption('serialize', ['message', 'report']);
-        } else {
-            $this->response = $this->response->withStatus(422);
-            $this->set([
-                'message' => 'Error',
-                'errors' => $report->getErrors()
-            ]);
-            $this->viewBuilder()->setOption('serialize', ['message', 'errors']);
-        }
-    }
+        	$annualReport = $this->AnnualReports->patchEntity($annualReport, $data);
 
-    // DELETE /admin/annual-reports/{id}.json
-    // DELETE /admin/annual-reports/{id}.json
-    public function delete($id = null)
-    {
-        $this->request->allowMethod(['delete', 'post']);
+        	if ($this->AnnualReports->save($annualReport)) {
+				// Replace all files
+				if(isset($savedFile) && !empty($savedFile)){
+					$uploadID = $annualReport->upload->id;
+					//print_r($savedFile); exit;
+					$uploadSaveService->updateFile(
+						$uploadID,
+						$savedFile,
+						'AnnualReport',
+						$annualReport->id,
+						$userID,
+						['category' => 'AnnualReport'],
+						true // replace old files
+					);
+				}
 
-        $report = $this->AnnualReports->get($id);
+				$msg = 'Annual Report has been updated successfully.';
+				$this->Message($msg);
+				if ($this->request->is('ajax')) {
+					return $this->response->withType('application/json')
+						->withStringBody(json_encode([
+							'status' => 'success',
+							'message' => $msg
+						]));
+				}
+			}
 
-        // Get file path before deleting the record
-        if (!empty($report->file_url)) {
-            $filePath = WWW_ROOT . ltrim($report->file_url, '/');
+			$this->response = $this->response->withStatus(422);
+		}
 
-            // Delete file if exists
-            if (file_exists($filePath)) {
-                @unlink($filePath);
-            }
-        }
+		// IMPORTANT for modal
+		$this->viewBuilder()->setLayout('ajax');
+		$this->set(compact('annualReport'));
+	}
 
-        // Delete the record from database
-        $success = (bool) $this->AnnualReports->delete($report);
-        $message = $success ? 'Deleted Successfully' : 'Error deleting record';
+	
 
-        $this->set(compact('message'));
-        $this->viewBuilder()->setOption('serialize', ['message']);
-    }
+	public function view($id=null){	
+		$this->viewBuilder()->setLayout('ajax');
+		$session = $this->request->getSession();
+		$this->set("pageTitle", "View Annual Reports");
+		$this->set('menu', 'members');
+		$this->set('submenu', '');
+		//$user = $this->Users->get($id);
+		$annualReport = $this->AnnualReports
+		->find()
+		->where(['AnnualReports.id' => $id])
+		->contain([
+			'Uploads' => function ($q) {
+				return $q->order(['Uploads.is_main' => 'DESC']);
+			}
+    	])		
+		->first();
+		// IMPORTANT for modal		
+		$this->set(compact('annualReport'));
+	}
 
-    // Show Add Report Page
-// src/Controller/Admin/AnnualReportsController.php
+	public function delete($id=null){
+		
+		//$this->request->allowMethod(['post', 'delete', 'ajax']);
+		$this->autoRender = false; // VERY IMPORTANT
+		$minio = new MinioService();
 
-    public function addPage()
-    {
+		try {
+			$annualReport = $this->AnnualReports->find()->where(['AnnualReports.id' => $id])->first(); 
+			$upload = $this->Uploads->find()->where(['Uploads.model' => 'AnnualReport', 'Uploads.foreign_key' => $annualReport->id])->first();
+			$uploadService = new UploadSaveService();
+			$uploadService->deleteFile($upload->id);
+			if ($this->AnnualReports->delete($annualReport)) {
+				return $this->response
+					->withType('application/json')
+					->withStringBody(json_encode([
+						'status' => 'success',
+						'message' => 'Annual Reports deleted successfully'
+					]));
+			}
 
-        // Use View for HTML page rendering
-        $this->viewBuilder()->setClassName('View');
+			throw new \Exception('Unable to delete record');
 
-        // Render the template at: templates/Admin/AnnualReport/add.php
-        return $this->render('/Admin/AnnualReport/add');
-    }
+		} catch (\Exception $e) {
+
+			return $this->response
+				->withType('application/json')
+				->withStatus(400)
+				->withStringBody(json_encode([
+					'status' => 'error',
+					'message' => $e->getMessage()
+				]));
+		}
+	}
 
 }
+
+

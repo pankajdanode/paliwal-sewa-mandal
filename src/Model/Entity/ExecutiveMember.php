@@ -3,7 +3,7 @@ namespace App\Model\Entity;
 
 use Cake\ORM\Entity;
 
-class Karyakarini extends Entity
+class ExecutiveMember extends Entity
 {
     protected array $_accessible = [
         '*' => true,

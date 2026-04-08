@@ -10,7 +10,7 @@ class AnnualReportsTable extends Table
     {
         parent::initialize($config);
 
-        $this->setTable('annual_report');
+        $this->setTable('annual_reports');
         $this->setDisplayField('fin_year');
         $this->setPrimaryKey('id');
 
@@ -22,6 +22,21 @@ class AnnualReportsTable extends Table
                 ]
             ]
         ]);
+
+        $this->hasOne('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'AnnualReport'],
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);
+
+        /* $this->hasMany('Uploads', [
+            'foreignKey' => 'foreign_key',
+            'conditions' => ['Uploads.model' => 'AnnualReport'],
+            'dependent' => true,
+            'cascadeCallbacks' => true
+        ]);*/
+
     }
 
     public function validationDefault(Validator $validator): Validator

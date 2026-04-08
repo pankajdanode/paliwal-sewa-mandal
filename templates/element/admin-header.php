@@ -40,6 +40,41 @@ if($this->getRequest()->getParam('submenu')){
                 <li class="active">
                     <?php echo htmlspecialchars_decode($this->Html->link('Dashboard','/admin/users/dashboard',['title'=>'Dashboard','class'=>($menu == 'dashboard' ? 'active' : '')])); ?>
                 </li>
+                <li class="dropdown">
+                    
+                    <?php echo htmlspecialchars_decode($this->Html->link('Manage <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Admin','class'=>($menu == 'manage' ? 'active' : '')])); ?>
+                    <ul>
+
+                        <li class="dropdown"> <?php echo htmlspecialchars_decode($this->Html->link('<span>Karyakarinis</span> <i class="bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Karyakarinis','class'=>($menu == 'manage' ? 'active' : '')])); ?>
+                            <ul>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('Vartaman','/admin/executive-members?type=1',['title'=>'Vartaman','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('1965 To 2025','/admin/executive-members?type=2',['title'=>'1965 To 2025','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
+                                <li><?php echo htmlspecialchars_decode($this->Html->link('Life Time','/admin/executive-members?type=3',['title'=>'Lifetime','class'=>($submenu == 'executivemembers' ? 'active' : '')])); ?></li>
+                            
+                            </ul>
+                        </li>
+
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('News & Media','/admin/news/',['title'=>'News & Media','class'=>($submenu == 'newsmedia' ? 'active' : '')])); ?></li>
+
+                        <li class="">
+                            <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($submenu == 'events' ? 'active' : '')])); ?>
+                        </li>
+                          
+                        <!-- <li class="">
+                            <?php //echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/karyakarini/',['title'=>'Karyakarini','class'=>($submenu == 'karyakarini' ? 'active' : '')])); ?>
+                        </li> -->
+
+                        <li class="">
+                            <?php echo htmlspecialchars_decode($this->Html->link('Varshik Ahwal','/admin/annual-reports/',['title'=>'Varshik Ahwal','class'=>($submenu == 'annual_report' ? 'active' : '')])); ?>
+                        </li>
+
+                        <li class="">
+                            <?php echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/savidhan/',['title'=>'Savidhan','class'=>($submenu == 'savidhan' ? 'active' : '')])); ?>
+                        </li>             
+                       
+                    </ul>
+                </li>
+
                 <!-- <li class="active">
                     <?php 
                     //echo htmlspecialchars_decode($this->Html->link('Families','/admin/users/families',['title'=>'Families','class'=>($menu == 'families' ? 'active' : '')])); ?>
@@ -54,28 +89,20 @@ if($this->getRequest()->getParam('submenu')){
 
                 <li class="dropdown">
                     
-                    <?php echo htmlspecialchars_decode($this->Html->link('Manage <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Admin','class'=>($menu == 'manage' ? 'active' : '')])); ?>
+                    <?php echo htmlspecialchars_decode($this->Html->link('Masters <i class="bi bi-chevron-down toggle-dropdown"></i>','javascript:void(0);',['title'=>'Masters','class'=>($menu == 'masters' ? 'active' : '')])); ?>
                     <ul>
-                        <li><?php echo htmlspecialchars_decode($this->Html->link('News & Media','/admin/news/',['title'=>'News & Media','class'=>($submenu == 'newsmedia' ? 'active' : '')])); ?></li>
+                        <!-- <li><?php //echo htmlspecialchars_decode($this->Html->link('Categories','/admin/categories/',['title'=>'Categories','class'=>($submenu == 'categories' ? 'active' : '')])); ?></li> -->
+
+                        <li><?php echo htmlspecialchars_decode($this->Html->link('Designations','/admin/designations/',['title'=>'Designations','class'=>($submenu == 'designations' ? 'active' : '')])); ?></li>
 
                         <li class="">
-                            <?php echo htmlspecialchars_decode($this->Html->link('Events','/admin/events/',['title'=>'Events','class'=>($submenu == 'events' ? 'active' : '')])); ?>
-                        </li>
-                          
-                        <!-- <li class="">
-                            <?php //echo htmlspecialchars_decode($this->Html->link('Karyakarini','/admin/karyakarini/',['title'=>'Karyakarini','class'=>($submenu == 'karyakarini' ? 'active' : '')])); ?>
-                        </li>
-
-                        <li class="">
-                            <?php //echo htmlspecialchars_decode($this->Html->link('Annual Report','/admin/annual_report/',['title'=>'Annual Report','class'=>($submenu == 'annual_report' ? 'active' : '')])); ?>
-                        </li>
-
-                        <li class="">
-                            <?php //echo htmlspecialchars_decode($this->Html->link('Savidhan','/admin/savidhan/',['title'=>'Savidhan','class'=>($submenu == 'savidhan' ? 'active' : '')])); ?>
-                        </li> -->             
+                            <?php echo htmlspecialchars_decode($this->Html->link('Historical Records','/admin/historical-records/',['title'=>'Historical Records','class'=>($submenu == 'historical_records' ? 'active' : '')])); ?>
+                        </li>      
                        
                     </ul>
-                </li> 
+                </li>
+
+                 
 
 
                 
