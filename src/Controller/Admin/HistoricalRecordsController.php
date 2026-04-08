@@ -20,10 +20,8 @@ use Cake\I18n\FrozenTime;
 
 
 
-
 class HistoricalRecordsController extends AppController {
-
-    protected HistoricalRecordsTable $HistoricalRecords;
+    
     
 
     public function initialize(): void
