@@ -18,19 +18,19 @@ use Cake\I18n\Date;
 use Cake\Http\Client;
 use Cake\I18n\FrozenTime;
 
-use App\Model\Table\DesignationsTable;
+//use App\Model\Table\DesignationsTable;
 
 
 class DesignationsController extends AppController {
 
-    protected DesignationsTable $designations;
+    //protected DesignationsTable $designations;
    
 
     public function initialize(): void
 	{
 		parent::initialize();
 		
-		$this->Designations = $this->fetchTable('Designations');
+		//$this->Designations = $this->fetchTable('Designations');
        
 	}
 
